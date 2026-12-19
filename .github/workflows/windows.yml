@@ -1,0 +1,66 @@
+# Builds Pug for Windows on GitHub's free hosted runners.
+# The first run builds the daemon's vcpkg dependencies from source and is slow;
+# later runs restore them from the vcpkg binary cache below.
+name: Windows build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 360
+    env:
+      QT_DIR: C:\Qt\6.12.0\msvc2022_64
+      VCPKG_CACHE_DIR: C:\vcpkg-cache
+      VCPKG_BINARY_SOURCES: clear;files,C:\vcpkg-cache,readwrite
+      VCPKG_DISABLE_METRICS: "1"
+    steps:
+      - name: Check out Pug and its submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Restore vcpkg binary cache
+        uses: actions/cache/restore@v4
+        with:
+          path: C:\vcpkg-cache
+          key: vcpkg-${{ hashFiles('daemon/contrib/vcpkg/**') }}-${{ github.run_id }}
+          restore-keys: |
+            vcpkg-${{ hashFiles('daemon/contrib/vcpkg/**') }}-
+            vcpkg-
+
+      - name: Install Qt and missing build tools (pinned, hash-checked)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force $env:VCPKG_CACHE_DIR | Out-Null
+          .\extras\scripts\install-deps-windows.ps1 -Component Tools,Qt -QtDir $env:QT_DIR
+
+      - name: Build Pug
+        shell: pwsh
+        run: python extras\scripts\build-windows.py --qt $env:QT_DIR
+
+      - name: Save vcpkg binary cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: C:\vcpkg-cache
+          key: vcpkg-${{ hashFiles('daemon/contrib/vcpkg/**') }}-${{ github.run_id }}
+
+      - name: Upload Pug for Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pug-windows-x64
+          path: |
+            x64/Release
+            !x64/Release/**/*.pdb
+          if-no-files-found: error
+          retention-days: 30

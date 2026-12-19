@@ -22,7 +22,7 @@
 
 AccountSettingsManager::AccountSettingsManager(QObject* parent)
     : QObject {parent}
-    , accountSettings_ {new QSettings("jami.net", "Account", this)}
+    , accountSettings_ {new QSettings("pug.local", "Account", this)}
     , accountSettingsPropertyMap_ {this}
 {}
 

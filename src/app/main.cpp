@@ -65,8 +65,8 @@ main(int argc, char* argv[])
     unsetenv("QT_STYLE_OVERRIDE");
 #endif
 
-    QApplication::setApplicationName(QStringLiteral("Jami"));
-    QApplication::setOrganizationDomain(QStringLiteral("jami.net"));
+    QApplication::setApplicationName(QStringLiteral("Pug"));
+    QApplication::setOrganizationDomain(QStringLiteral("pug.local"));
     QApplication::setQuitOnLastWindowClosed(false);
     QCoreApplication::setApplicationVersion(BUILD_VERSION_STRING);
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts, true);

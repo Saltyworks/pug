@@ -273,7 +273,7 @@ Window {
         }
 
         // Quiet check for updates on start if set to.
-        if (Qt.platform.os.toString() === "windows") {
+        if (AppVersionManager.isUpdaterEnabled()) {
             if (UtilsAdapter.getAppValue(Settings.AutoUpdate)) {
                 AppVersionManager.checkForUpdates(true);
                 AppVersionManager.setAutoUpdateCheck(true);

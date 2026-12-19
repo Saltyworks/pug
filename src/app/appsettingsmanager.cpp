@@ -29,7 +29,7 @@ const QString defaultDownloadPath = QStandardPaths::writableLocation(QStandardPa
 
 AppSettingsManager::AppSettingsManager(QObject* parent)
     : QObject(parent)
-    , settings_(new QSettings("jami.net", "Jami", this))
+    , settings_(new QSettings("pug.local", "Pug", this))
 {
     for (int i = 0; i < static_cast<int>(Settings::Key::COUNT__); ++i) {
         auto key = static_cast<Settings::Key>(i);

@@ -195,9 +195,7 @@ AppVersionManager::isCurrentVersionBeta()
 bool
 AppVersionManager::isUpdaterEnabled()
 {
-#ifdef Q_OS_WIN
-    return true;
-#endif
+    // Pug: Jami's updater would download Jami itself, so it is disabled.
     return false;
 }
 

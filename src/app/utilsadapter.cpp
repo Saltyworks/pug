@@ -205,7 +205,7 @@ UtilsAdapter::getDefaultRecordPath() const
 bool
 UtilsAdapter::createStartupLink()
 {
-    return Utils::CreateStartupLink(L"Jami");
+    return Utils::CreateStartupLink(L"Pug");
 }
 
 QString
@@ -217,7 +217,7 @@ UtilsAdapter::GetRingtonePath()
 bool
 UtilsAdapter::checkStartupLink()
 {
-    return Utils::CheckStartupLink(L"Jami");
+    return Utils::CheckStartupLink(L"Pug");
 }
 
 const QString
@@ -504,7 +504,7 @@ UtilsAdapter::getDirScreenshot()
 {
     QString screenshotPath = lrcInstance_->accountModel().screenshotDirectory;
     if (screenshotPath.isEmpty()) {
-        QString folderName = "Jami";
+        QString folderName = "Pug";
         auto picture = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
         QDir dir;
         dir.mkdir(picture + QDir::separator() + folderName);
@@ -537,12 +537,12 @@ UtilsAdapter::getDirDownload()
 void
 UtilsAdapter::setRunOnStartUp(bool state)
 {
-    if (Utils::CheckStartupLink(L"Jami")) {
+    if (Utils::CheckStartupLink(L"Pug")) {
         if (!state) {
-            Utils::DeleteStartupLink(L"Jami");
+            Utils::DeleteStartupLink(L"Pug");
         }
     } else if (state) {
-        Utils::CreateStartupLink(L"Jami");
+        Utils::CreateStartupLink(L"Pug");
     }
 }
 

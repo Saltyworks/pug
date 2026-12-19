@@ -97,7 +97,7 @@ SystemTray::SystemTray(AppSettingsManager* settingsManager, QObject* parent)
     , pimpl_(std::make_unique<SystemTrayImpl>(this))
 {
 #ifdef USE_LIBNOTIFY
-    notify_init("Jami");
+    notify_init("Pug");
 
     // get notify server info
     char* name = nullptr;

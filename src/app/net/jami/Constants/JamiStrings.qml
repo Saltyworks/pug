@@ -21,7 +21,7 @@ import QtQuick
 import net.jami.Helpers 1.1
 
 Item {
-    readonly property string appTitle: "Jami"
+    readonly property string appTitle: "Pug"
     readonly property string httpUserAgentName: "jami"
 
     // Misc

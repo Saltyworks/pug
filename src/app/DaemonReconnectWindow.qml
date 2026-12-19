@@ -28,7 +28,7 @@ ApplicationWindow {
     property bool connectionFailed: false
     property int preferredMargin: 15
 
-    title: "Jami"
+    title: "Pug"
 
     width: 600
     height: 500
