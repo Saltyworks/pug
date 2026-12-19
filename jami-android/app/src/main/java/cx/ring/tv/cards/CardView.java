@@ -91,8 +91,8 @@ public class CardView extends BaseCardView {
 
         mInfoArea = findViewById(androidx.leanback.R.id.info_field);
 
-        Typeface mulishBold = ResourcesCompat.getFont(getContext(), cx.ring.R.font.mulish_semibold);
-        Typeface mulishRegular = ResourcesCompat.getFont(getContext(), cx.ring.R.font.mulish_regular);
+        Typeface mulishBold = ResourcesCompat.getFont(getContext(), cx.ring.R.font.manrope_semibold);
+        Typeface mulishRegular = ResourcesCompat.getFont(getContext(), cx.ring.R.font.manrope_regular);
 
         if (hasImageOnly) {
             removeView(mInfoArea);

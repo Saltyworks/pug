@@ -13,14 +13,14 @@
         android:layout_height="wrap_content"
             android:textSize="20sp"
         android:textStyle="bold"
-        android:fontFamily="@font/ubuntu_medium"/>
+        android:fontFamily="@font/manrope_semibold"/>
 
     <TextView
         android:id="@+id/subtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="16sp"
-        android:fontFamily="@font/mulish_regular"/>
+        android:fontFamily="@font/pug_sans"/>
 
     <FrameLayout
         android:layout_width="match_parent"

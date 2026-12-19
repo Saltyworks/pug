@@ -23,7 +23,7 @@
         android:textSize="16sp"
         android:paddingRight="17dp"
         android:paddingLeft="17dp"
-        android:fontFamily="@font/ubuntu_regular"
+        android:fontFamily="@font/pug_sans"
         tools:text="Start audio call" />
 
 </RelativeLayout>

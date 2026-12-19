@@ -74,6 +74,8 @@ adb("install", "-r", "-g", APK, check=True)
 
 def tour():
     adb("shell", "pm", "clear", PKG)
+    for perm in ("POST_NOTIFICATIONS", "CAMERA", "RECORD_AUDIO", "READ_CONTACTS"):
+        adb("shell", "pm", "grant", PKG, "android.permission." + perm)
     if MODE == "light":
         # Pug starts dark, so turn its dark mode setting off before the first launch.
         adb("root")
@@ -123,12 +125,23 @@ def tour():
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
         time.sleep(2)
 
-    p = find(text="More options")
-    if p:
-        adb("shell", "input", "tap", str(p[0]), str(p[1]))
+    if tap(rid="menu_overflow", wait=5):
         shot("09-menu")
-        adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        time.sleep(2)
+        for name, label in (("09a-app-settings", "App Settings"),
+                            ("09b-account-settings", "Account Settings"),
+                            ("09c-about", "About Pug")):
+            if find(text=label) is None:
+                tap(rid="menu_overflow", wait=5)
+            if tap(text=label, wait=5):
+                time.sleep(2)
+                shot(name)
+                adb("shell", "input", "swipe", "540", "1900", "540", "700", "300")
+                shot(name + "-lower")
+                adb("shell", "input", "keyevent", "KEYCODE_BACK")
+                time.sleep(2)
+        if find(rid="new_swarm_fab") is None:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+            time.sleep(2)
 
     # Look somebody up in the directory to open a chat and send a message.
     tap(rid="new_swarm_fab")

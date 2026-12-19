@@ -58,7 +58,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/manrope_semibold"
                 android:gravity="start"
                 android:singleLine="true"
                 android:maxLines="1"

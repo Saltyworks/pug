@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:fontFamily="@font/ubuntu_medium"
+            android:fontFamily="@font/manrope_semibold"
             android:textSize="16sp"
             android:textColor="@color/white"
             android:visibility="gone"
@@ -33,7 +33,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textSize="12sp"
-            android:fontFamily="@font/ubuntu_regular"
+            android:fontFamily="@font/pug_sans"
             android:visibility="gone"
             tools:text="account name"
             tools:visibility="visible" />

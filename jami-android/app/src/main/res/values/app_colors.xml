@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="color_primary_light">#F5A94D</color>
-    <color name="color_primary_dark">#8F4A0F</color>
+    <color name="color_primary_dark">#B4530A</color>
     <color name="color_primary_light_container">#FBE3C4</color>
     <color name="color_secondary">#2A1D14</color>
 
     <color name="color_primary_light_translucent">#B0F5A94D</color>
-    <color name="color_primary_dark_translucent">#B08F4A0F</color>
+    <color name="color_primary_dark_translucent">#B0B4530A</color>
 
     <color name="color_bottom_sheet_background">#E61A1918</color>
 </resources>

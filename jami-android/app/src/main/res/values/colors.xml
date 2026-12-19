@@ -28,7 +28,7 @@
     <color name="text_color_primary_dark">@color/abc_primary_text_material_dark</color>
     <color name="text_color_secondary_dark">@color/abc_secondary_text_material_dark</color>
 
-    <color name="conversation_primary_background">#AD5A14</color>
+    <color name="conversation_primary_background">#B4530A</color>
     <color name="conversation_secondary_background">#ECE7E0</color>
     <color name="conversation_message_input_background">@color/white</color>
     <color name="conversation_primary_selection">#57504A</color>
@@ -61,7 +61,7 @@
     <color name="text_color">#2B2622</color>
     <color name="text_hint">@color/color_primary_dark</color>
     <color name="button_border">@color/color_primary_dark</color>
-    <color name="chip_background">#338F4A0F</color>
+    <color name="chip_background">#33B4530A</color>
 
     <color name="settings_option_background">#F1EDE7</color>
     <color name="settings_submenu_header">#8A8179</color>
@@ -83,12 +83,12 @@
     <color name="searchbar_color">#F1EDE7</color>
     <color name="contact_list_details_background">#DDEFEA</color>
     <color name="contact_list_details_text">#225D50</color>
-    <color name="fab_background_color">#8F4A0F</color>
+    <color name="fab_background_color">#B4530A</color>
     <color name="fab_text_color">#FFFFFF</color>
 
     <!--  InvitationCard  -->
     <color name="invitation_card_background_color">#2A1D14</color>
-    <color name="invitation_card_badge_color">#AD5A14</color>
+    <color name="invitation_card_badge_color">#B4530A</color>
     <color name="invitation_card_text_color">#FFFFFF</color>
     <color name="invitation_card_on_surface_text_color">#FFFFFF</color>
     <color name="invitation_card_on_badge_text_color">#FFFFFF</color>
@@ -97,9 +97,9 @@
 
     <!--  JamiId  -->
     <color name="jami_id_background_color">#4CFFFFFF</color>
-    <color name="jami_id_surface_color">#8F4A0F</color>
-    <color name="jami_id_validate_background_disabled_color">#4C8F4A0F</color>
-    <color name="jami_id_validate_background_enabled_color">#CC8F4A0F</color>
+    <color name="jami_id_surface_color">#B4530A</color>
+    <color name="jami_id_validate_background_disabled_color">#4CB4530A</color>
+    <color name="jami_id_validate_background_enabled_color">#CCB4530A</color>
     <color name="jami_id_validate_icon_enabled_color">@color/white</color>
     <color name="jami_id_validate_icon_disabled_color">#4DFFFFFF</color>
     <color name="jami_id_info_color">#4D4D4D</color>
@@ -111,9 +111,9 @@
     <color name="call_drawable_color">@color/white</color>
     <color name="call_missed_text_message">#A7A7A7</color>
     <color name="icon_background_color">#FFFFFF</color>
-    <color name="link_peer_color">#8F4A0F</color>
+    <color name="link_peer_color">#B4530A</color>
     <color name="msg_display_name">#8A8179</color>
-    <color name="menu_conversation_icons">#8F4A0F</color>
+    <color name="menu_conversation_icons">#B4530A</color>
     <color name="accept_call_button">#48454E</color>
     <color name="file_time_text_in">#99000000</color>
     <color name="file_time_text_out">#99FFFFFF</color>
@@ -141,7 +141,7 @@
 
     <!--  Donation Card  -->
     <color name="donation_card_background_color">#F3E6D6</color>
-    <color name="donation_card_button_color">#8F4A0F</color>
+    <color name="donation_card_button_color">#B4530A</color>
     <color name="donation_card_favorite_color">#FF0045</color>
 
 
@@ -155,7 +155,7 @@
     <color name="outline_variant">#E3DDD5</color>
     <color name="text_primary">#1C1917</color>
     <color name="text_secondary">#6B645D</color>
-    <color name="accent">#8F4A0F</color>
+    <color name="accent">#B4530A</color>
     <color name="on_accent">#FFFFFF</color>
     <color name="accent_container">#FBE3C4</color>
     <color name="on_accent_container">#4A2607</color>

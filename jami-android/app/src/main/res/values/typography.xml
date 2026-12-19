@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The Material text styles, set in Pug's typeface. -->
+    <style name="TextAppearance.Material3.BodyLarge" parent="TextAppearance.M3.Sys.Typescale.BodyLarge">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.BodyLarge.Emphasized" parent="TextAppearance.M3.Sys.Typescale.BodyLarge.Emphasized">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.BodyMedium" parent="TextAppearance.M3.Sys.Typescale.BodyMedium">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.BodyMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.BodyMedium.Emphasized">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.BodySmall" parent="TextAppearance.M3.Sys.Typescale.BodySmall">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.BodySmall.Emphasized" parent="TextAppearance.M3.Sys.Typescale.BodySmall.Emphasized">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplayLarge" parent="TextAppearance.M3.Sys.Typescale.DisplayLarge">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplayLarge.Emphasized" parent="TextAppearance.M3.Sys.Typescale.DisplayLarge.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplayMedium" parent="TextAppearance.M3.Sys.Typescale.DisplayMedium">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplayMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.DisplayMedium.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplaySmall" parent="TextAppearance.M3.Sys.Typescale.DisplaySmall">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.DisplaySmall.Emphasized" parent="TextAppearance.M3.Sys.Typescale.DisplaySmall.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineLarge" parent="TextAppearance.M3.Sys.Typescale.HeadlineLarge">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineLarge.Emphasized" parent="TextAppearance.M3.Sys.Typescale.HeadlineLarge.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineMedium" parent="TextAppearance.M3.Sys.Typescale.HeadlineMedium">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.HeadlineMedium.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineSmall" parent="TextAppearance.M3.Sys.Typescale.HeadlineSmall">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.HeadlineSmall.Emphasized" parent="TextAppearance.M3.Sys.Typescale.HeadlineSmall.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelLarge" parent="TextAppearance.M3.Sys.Typescale.LabelLarge">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelLarge.Emphasized" parent="TextAppearance.M3.Sys.Typescale.LabelLarge.Emphasized">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelMedium" parent="TextAppearance.M3.Sys.Typescale.LabelMedium">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.LabelMedium.Emphasized">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelSmall" parent="TextAppearance.M3.Sys.Typescale.LabelSmall">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.LabelSmall.Emphasized" parent="TextAppearance.M3.Sys.Typescale.LabelSmall.Emphasized">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleLarge" parent="TextAppearance.M3.Sys.Typescale.TitleLarge">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleLarge.Emphasized" parent="TextAppearance.M3.Sys.Typescale.TitleLarge.Emphasized">
+        <item name="fontFamily">@font/manrope_bold</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleMedium" parent="TextAppearance.M3.Sys.Typescale.TitleMedium">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleMedium.Emphasized" parent="TextAppearance.M3.Sys.Typescale.TitleMedium.Emphasized">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleSmall" parent="TextAppearance.M3.Sys.Typescale.TitleSmall">
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+    </style>
+    <style name="TextAppearance.Material3.TitleSmall.Emphasized" parent="TextAppearance.M3.Sys.Typescale.TitleSmall.Emphasized">
+        <item name="fontFamily">@font/pug_sans</item>
+        <item name="android:fontFamily">@font/pug_sans</item>
+    </style>
+</resources>

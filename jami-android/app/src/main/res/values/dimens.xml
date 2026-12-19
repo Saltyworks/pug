@@ -80,7 +80,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <dimen name="wizard_card_height">420dp</dimen>
     <dimen name="wizard_image_background">180dp</dimen>
     <dimen name="wizard_card_radius">24dp</dimen>
-    <dimen name="wizard_card_padding">22dp</dimen>
+    <dimen name="wizard_card_padding">24dp</dimen>
     <dimen name="wizard_text_size">14sp</dimen>
     <dimen name="wizard_card_button_width">250dp</dimen>
 

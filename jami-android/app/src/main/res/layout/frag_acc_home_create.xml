@@ -26,7 +26,7 @@
                 android:adjustViewBounds="true"
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitCenter"
-                app:srcCompat="@drawable/ic_jami_full_logo" />
+                app:srcCompat="@drawable/pug_badge" />
 
             <TextView
                 android:layout_width="match_parent"

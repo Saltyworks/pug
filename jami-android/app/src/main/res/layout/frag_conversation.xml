@@ -80,7 +80,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:ellipsize="middle"
                     android:singleLine="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/manrope_semibold"
                     android:textColor="@color/colorOnSurface"
                     android:textSize="17sp"
                     tools:text="@tools:sample/first_names" />
