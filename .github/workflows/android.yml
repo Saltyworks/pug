@@ -20,7 +20,7 @@ env:
   PLATFORM: "android-37.0"
   SWIG_VERSION: "4.4.1"
   RUST_VERSION: "1.97.1"
-  ABI: arm64-v8a
+  TARGET_ABI: arm64-v8a
   VERSION_NAME: 1.0.${{ github.run_number }}
 
 jobs:
@@ -93,9 +93,9 @@ jobs:
             daemon/contrib/tarballs
             daemon/contrib/aarch64-linux-android
             daemon/contrib/build-aarch64-linux-android
-          key: contrib-${{ env.ABI }}-${{ env.NDK_VERSION }}-${{ hashFiles('daemon/contrib/src/**') }}
+          key: contrib-${{ env.TARGET_ABI }}-${{ env.NDK_VERSION }}-${{ hashFiles('daemon/contrib/src/**') }}
           restore-keys: |
-            contrib-${{ env.ABI }}-${{ env.NDK_VERSION }}-
+            contrib-${{ env.TARGET_ABI }}-${{ env.NDK_VERSION }}-
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -131,7 +131,7 @@ jobs:
           (cd daemon/bin/jni && PACKAGEDIR="$GITHUB_WORKSPACE/jami-android/libjamiclient/src/main/java" ./make-swig.sh)
           cd jami-android
           if [ "$SIGNED" = true ]; then TASK=assembleNoPushRelease; else TASK=assembleNoPushDebug; fi
-          ./gradlew --no-daemon -Parchs="$ABI" "$TASK"
+          ./gradlew --no-daemon -Parchs="$TARGET_ABI" "$TASK"
           mkdir -p "$GITHUB_WORKSPACE/out"
           find app/build/outputs/apk -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/out/Pug-$VERSION_NAME.apk" \;
           ls -la "$GITHUB_WORKSPACE/out"
