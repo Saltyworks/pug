@@ -152,11 +152,20 @@ jobs:
           path: out/*.apk
 
       - name: Publish release
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && env.SIGNED == 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION_NAME" "out/Pug-$VERSION_NAME.apk" \
+          if [ "$SIGNED" = true ]; then
+            FLAGS=""
+            TITLE="Pug $VERSION_NAME"
+            NOTES="Pug $VERSION_NAME for Android. Download the APK below to install, or update from inside the app."
+          else
+            # Test builds are pre-releases, which the in-app updater ignores.
+            FLAGS="--prerelease"
+            TITLE="Pug $VERSION_NAME (test build)"
+            NOTES="Test build of Pug $VERSION_NAME. It is not signed with the release key, so it cannot update a release install."
+          fi
+          gh release create "v$VERSION_NAME" "out/Pug-$VERSION_NAME.apk" $FLAGS \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Pug $VERSION_NAME" \
-            --notes "Pug $VERSION_NAME for Android. Download the APK below to install, or update from inside the app."
+            --title "$TITLE" --notes "$NOTES"
