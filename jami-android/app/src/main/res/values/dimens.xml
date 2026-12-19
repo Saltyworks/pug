@@ -67,7 +67,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     <!--  Buttons  -->
     <dimen name="button_padding">16dp</dimen>
-    <dimen name="button_corner_radius">12dp</dimen>
+    <dimen name="button_corner_radius">28dp</dimen>
 
     <!--  Wizard  -->
     <dimen name="wizard_button_width">340dp</dimen>
@@ -79,7 +79,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <dimen name="wizard_card_width">330dp</dimen>
     <dimen name="wizard_card_height">420dp</dimen>
     <dimen name="wizard_image_background">180dp</dimen>
-    <dimen name="wizard_card_radius">@dimen/button_corner_radius</dimen>
+    <dimen name="wizard_card_radius">24dp</dimen>
     <dimen name="wizard_card_padding">22dp</dimen>
     <dimen name="wizard_text_size">14sp</dimen>
     <dimen name="wizard_card_button_width">250dp</dimen>
@@ -100,7 +100,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <dimen name="thumb_shadow_offset">2dp</dimen>
 
     <dimen name="bottom_sheet_radius">16dp</dimen>
-    <dimen name="edit_text_radius">12dp</dimen>
+    <dimen name="edit_text_radius">16dp</dimen>
     <dimen name="dialog_radius">@dimen/bottom_sheet_radius</dimen>
     <dimen name="feed_creation_content_padding">24dp</dimen>
 
@@ -117,7 +117,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <dimen name="conversation_avatar_size">32dp</dimen>
     <dimen name="conversation_avatar_size_small">16dp</dimen>
     <dimen name="conversation_message_radius">20dp</dimen>
-    <dimen name="conversation_message_minor_radius">3dp</dimen>
+    <dimen name="conversation_message_minor_radius">6dp</dimen>
     <dimen name="conversation_timestamp_textsize">12sp</dimen>
     <dimen name="conversation_status_icon_size">14dp</dimen>
     <dimen name="conversation_menu_item_height">40dp</dimen>

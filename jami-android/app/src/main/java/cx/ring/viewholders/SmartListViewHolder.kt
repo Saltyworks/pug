@@ -120,15 +120,15 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
                     } else {
                         binding.convLastItem.visibility = View.GONE
                     }
-                    if (!lastEvent.isRead && lastEvent.isIncoming) {
-                        binding.convParticipant.setTypeface(null, Typeface.BOLD)
-                        binding.convLastTime.setTypeface(null, Typeface.BOLD)
-                        binding.convLastItem.setTypeface(null, Typeface.BOLD)
-                    } else {
-                        binding.convParticipant.setTypeface(null, Typeface.NORMAL)
-                        binding.convLastTime.setTypeface(null, Typeface.NORMAL)
-                        binding.convLastItem.setTypeface(null, Typeface.NORMAL)
-                    }
+                    val unread = !lastEvent.isRead && lastEvent.isIncoming
+                    val style = if (unread) Typeface.BOLD else Typeface.NORMAL
+                    binding.convParticipant.setTypeface(Typeface.create("sans-serif-medium", style))
+                    binding.convLastItem.setTypeface(null, style)
+                    binding.convLastItem.setTextColor(itemView.context.getColor(
+                        if (unread) R.color.text_primary else R.color.text_secondary))
+                    binding.convLastTime.setTextColor(itemView.context.getColor(
+                        if (unread) R.color.accent else R.color.text_secondary))
+                    binding.unreadDot.isVisible = unread
                     if (fade) {
                         binding.convInfo.startAnimation(fadeIn())
                     }

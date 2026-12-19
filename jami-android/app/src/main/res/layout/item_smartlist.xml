@@ -18,21 +18,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="72dp"
+    android:minHeight="76dp"
     android:background="@drawable/background_item_smartlist"
-    android:foreground="?attr/selectableItemBackground"
     android:descendantFocusability="blocksDescendants"
-    android:paddingLeft="16dp"
-    android:paddingTop="8dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="20dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="10dp">
 
     <cx.ring.views.AvatarView
         android:id="@+id/photo"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
         android:layout_centerVertical="true"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="14dp"
         tools:uri="@tools:sample/us_phones"
         tools:avatar="@tools:sample/avatars" />
 
@@ -51,22 +50,21 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:baselineAligned="false"
-            android:paddingBottom="3dp">
+            android:paddingBottom="4dp">
 
             <TextView
                 android:id="@+id/conv_participant"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="middle"
-                android:fontFamily="@font/ubuntu_regular"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
                 android:gravity="start"
                 android:singleLine="true"
                 android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="@dimen/text_size_medium"
-                android:textStyle="bold"
+                android:textSize="16sp"
                 tools:text="@tools:sample/full_names" />
 
             <cx.ring.views.ContactListsView
@@ -77,35 +75,44 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:visibility="gone"
                 tools:visibility="visible"/>
 
+            <TextView
+                android:id="@+id/conv_last_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:maxLines="1"
+                tools:text="2 days ago" />
+
         </LinearLayout>
+
+        <View
+            android:id="@+id/unread_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_alignParentEnd="true"
+            android:layout_below="@id/conv_title"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/background_unread_dot"
+            android:visibility="gone"
+            tools:visibility="visible" />
 
         <TextView
             android:id="@+id/conv_last_item"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/conv_title"
-            android:layout_marginStart="5dp"
-            android:layout_toEndOf="@id/conv_last_time"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@id/unread_dot"
+            android:layout_marginEnd="12dp"
             android:ellipsize="end"
-            android:fontFamily="@font/ubuntu_regular"
             android:gravity="start"
             android:maxLines="1"
             android:textAlignment="viewStart"
-            android:textColor="@color/textColorSecondary"
-            android:textSize="@dimen/text_size_small"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
             tools:text="Ongoing call of 56 secs" />
-
-        <TextView
-            android:id="@+id/conv_last_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/conv_title"
-            android:fontFamily="@font/ubuntu_regular"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="@dimen/text_size_small"
-            android:textStyle="bold"
-            android:maxLines="1"
-            tools:text="2 days ago" />
 
     </RelativeLayout>
 
