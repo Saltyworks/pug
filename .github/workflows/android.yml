@@ -17,7 +17,7 @@ env:
   NDK_VERSION: "30.0.16248370"
   CMAKE_VERSION: "4.1.2"
   BUILD_TOOLS: "37.0.0"
-  PLATFORM: "android-37"
+  PLATFORM: "android-37.0"
   SWIG_VERSION: "4.4.1"
   RUST_VERSION: "1.97.1"
   ABI: arm64-v8a
