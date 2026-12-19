@@ -9,5 +9,5 @@
                 android:startColor="#F7B458" />
         </shape>
     </item>
-    <item android:drawable="@drawable/ic_launcher_foreground" />
+    <item android:drawable="@drawable/ic_pug" />
 </layer-list>
