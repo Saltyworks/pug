@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">Αριθμητικό Πληκτρολόγιο</string>
+  <string name="contact_unblock">Ανοίξτε την μπλοκ</string>
+  <string name="file_download_button">Λήψη</string>
+  <string name="control_play">Αναπαραγωγή</string>
+  <string name="control_replay">Απάντηση</string>
+  <string name="control_pause">Παύση</string>
+  <string name="searchbar_navigation_account">Επιλογή λογαριασμού</string>
+  <string name="collab_format_bold"> Έντονα</string>
+  <string name="collab_format_italic">Πλάγια</string>
+  <string name="collab_format_strike">Διακριτή διαγραφή</string>
+  <string name="collab_format_size">Μέγεθος γραμματοσειράς</string>
+  <string name="collab_undo">Αναίρεση</string>
+</resources>

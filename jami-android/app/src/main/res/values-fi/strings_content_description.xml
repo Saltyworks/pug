@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="contact_quick_call_description">Pikapuhelu</string>
+  <string name="contact_picture_description">Henkilön kuva</string>
+  <string name="dial_numeric_pad">Numerot</string>
+  <string name="contact_unblock">Poista esto</string>
+  <string name="video_extensions">Videolaajennukset</string>
+  <string name="file_download_button">Lataa</string>
+  <string name="control_play">Toista</string>
+  <string name="control_replay">Uudelleen</string>
+  <string name="control_pause">Pysäytä</string>
+  <string name="searchbar_navigation_account">Valitse tili</string>
+  <string name="add_conversation_member">Lisää keskusteluun jäsen</string>
+  <string name="qrcode_to_scan">Luettava QR-koodi</string>
+  <string name="collab_format_bold">Lihavointi</string>
+  <string name="collab_format_italic">Kursivointi</string>
+  <string name="collab_format_underline">Alleviivaa</string>
+  <string name="collab_format_strike">Yliviivattu</string>
+  <string name="collab_format_h1">Otsikko 1</string>
+  <string name="collab_format_h2">Otsikko 2</string>
+  <string name="collab_format_h3">Otsikko 3</string>
+  <string name="collab_format_bullet_list">Luettelomerkki</string>
+  <string name="collab_format_ordered_list">Numeroitu</string>
+  <string name="collab_format_align_left">Tasaa vasemmalle</string>
+  <string name="collab_format_align_center">Keskitä</string>
+  <string name="collab_format_align_right">Tasaa oikealle</string>
+  <string name="collab_format_align_justify">Tasaa sisältö</string>
+  <string name="collab_format_link">Lisää linkki</string>
+  <string name="collab_format_image">Lisää kuva</string>
+  <string name="collab_format_clear">Tyhjennä muotoilu</string>
+  <string name="collab_format_paragraph_style">Kappaletyyli</string>
+  <string name="collab_format_font">Fontti</string>
+  <string name="collab_format_size">Kirjasinkoko</string>
+  <string name="collab_format_alignment">Kappaleen tasaus</string>
+  <string name="collab_format_choice">%1$s: %2$s</string>
+  <string name="collab_undo">Peru</string>
+  <string name="collab_redo">Tee uudelleen</string>
+</resources>

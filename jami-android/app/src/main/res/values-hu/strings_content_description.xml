@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="contact_quick_call_description">Gyors hívás</string>
+  <string name="contact_picture_description">Kapcsolattartókép</string>
+  <string name="dial_numeric_pad">Tárcsázó</string>
+  <string name="contact_unblock">Letiltás feloldása</string>
+  <string name="video_extensions">Videóbővítmények</string>
+  <string name="file_download_button">Letöltés</string>
+  <string name="control_play">Lejátszás</string>
+  <string name="control_replay">Visszajátszás</string>
+  <string name="control_pause">Megállítás</string>
+  <string name="searchbar_navigation_account">Fiók kijelölése</string>
+  <string name="add_conversation_member">Beszélgetési tag hozzáadása</string>
+  <string name="qrcode_to_scan">QR-kód a beolvasáshoz</string>
+  <string name="collab_format_bold">Félkövér</string>
+  <string name="collab_format_italic">Dőlt</string>
+  <string name="collab_format_strike">Áthúzott</string>
+  <string name="collab_format_size">Betűméret</string>
+  <string name="collab_undo">Visszavonás</string>
+  <string name="collab_redo">Ismét</string>
+</resources>

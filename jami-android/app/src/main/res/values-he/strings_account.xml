@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings related to account edition screen-->
+  <string name="ic_delete_menu">מחק</string>
+  <string name="ic_advanced_menu">הגדרות מתקדמות</string>
+  <string name="ic_blacklist_menu">אנשי קשר חסומים</string>
+  <!--Strings related to account creation-->
+  <string name="add_ring_account_title">הוספת חשבון</string>
+  <string name="add_sip_account_title">הוסף חשבון SIP</string>
+  <string name="ring_account_default_name">חשבון ג\'מי %1$s</string>
+  <string name="prompt_alias">כינוי</string>
+  <string name="prompt_hostname">שם מארח</string>
+  <string name="prompt_username">שם משתמש</string>
+  <string name="prompt_password">סיסמה</string>
+  <string name="action_create">ליצור חשבון</string>
+  <string name="action_create_short">צור</string>
+  <string name="action_register">הירשם</string>
+  <string name="action_settings">הגדרות</string>
+  <string name="error_field_required">שדה זה הינו חובה</string>
+  <string name="dialog_wait_create">הוספת חשבון</string>
+  <string name="dialog_wait_create_details">אנא המתן בעוד שחשבונך החדש מתווסף...</string>
+  <string name="dialog_wait_update">עדכון חשבון</string>
+  <string name="dialog_wait_update_details">אנא חכו עד שהחשבון החדש שלכם יחדש...</string>
+  <string name="account_type_ip2ip">חשבון IP</string>
+  <string name="help_ring">חשבון ג\'מי מאפשר לך להגיע לאנשים בצורה בטוחה בזוג לשוג דרך רשת מופצת לחלוטין.</string>
+  <string name="help_sip_title">הוסף חשבון SIP</string>
+  <string name="help_sip">הגדר חשבון SIP קיים</string>
+  <string name="create_sip_account">הגדר חשבון SIP</string>
+  <!--Strings related to account deletion-->
+  <!--AccountManagementFragment-->
+  <string name="empty_account_list">אין חשבון רשום</string>
+  <string name="normal_accounts_titles">חשבונות</string>
+  <string name="normal_devices_titles">מכשירים מחוברים</string>
+  <string name="account_device_revoke">מכשיר ביטול</string>
+  <string name="account_device_revocation_success_title">הצלחה</string>
+  <string name="account_device_revocation_success">המכשיר נלקח עכשיו!</string>
+  <string name="account_device_revocation_wrong_password">סיסמה שגויה.</string>
+  <string name="account_device_revocation_unknown_device">מכשיר לא ידוע.</string>
+  <string name="account_device_revocation_error_unknown">טעות לא ידועה.</string>
+  <string name="account_password_change">לשנות סיסמה</string>
+  <string name="account_password_set">הגדיר סיסמה</string>
+  <string name="account_password_summary">לנהל את הסיסמה של החשבון שלך.</string>
+  <string name="account_password_change_wait_message">שינוי סיסמה לחשבון</string>
+  <!--Basic Details-->
+  <string name="account_preferences_basic_tab">כלליות</string>
+  <string name="account_basic_category">הגדרות בסיסיות</string>
+  <string name="account_alias_label">שם תצוגה</string>
+  <string name="account_hostname_label">שם מארח</string>
+  <string name="account_bootstrap_label">קישור תחיל</string>
+  <string name="account_name_server_label">שרת שמות</string>
+  <string name="account_username_label">שם משתמש</string>
+  <string name="account_password_label">סיסמה</string>
+  <string name="account_optionnal_category">הגדרות רשות</string>
+  <string name="account_useragent_label">סוכן משתמש</string>
+  <string name="account_autoanswer_label">מענה אוטומטי</string>
+  <string name="account_rendezvous_label">מצב הפגישה</string>
+  <string name="account_rendezvous_summary">במצב Rendezvous, שיחות נכנסות יוסופרו לחדר מפגשים.</string>
+  <string name="account_upnp_label">תפעיל UPnP</string>
+  <string name="account_proxy_field">פרוקסי</string>
+  <!--Extension Details-->
+  <string name="account_preferences_extension_tab">תוספים</string>
+  <!--Audio Details-->
+  <string name="account_audio_label">אודיו</string>
+  <string name="account_preferences_media_tab">מדיה</string>
+  <string name="account_ringtone_label">רינגטונים</string>
+  <string name="account_ringtone_enabled_label">הפעל רינגטון</string>
+  <string name="account_ringtone_path_label">נציב רינגטון</string>
+  <string name="account_ringtone_custom_label">השתמש בטון צלצול מותאם</string>
+  <string name="account_ringtone_title">בחר צליל צלצול</string>
+  <string name="account_ringtone_summary">בחר צליל צלצול או בחר את שלך</string>
+  <!--Video Details-->
+  <string name="account_video_label">וידאו</string>
+  <string name="account_video_enable">אפשר וידאו</string>
+  <!--Advanced Details-->
+  <string name="account_preferences_advanced_tab">מתקדם</string>
+  <string name="account_read_receipts_label">אישורי קריאה</string>
+  <string name="account_read_receipts_summary">שלח ובקש אישורי מסירה וקריאה שיישלחו כאשר הודעות נמסרות או נקראות.</string>
+  <string name="account_call_settings_title">הגדרות שיחות</string>
+  <string name="account_dht_public_in_calls_label">אפשרת שיחות נכנסות ממגעים לא ידועים</string>
+  <string name="account_registration_exp_label">רישום פוקע</string>
+  <string name="account_local_interface_label">ממשק מקומי</string>
+  <string name="account_local_port_label">פורט מקומי</string>
+  <string name="account_stun_enable_label">השתמש ב- STUN</string>
+  <string name="account_accept_files">לקבל קבצים נכנסים באופן אוטומטי</string>
+  <string name="account_conversation_settings_title">הגדרות שיחה</string>
+  <string name="account_accept_files_max_size">גודל הקובץ המקסימלי לקבל באופן אוטומטי</string>
+  <string name="account_accept_files_never">לעולם אל תקבלו אוטומטית</string>
+  <string name="account_accept_files_always">תמיד לקבל אוטומטית</string>
+  <string name="size_mb">%1$d MB</string>
+  <string name="account_turn_enable_label">השתמש ב- TURN</string>
+  <string name="account_turn_server_label">שרת TURN</string>
+  <string name="account_turn_username_label">שם משתמש TURN</string>
+  <string name="account_turn_password_label">סיסמה TURN</string>
+  <string name="account_published_same_as_local_label">פורסם באותו אופן כמו מקומי</string>
+  <string name="account_published_port_label">פורסם</string>
+  <string name="account_published_address_label">כתובת פורסמה</string>
+  <string name="disabled">איכותי</string>
+  <string name="enabled">מאופשר</string>
+  <string name="default_value">שגרתי</string>
+  <string name="account_proxy_label">דה\"ט פרוקסי</string>
+  <string name="account_proxy_enable_label">השתמש ב- DHT proxy</string>
+  <string name="account_proxy_server_label">כתובת ד\"ט</string>
+  <string name="account_proxy_server_list_label">ד\" ה \"ר\" רשימת הד\" ה \"ר\"</string>
+  <string name="account_sip_proxy_label">פרוקסי</string>
+  <string name="account_peer_discovery_label">גילוי עמיתי מקומי</string>
+  <string name="account_peer_discovery_enable_label">אפשרות גילוי עמיתי מקומי</string>
+  <string name="account_peer_discovery_enable_summary">חיבור לנקודות DHT אחרות המפרסמים ברשת המקומית שלנו</string>
+  <!--Security Details-->
+  <string name="account_credentials_label">נתוני התחברות</string>
+  <string name="account_credentials_edit">עורך אישור</string>
+  <string name="account_credentials_add">הוספת תעודות אישור</string>
+  <!--SRTP Details-->
+  <string name="account_preferences_security_tab">אבטחה</string>
+  <string name="account_srtp_switch_label">הצפן זרמי מדיה (SRTP)</string>
+  <!--SIP-->
+  <!--TLS Details-->
+  <string name="account_tls_transport_switch_label">השתמש בטרנספורט TLS</string>
+  <string name="account_tls_password_label">סיסמה מפתח פרטי</string>
+  <string name="account_rtp_max_port">מרבי</string>
+  <string name="account_rtp_min_port">נומינלי</string>
+  <!--restore/backup-->
+  <string name="account_new_device_password">הכניסו סיסמה העיקרית כדי לפתוח חשבון</string>
+  <string name="error_password_char_count">6 אותיות לפחות</string>
+  <string name="export_account_wait_title">בבקשה חכה...</string>
+  <string name="export_account_wait_message">מידע על חשבונות יצוא</string>
+  <string name="account_export_file">חשבון גיבוי</string>
+  <string name="account_export_file_summary">גיבוי חשבון במכשיר שלך כדי לשחזר אותו מאוחר יותר.</string>
+  <string name="account_enter_password">הכניסו סיסמה</string>
+  <string name="account_contact_me">התקשר אליי על ג\'מי!</string>
+  <string name="update_account">עדכון חשבון</string>
+  <string name="account_migration">חשבון ג\'מי שלך יכול להיות מעודכן. אנא הכניסי את הסיסמה שלך.</string>
+  <string name="ring_account">חשבון ג\'מי</string>
+  <string name="sip_account">חשבון SIP</string>
+  <string name="ring_account_identity">זהות</string>
+  <string name="account_migration_title_dialog">מיגרת חשבונות</string>
+  <string name="account_update_needed">צורך בהעדכון</string>
+  <string name="account_sip_cannot_be_registered_message">אתה יכול להמשיך בתהליך יצירת חשבון או לערוך את המידע שלך כאן. עיתון עדיין אפשרי מאוחר יותר בהגדרות החשבון.</string>
+  <string name="account_no_network_title">טעות רשת</string>
+  <string name="account_device_added_title">מכשיר חשבון הוסף</string>
+  <string name="account_device_updated_title">התקנת החשבון מעודכנת</string>
+  <string name="account_sip_register_anyway">-תתתיר בכל מקרה.</string>
+  <!--TV-->
+  <string name="account_tv_settings_header">הגדרות החשבון</string>
+  <string name="account_tv_advance_settings_header">הגדרות מתקדמות</string>
+  <string name="account_tv_add_contact">הוסף קשר</string>
+  <string name="account_tv_advanced_settings">לשנות את ההגדרות הכלליות</string>
+  <string name="account_tv_about">על אודות Pug</string>
+  <string name="tv_about_version">גרסה</string>
+  <string name="tv_about_license">רישיון</string>
+  <string name="tv_about_author">זכויות יוצרים</string>
+  <string name="tv_about_credits">שבחים</string>
+  <string name="account_link_device">חיבור ממכשיר אחר</string>
+  <string name="account_link_button">חיבור ממערכת</string>
+  <string name="account_link_archive_button">חיבור ממחזקה</string>
+  <string name="account_new_button">ליצור חשבון Pug</string>
+  <string name="account_link_export_button">קישור מכשיר חדש</string>
+  <string name="account_link_show_button">הראה %d יותר מכשיר מקושר</string>
+  <string name="account_link_hide_button">חבוי מכשיר מחובר</string>
+  <string name="account_end_export_button">קרוב</string>
+  <string name="account_export_title">חשבון חיבור למכשירים אחרים</string>
+  <string name="account_connect_server_button">חיבור למשרת ניהול</string>
+  <string name="account_connect_button">חיבור</string>
+  <string name="prompt_server">כתובת שרת הניהול</string>
+  <string name="help_credentials_enter">הכניסה של תעודות אישור של ארגוןך</string>
+  <string name="help_connect_password_enter">הכניסו את הסיסמה של הארגון שלכם</string>
+  <string name="account_connect_prompt_username">שם משתמש</string>
+  <string name="account_connect_server">חיבור למשרת ניהול</string>
+  <!--Name registration-->
+  <string name="error_username_empty">הכניסו שם משתמש</string>
+  <string name="register_name">שם רישום</string>
+  <string name="registered_username">שם משתמש רשום</string>
+  <string name="register_username">רשום שם משתמש ציבורי</string>
+  <string name="register_recommended">מומלץ</string>
+  <string name="username_already_taken">שם משתמש כבר נלקח</string>
+  <string name="invalid_username">שם משתמש לא נכון</string>
+  <string name="unknown_error">טעות לא ידועה. אנא בדוק את חיבור הרשת שלך!</string>
+  <string name="account_status_connecting">מתחבר</string>
+  <string name="account_status_connection_error">טעות חיבור</string>
+  <string name="account_status_online">באינטרנט</string>
+  <string name="account_status_unknown">לא מוכר</string>
+  <string name="account_status_offline">לא מקוונים</string>
+  <string name="account_status_error">שגיאה</string>
+  <!--Create account-->
+  <string name="account_creation_home">ברוך בואך אל Pug</string>
+  <string name="account_creation_profile">יצירת הפרופיל שלך</string>
+  <string name="account_creation_ring">ליצור חשבון ג\'מי שלך</string>
+  <!--Edit profile-->
+  <!--Devices-->
+  <string name="account_revoke_device_hint">הכניסו סיסמה כדי לאשר</string>
+  <string name="enter_password">הכניסו סיסמה</string>
+  <string name="revoke_device_title">מכשיר ביטול</string>
+  <string name="revoke_device_wait_title">בבקשה חכה...</string>
+  <string name="revoke_device_wait_message">מכשיר ביטול</string>
+  <string name="rename_device_title">שמה מחדש של המכשיר</string>
+  <string name="rename_device_button">מכשיר שינוי</string>
+  <string name="account_rename_device_hint">בחר שם מכשיר חדש</string>
+  <string name="account_device_this_indicator">המכשיר הזה</string>
+  <string name="account_device_never_synced">אף פעם</string>
+  <string name="account_disabled_indicator">איכותי</string>
+  <string name="account_device_id">מזהה מכשיר</string>
+  <!--Link a new device-->
+  <string name="account_link_device_title">קישור מכשיר חדש</string>
+  <string name="account_link_device_button">חיבור</string>
+  <!--Biometry-->
+</resources>

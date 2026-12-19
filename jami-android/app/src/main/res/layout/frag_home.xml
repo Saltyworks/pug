@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+Copyright (C) 2004-2025 Savoir-faire Linux Inc.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".client.HomeActivity">
+
+    <!-- Smartlist to display swarms -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:name="cx.ring.fragments.SmartListFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/searchbar_scrolling_view_behavior"
+        tools:layout="@layout/frag_smartlist" />
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        android:background="@android:color/transparent"
+        android:stateListAnimator="@null"
+        app:elevation="0dp"
+        app:liftOnScroll="false"
+        app:liftOnScrollColor="@null">
+
+        <LinearLayout
+            android:id="@+id/app_bar_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/background_appbar_gradient"
+            android:orientation="vertical"
+            app:layout_scrollFlags="scroll|enterAlways|snap|exitUntilCollapsed">
+
+            <!-- Search bar to search for a swarm or for new contacts -->
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/padding_small"
+                android:backgroundTint="@color/searchbar_color"
+                android:hint="@string/searchbar_hint"
+                app:autoShowKeyboard="true"
+                app:navigationContentDescription="@string/searchbar_navigation_account"
+                app:navigationIcon="@android:color/transparent" />
+
+            <include
+                android:id="@+id/conversation_filter_bar"
+                layout="@layout/view_conversation_filters" />
+
+            <!-- Donation card -->
+            <include
+                android:id="@+id/donation_card"
+                layout="@layout/frag_donation_card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone" />
+
+            <!-- Received invitations -->
+            <include
+                android:id="@+id/invitation_card"
+                layout="@layout/frag_invitation_card" />
+
+        </LinearLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Search view to display search results -->
+    <com.google.android.material.search.SearchView
+        android:id="@+id/search_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        android:hint="@string/searchbar_hint"
+        app:animateNavigationIcon="false"
+        app:layout_anchor="@id/search_bar"
+        tools:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_marginTop="8dp">
+
+            <!-- Creation actions wrap when the screen or translated labels need more room. -->
+            <com.google.android.flexbox.FlexboxLayout
+                android:id="@+id/buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/padding_small"
+                android:paddingEnd="@dimen/padding_small"
+                app:flexWrap="wrap"
+                app:alignItems="center"
+                app:justifyContent="center">
+                <!-- QR Code button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/qr_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/padding_xsmall"
+                    android:layout_marginEnd="@dimen/padding_xsmall"
+                    android:singleLine="false"
+                    android:maxLines="2"
+                    app:icon="@drawable/baseline_qr_code_2_black_24dp"
+                    android:text="@string/qr_code"
+                    tools:visibility="visible" />
+
+                <!-- New swarm button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/new_swarm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/padding_xsmall"
+                    android:layout_marginEnd="@dimen/padding_xsmall"
+                    android:singleLine="false"
+                    android:maxLines="2"
+                    app:icon="@drawable/baseline_group_add_24"
+                    android:text="@string/new_group"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/new_feed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/padding_xsmall"
+                    android:layout_marginEnd="@dimen/padding_xsmall"
+                    android:singleLine="false"
+                    android:maxLines="2"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_feed"
+                    android:text="@string/new_feed"
+                    tools:visibility="visible" />
+
+            </com.google.android.flexbox.FlexboxLayout>
+
+            <!-- Search results -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/searchResult"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="@null"
+                android:orientation="vertical"
+                android:paddingBottom="8dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_smartlist" />
+
+        </LinearLayout>
+
+    </com.google.android.material.search.SearchView>
+
+    <!-- Round "+" button centred at the bottom to start a new conversation -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/new_swarm_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:backgroundTint="@color/fab_background_color"
+        android:contentDescription="@string/start_conversation"
+        app:fabSize="normal"
+        app:fabCustomSize="64dp"
+        app:maxImageSize="32dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+        app:srcCompat="@drawable/baseline_add_24"
+        app:materialThemeOverlay="@style/ThemeOverlay.Material3Expressive.FloatingActionButton.Primary" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

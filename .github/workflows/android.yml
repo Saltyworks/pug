@@ -1,0 +1,162 @@
+name: Android
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NDK_VERSION: "30.0.16248370"
+  CMAKE_VERSION: "4.1.2"
+  BUILD_TOOLS: "37.0.0"
+  PLATFORM: "android-37"
+  SWIG_VERSION: "4.4.1"
+  RUST_VERSION: "1.97.1"
+  ABI: arm64-v8a
+  VERSION_NAME: 1.0.${{ github.run_number }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            autoconf autogen automake autopoint bc bison build-essential bzip2 \
+            cmake gettext libpcre2-dev libtool m4 nasm ninja-build meson \
+            pkg-config python-is-python3 unzip yasm zip
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          rustup target add aarch64-linux-android
+
+      - name: Cache SWIG
+        id: swig-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/swig
+          key: swig-${{ env.SWIG_VERSION }}
+
+      - name: Build SWIG
+        if: steps.swig-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL "https://github.com/swig/swig/archive/v${SWIG_VERSION}.tar.gz" | tar xz -C /tmp
+          cd "/tmp/swig-${SWIG_VERSION}"
+          ./autogen.sh
+          ./configure --prefix="$HOME/swig"
+          make -j"$(nproc)"
+          make install
+
+      - name: Install Android SDK packages
+        run: |
+          echo "$HOME/swig/bin" >> "$GITHUB_PATH"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null
+          "$SDKM" "ndk;$NDK_VERSION" "cmake;$CMAKE_VERSION" "build-tools;$BUILD_TOOLS" "platforms;$PLATFORM" > /dev/null
+          echo "ANDROID_NDK=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+
+      - name: Restore native libraries
+        id: contrib-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            daemon/contrib/tarballs
+            daemon/contrib/aarch64-linux-android
+            daemon/contrib/build-aarch64-linux-android
+          key: contrib-${{ env.ABI }}-${{ env.NDK_VERSION }}-${{ hashFiles('daemon/contrib/src/**') }}
+          restore-keys: |
+            contrib-${{ env.ABI }}-${{ env.NDK_VERSION }}-
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('jami-android/gradle/**', 'jami-android/**/*.kts') }}
+          restore-keys: gradle-
+
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/pug.jks"
+            echo "PUG_KEYSTORE_FILE=$RUNNER_TEMP/pug.jks" >> "$GITHUB_ENV"
+            echo "SIGNED=true" >> "$GITHUB_ENV"
+          else
+            echo "No signing key set, building an unsigned test APK."
+            echo "SIGNED=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        env:
+          PUG_VERSION_CODE: ${{ github.run_number }}
+          PUG_VERSION_NAME: ${{ env.VERSION_NAME }}
+          PUG_KEYSTORE_PASSWORD: ${{ secrets.PUG_KEYSTORE_PASSWORD }}
+          PUG_KEY_ALIAS: ${{ secrets.PUG_KEY_ALIAS }}
+          PUG_KEY_PASSWORD: ${{ secrets.PUG_KEY_PASSWORD }}
+          MAKEFLAGS: -j4
+        run: |
+          (cd daemon/bin/jni && PACKAGEDIR="$GITHUB_WORKSPACE/jami-android/libjamiclient/src/main/java" ./make-swig.sh)
+          cd jami-android
+          if [ "$SIGNED" = true ]; then TASK=assembleNoPushRelease; else TASK=assembleNoPushDebug; fi
+          ./gradlew --no-daemon -Parchs="$ABI" "$TASK"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          find app/build/outputs/apk -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/out/Pug-$VERSION_NAME.apk" \;
+          ls -la "$GITHUB_WORKSPACE/out"
+
+      - name: Save native libraries
+        if: always() && steps.contrib-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            daemon/contrib/tarballs
+            daemon/contrib/aarch64-linux-android
+            daemon/contrib/build-aarch64-linux-android
+          key: ${{ steps.contrib-cache.outputs.cache-primary-key }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pug-${{ env.VERSION_NAME }}
+          path: out/*.apk
+
+      - name: Publish release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && env.SIGNED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION_NAME" "out/Pug-$VERSION_NAME.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Pug $VERSION_NAME" \
+            --notes "Pug $VERSION_NAME for Android. Download the APK below to install, or update from inside the app."

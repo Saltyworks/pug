@@ -1,0 +1,287 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings related to account edition screen-->
+  <string name="ic_delete_menu">Supprimer</string>
+  <string name="ic_advanced_menu">Réglages avancés</string>
+  <string name="ic_blacklist_menu">Contacts bloqués</string>
+  <!--Strings related to account creation-->
+  <string name="account_selection">Choisir le compte</string>
+  <string name="add_ring_account_title">Ajouter le compte</string>
+  <string name="add_sip_account_title">Ajouter un compte SIP</string>
+  <string name="ring_account_default_name">Compte Pug %1$s</string>
+  <string name="account_creation_error">Une erreur s\'est produite pendant la création du compte.</string>
+  <string name="prompt_alias">Alias</string>
+  <string name="prompt_hostname">Nom du serveur</string>
+  <string name="prompt_username">Nom d\'utilisateur</string>
+  <string name="prompt_password">Mot de passe</string>
+  <string name="action_create">Créer le compte</string>
+  <string name="action_create_short">Créer</string>
+  <string name="action_register">Enregistrer</string>
+  <string name="action_settings">Paramètres</string>
+  <string name="error_field_required">Ce champ est requis</string>
+  <string name="dialog_wait_create">Ajout du compte</string>
+  <string name="dialog_wait_create_details">Merci de patienter pendant l\'ajout de votre compte…</string>
+  <string name="dialog_wait_update">Mise à jour du compte</string>
+  <string name="dialog_wait_update_details">Veuillez patienter pendant la mise à jour du compte... </string>
+  <string name="dialog_warn_ip2ip_account_title">Créer un compte SIP vide ?</string>
+  <string name="dialog_warn_ip2ip_account_message">Vous êtes sur le point de créer un compte SIP sans nom de serveur valide.
+Vous ne pourrez recevoir que des appels IP directs.
+Vous pourrez apporter des modifications à ce compte plus tard.</string>
+  <string name="account_type_ip2ip">Compte IP</string>
+  <string name="help_ring">Un compte Pug vous permet de discuter de manière sécurisée en connexion directe de pair à pair à l\'aide d\'un réseau pleinement distribué.</string>
+  <string name="help_sip_title">Ajouter un compte SIP</string>
+  <string name="help_sip">Configurer un compte SIP existant.</string>
+  <string name="create_sip_account">Configurer un compte SIP</string>
+  <!--Strings related to account deletion-->
+  <string name="account_delete_dialog_title">Supprimer le compte ?</string>
+  <string name="account_delete_dialog_message">Cette action est irréversible.</string>
+  <!--AccountManagementFragment-->
+  <string name="empty_account_list">Aucun compte enregistré</string>
+  <string name="normal_accounts_titles">Comptes</string>
+  <string name="normal_devices_titles">Appareils associés</string>
+  <string name="account_device_revoke">Révoquer l\'appareil</string>
+  <string name="account_device_revocation_success_title">Succès</string>
+  <string name="account_device_revocation_success">L\'appareil est maintenant révoqué !</string>
+  <string name="account_device_revocation_error_title">Erreur de révocation d\'appareil</string>
+  <string name="account_device_revocation_wrong_password">Mot de passe incorrect.</string>
+  <string name="account_device_revocation_unknown_device">Appareil inconnu.</string>
+  <string name="account_device_revocation_error_unknown">Erreur inconnue.</string>
+  <string name="account_password_change">Changer le mot de passe</string>
+  <string name="account_password_set">Mettre un mot de passe</string>
+  <string name="account_password_summary">Gérer le mot de passe du compte</string>
+  <string name="account_password_change_wait_message">Changement du mot de passe du compte</string>
+  <string name="account_biometric_disable">Désactiver l\'authentification biométrique</string>
+  <string name="account_biometric_set">Activer l\'authentification biométrique</string>
+  <string name="account_biometric_summary">Gestion de l\'authentification biométrique de votre compte.</string>
+  <!--Basic Details-->
+  <string name="account_preferences_basic_tab">Général</string>
+  <string name="account_basic_category">Réglages basiques</string>
+  <string name="account_alias_label">Nom affiché</string>
+  <string name="account_hostname_label">Nom d’hôte</string>
+  <string name="account_bootstrap_label">Adresse du nœud d\'amorçage</string>
+  <string name="account_name_server_label">serveur de nom</string>
+  <string name="account_username_label">Nom d\'utilisateur</string>
+  <string name="account_password_label">Mot de passe</string>
+  <string name="account_optionnal_category">Réglages optionnels</string>
+  <string name="account_useragent_label">User-agent</string>
+  <string name="account_autoanswer_label">Décrochage automatique</string>
+  <string name="account_rendezvous_label">Mode rendez-vous</string>
+  <string name="account_rendezvous_summary">En mode Rendez-vous, les appels entrants seront ajoutés à une salle de conférence.</string>
+  <string name="account_upnp_label">Activer UPnP</string>
+  <string name="account_proxy_field">Serveur mandataire</string>
+  <!--Extension Details-->
+  <string name="account_preferences_extension_tab">Extensions</string>
+  <!--Audio Details-->
+  <string name="account_audio_label">Audio</string>
+  <string name="account_preferences_media_tab">Médias</string>
+  <string name="account_ringtone_label">Sonneries</string>
+  <string name="account_ringtone_enabled_label">Activer les sonneries</string>
+  <string name="account_ringtone_path_label">Sonnerie</string>
+  <string name="account_ringtone_custom_label">Utiliser une sonnerie personnalisée</string>
+  <string name="account_ringtone_title">Choisissez une sonnerie</string>
+  <string name="account_ringtone_summary">Sélectionnez une sonnerie ou choisissez une sonnerie personnelle</string>
+  <!--Video Details-->
+  <string name="account_video_label">Vidéo</string>
+  <string name="account_video_enable">Activer la vidéo</string>
+  <!--Advanced Details-->
+  <string name="account_preferences_advanced_tab">Avancé</string>
+  <string name="account_chat_settings_title">Paramètres de clavardage</string>
+  <string name="account_read_receipts_label">Read receipts</string>
+  <string name="account_read_receipts_summary">Send and request delivery and read receipts to be sent when messages are delivered or read.</string>
+  <string name="account_call_settings_title">Paramètres d\'appel</string>
+  <string name="account_dht_public_in_calls_label">Autoriser les appels entrants de contacts inconnus</string>
+  <string name="account_registration_exp_label">Expiration d\'enregistrement</string>
+  <string name="account_local_interface_label">Interface locale</string>
+  <string name="account_local_port_label">Port local</string>
+  <string name="account_stun_enable_label">Utiliser STUN</string>
+  <string name="account_stun_server_label">Serveur STUN</string>
+  <string name="account_accept_files">Accepter les fichiers entrants automatiquement</string>
+  <string name="account_conversation_settings_title">Paramètres des conversations</string>
+  <string name="account_accept_files_max_size">Accepter automatiquement les fichiers de taille maximum</string>
+  <string name="account_accept_files_never">Ne jamais accepter automatiquement</string>
+  <string name="account_accept_files_always">Toujours accepter automatiquement
+
+</string>
+  <string name="size_mb">1%1$d MB</string>
+  <string name="account_turn_enable_label">Utiliser TURN</string>
+  <string name="account_turn_server_label">Relai TURN</string>
+  <string name="account_turn_username_label">Utilisateur TURN</string>
+  <string name="account_turn_password_label">Mot de passe TURN</string>
+  <string name="account_published_same_as_local_label">Identique aux paramètres locaux</string>
+  <string name="account_published_port_label">Port de publication</string>
+  <string name="account_published_address_label">Adresse de publication</string>
+  <string name="account_connectivity_label">Connectivité pair à pair</string>
+  <string name="disabled">Désactivé</string>
+  <string name="enabled">Activé</string>
+  <string name="default_value">Défaut</string>
+  <string name="account_proxy_label">DHT mandataire</string>
+  <string name="account_proxy_enable_label">Utiliser un serveur délégataire </string>
+  <string name="account_proxy_list_enable_label">Utiliser la liste des serveurs mandataires DHT</string>
+  <string name="account_proxy_server_label">Adresse du serveur mandataire DHT</string>
+  <string name="account_proxy_server_list_label">URL de la liste des serveurs mandataires DHT</string>
+  <string name="account_proxy_server_used">Utilisé : %1$s</string>
+  <string name="account_sip_proxy_label">Serveur mandataire</string>
+  <string name="account_peer_discovery_label">Découverte des utilisateurs locaux</string>
+  <string name="account_peer_discovery_enable_label">Activer la découverte des utilisateurs locaux</string>
+  <string name="account_peer_discovery_enable_summary">Se connecter à d\'autres nœuds DHT affichés sur notre réseau local</string>
+  <!--Security Details-->
+  <string name="account_credentials_label">Identifiants</string>
+  <string name="account_credentials_edit">Éditer les identifiants</string>
+  <string name="account_credentials_add">Ajouter des identifiants</string>
+  <!--SRTP Details-->
+  <string name="account_preferences_security_tab">Sécurité</string>
+  <string name="account_srtp_switch_label">Chiffrer les flux média (SRTP)</string>
+  <!--SIP-->
+  <!--TLS Details-->
+  <string name="account_tls_transport_switch_label">Utiliser le transport TLS</string>
+  <string name="account_tls_port_label">Port d\'écoute TLS</string>
+  <string name="account_tls_certificate_list_label">Autorités de certification</string>
+  <string name="account_tls_certificate_file_label">Fichier de certificat</string>
+  <string name="account_tls_private_key_file_label">Fichier de la clé privée</string>
+  <string name="account_tls_password_label">Mot de passe de la clé privée</string>
+  <string name="account_tls_method_label">Méthode TLS</string>
+  <string name="account_tls_ciphers_label">Chiffrements TLS</string>
+  <string name="account_tls_server_name_label">Nom du serveur TLS</string>
+  <string name="account_tls_verify_server_label">Authentifier le serveur</string>
+  <string name="account_tls_verify_client_label">Authentifier le client</string>
+  <string name="account_require_client_certificate_label">Le protocole TLS exige un certificat client</string>
+  <string name="account_tls_negotiation_timeout_sec">Délai de négociation (en secondes)</string>
+  <string name="account_rtp_max_port">Maximum</string>
+  <string name="account_rtp_min_port">Minimum</string>
+  <string name="account_rtp_port_range">Plage de ports RTP pour l\'audio</string>
+  <!--restore/backup-->
+  <string name="account_new_device_password">Entrez le mot de passe principal pour déverrouiller le compte</string>
+  <string name="error_password_char_count">Au moins 6 caractères</string>
+  <string name="error_passwords_not_equals">Les mots de passe ne correspondent pas.</string>
+  <string name="export_account_wait_title">Veuillez patienter...</string>
+  <string name="export_account_wait_message">Exporter les informations du compte</string>
+  <string name="account_export_file">Sauvegarder le compte</string>
+  <string name="account_export_file_summary">Sauvegarder le compte de votre appareil pour pouvoir le restaurer plus tard</string>
+  <string name="account_export_end_decryption_message">Mot de passe incorrect. Veuillez réessayer.</string>
+  <string name="account_enter_password">Entrez le mot de passe</string>
+  <string name="account_share_body">Contactez-moi en utilisant l\'identifiant \"%1$s\" sur la plateforme de communication distribuée %2$s</string>
+  <string name="account_share_body_with_username">Contactez-moi en utilisant l\'identifiant \'%1$s\' ou mon nom d\'utilisateur public \'%2$s\' sur la plateforme de communication distribuée : %3$s</string>
+  <string name="account_contact_me">Contactez moi sur Pug!</string>
+  <string name="update_account">Mise à jour du compte </string>
+  <string name="account_migration">Votre compte Pug va être mis à jour.\nVeuillez saisir votre mot de passe.</string>
+  <string name="ring_account">Compte Pug</string>
+  <string name="sip_account">Compte SIP</string>
+  <string name="ring_account_identity">Identité</string>
+  <string name="account_migration_title_dialog">Migration du compte</string>
+  <string name="account_migration_message_dialog">Vos comptes doivent être mis à jour. Souhaitez-vous vous rendre au panneau des comptes pour effectuer cette opération ?</string>
+  <string name="account_update_needed">Mise à jour nécessaire</string>
+  <string name="account_cannot_be_found_title">Erreur liée au compte</string>
+  <string name="account_cannot_be_found_message">Le compte ne peut être trouvé sur le réseau Pug. Vérifiez qu\'il a bien été exporté par un autre appareil et que les identifiants fournis sont corrects.</string>
+  <string name="jams_account_cannot_be_found_message">Une erreur s\'est produite pendant la connexion du compte. Veuillez vérifier votre mot de passe.</string>
+  <string name="account_sip_cannot_be_registered_message">Vous pouvez continuer le processus de création du compte ou mettre à jour vos informations ici. Vous pouvez également mettre à jour vos informations plus tard dans les paramètres de compte.</string>
+  <string name="account_no_network_title">Erreur de réseau</string>
+  <string name="account_no_network_message">Une erreur de connectivité s\'est produite lors de l\'ajout de compte. Veuillez vérifier votre connectivité.</string>
+  <string name="account_device_added_title">Appareil ajouté</string>
+  <string name="account_device_added_message">Le compte Pug a été configuré correctement.</string>
+  <string name="account_device_updated_title">Appareil mis à jour</string>
+  <string name="account_device_updated_message">Le compte a été modifié.</string>
+  <string name="account_cannot_be_updated_message">La mise à jour de l\'appareil associé au compte a échoué. Vérifiez votre mot de passe.</string>
+  <string name="account_sip_success_title">Le compte SIP est enregistré.</string>
+  <string name="account_sip_success_message">Le compte SIP est enregistré.</string>
+  <string name="account_sip_register_anyway">Poursuivre l\'inscription</string>
+  <!--TV-->
+  <string name="account_tv_settings_header">Paramètres du compte</string>
+  <string name="account_tv_advance_settings_header">Paramètres avancés</string>
+  <string name="account_tv_add_contact">Ajouter le contact</string>
+  <string name="account_tv_advanced_settings">Modifier les paramètres généraux</string>
+  <string name="account_tv_about">À propos de Pug</string>
+  <string name="tv_about_version">Version</string>
+  <string name="tv_about_license">Licence</string>
+  <string name="tv_about_author">Droits d\'auteur</string>
+  <string name="tv_about_credits">Crédits</string>
+  <string name="account_link_device">Se connecter à partir d\'un autre appareil</string>
+  <string name="account_link_button">Se connecter à partir d\'un réseau</string>
+  <string name="account_link_archive_button">Se Connecter à partir d\'une sauvegarde</string>
+  <string name="account_new_button">Créer un compte Pug</string>
+  <string name="account_link_export_button">Associer un nouvel appareil</string>
+  <string name="account_link_show_button">Montrer %d appareils liés supplémentaires</string>
+  <string name="account_link_hide_button">Cacher les appareils liés</string>
+  <string name="account_start_export_button">Générer le code d\'authentification</string>
+  <string name="account_end_export_button">fermer</string>
+  <string name="account_export_title">Associer le compte à d\'autres appareils</string>
+  <string name="account_connect_server_button">Se connecter à un serveur de gestion de comptes</string>
+  <string name="account_connect_button">Se connecter</string>
+  <string name="prompt_server">URL du serveur JAMS</string>
+  <string name="help_credentials_enter">Entrer le nom d\'utilisateur pour le serveur de gestion de comptes</string>
+  <string name="help_connect_password_enter">Entrer le mot de passe pour le serveur de gestion de comptes</string>
+  <string name="account_connect_prompt_username">Nom d\'utilisateur</string>
+  <string name="account_connect_server">Se connecter à un serveur de gestion de comptes</string>
+  <string name="account_enter_username">Entrez le nom d\'utilisateur</string>
+  <string name="account_enter_servername">Entrer le nom du serveur</string>
+  <!--Name registration-->
+  <string name="error_username_empty">Entrer un nom d\'utilisateur</string>
+  <string name="no_registered_name_for_account">Aucun nom enregistré</string>
+  <string name="username_available">Le nom d\'utilisateur est disponible.</string>
+  <string name="register_name">Enregistrer un nom</string>
+  <string name="trying_to_register_name">L\'enregistrement du nom d\'utilisateur est en cours. Veuillez patienter...</string>
+  <string name="registered_username">Nom d\'utilisateur enregistré</string>
+  <string name="register_username">Enregistrer un nom d\'utilisateur public</string>
+  <string name="register_recommended">Recommandé</string>
+  <string name="username_already_taken">Ce nom d\'utilisateur est déjà utilisé</string>
+  <string name="invalid_username">Nom d\'utilisateur incorrect</string>
+  <string name="unknown_error">Erreur inconnue. Veuillez vérifier votre connexion réseau !</string>
+  <string name="looking_for_username_availability">Vérification de la disponibilité du nom d\'utilisateur ...</string>
+  <string name="account_status_connecting">En cours de connexion</string>
+  <string name="account_status_connection_error">Erreur de connexion</string>
+  <string name="account_status_online">En ligne</string>
+  <string name="account_status_unknown">Inconnu</string>
+  <string name="account_status_offline">Déconnecté</string>
+  <string name="account_status_error">Erreur</string>
+  <!--Create account-->
+  <string name="account_creation_home">Bienvenue sur Pug</string>
+  <string name="account_creation_profile">Créer votre profil</string>
+  <string name="account_creation_ring">Créer un compte Pug</string>
+  <string name="account_sip_cannot_be_registered">Une erreur s\'est produite pendant l\'enregistrement du compte SIP.</string>
+  <!--Edit profile-->
+  <string name="account_edit_profile">Modifier votre profil</string>
+  <!--Devices-->
+  <string name="account_revoke_device_hint">Entrer le mot de passe pour confirmer</string>
+  <string name="enter_password">Entrez votre mot de passe</string>
+  <string name="revoke_device_title">Révoquer l\'appareil</string>
+  <string name="revoke_device_message">Êtes-vous certain de vouloir révoquer %1$s ?</string>
+  <string name="revoke_device_wait_title">Veuillez patienter</string>
+  <string name="revoke_device_wait_message">Révoquer un appareil</string>
+  <string name="rename_device_title">Renommer cet appareil</string>
+  <string name="rename_device_message">Choisissez un nom pour identifier cet appareil dans votre compte Pug</string>
+  <string name="rename_device_button">Renommer l\'appareil</string>
+  <string name="account_rename_device_hint">Choisissez un nouveau nom d\'appareil</string>
+  <string name="account_device_name_empty">Le nom d\'appareil ne peut être vide.</string>
+  <string name="account_device_this_indicator">Cet appareil</string>
+  <string name="account_device_never_synced">Jamais</string>
+  <string name="account_disabled_indicator">Désactivé</string>
+  <string name="account_device_id">Identifiant d\'appareil</string>
+  <!--Link a new device-->
+  <string name="error_format_not_supported">Ce format de fichier n\'est pas supporté.</string>
+  <string name="account_link_info">Dans Pug, sur le nouvel appareil, scanner le code QR ou bien entrer le code d\'authentification manuellement.</string>
+  <string name="account_link_device_title">Associer un nouvel appareil</string>
+  <string name="account_link_password">Le compte est encrypté, veuillez entrer le mot de passe afin de générer le code d\'authentification.</string>
+  <string name="account_link_generate_button">Générer</string>
+  <string name="account_link_time_valid">Le code d\'authentification sera invalide : %1$s.</string>
+  <string name="account_link_device_info">Choose “Link a new device” from the other Pug app to show the QR code or the authentication code.</string>
+  <string name="account_generate_export_device">Sur l\'autre appareil</string>
+  <string name="account_generate_export_info">Installer et lancer Pug, choisissez \"Associer d\'un nouvel appareil\" et scanner le code QR ou entrer manuellement le NIP.</string>
+  <string name="content_description_qr_generated">Code QR du compte</string>
+  <string name="account_generate_export_invalid">Le code d\'authentification n\'est plus valide.\nEntrez le mot de passe et générez-en un autre pour connecter le nouvel appareil.</string>
+  <string name="account_generate_export_invalid_two">The authentication code is no longer valid.\nGenerate another one to link the new device.</string>
+  <string name="help_pin_info">Nécessaire si le compte est chiffré par mot de passe.</string>
+  <string name="account_link_device_button">Se connecter</string>
+  <!--Biometry-->
+  <string name="account_biometry_auth_title">Déverrouiller le compte Pug</string>
+  <string name="account_biometry_auth_message">Utiliser la biométrie pour déverrouiller votre compte</string>
+  <string name="account_biometry_enroll_title">Utiliser l\'authentification biométrique ?</string>
+  <string name="account_biometry_enroll_message">Votre appareil prend en charge l\'authentification biométrique sécurisée.
+L\'authentification biométrique ou par appareil est un moyen pratique de déverrouiller localement l\'accès à votre compte Pug. Vous pourrez toujours utiliser votre mot de passe.</string>
+  <string name="account_biometry_enroll_accept">Utiliser la biométrie</string>
+  <string name="no_thanks">Non merci</string>
+  <string name="account_biometry_enroll_auth_title">Ajouter l\'authentification pour votre compte Pug</string>
+  <string name="account_biometry_enroll_auth_message">Ajoutez une authentification biométrique sécurisée ou une authentification de l\'appareil comme alternative à votre mot de passe.</string>
+  <string name="account_auth_error">Erreur d\'authentification : %1$s</string>
+  <string name="account_auth_success">Authentification réussie</string>
+  <string name="account_auth_key_error">Une erreur s\'est produite lors du décryptage de la clé du compte.</string>
+  <string name="account_auth_password">Utiliser le mot de passe du compte</string>
+</resources>

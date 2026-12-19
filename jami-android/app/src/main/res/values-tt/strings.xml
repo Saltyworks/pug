@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--About-->
+  <string name="section_license">Лицензия</string>
+  <string name="copyright_section">Авторлык хокуклары</string>
+  <string name="contribute_section">Өлешен кертү</string>
+  <string name="version_section">Версия</string>
+  <string name="website_chooser_title">Сайтны...</string>
+  <string name="license">Бу программа бернинди гарантиясез \"кайчан булса\" бирелә.</string>
+  <string name="description">Pug - үз кулланучыларының ирекләрен һәм шәхси тормышын хөрмәт итүче универсаль коммуникация өчен ирекле программа.</string>
+  <string name="credits">Кредитлар</string>
+  <string name="pip_title">Җәми конференциясе</string>
+  <string name="call_service_description">Бу хезмәт сезнең шалтыратуларны беренче планда тоту өчен кирәк. Ул бары тик шалтыратулар вакытында гына эшли.</string>
+  <string name="data_transfer_service_description">Бу хезмәт файлларны күчергәндә даими хәбәр итүләрне күрсәтү өчен кирәк.</string>
+  <!--About dialog-->
+  <string name="media">Медиа</string>
+  <!--RingActivity-->
+  <string name="error_no_network">Авылыбыз юк</string>
+  <string name="error_account_offline">Хисапны кулга алу тыела</string>
+  <!--AB menus-->
+  <string name="ab_action_chat">СМСлар җибәрү</string>
+  <!--Sections-->
+  <string name="menu_item_contact_request">Контактны сорагыз</string>
+  <string name="menu_item_accounts">Хисапларны идарә итү</string>
+  <string name="menu_item_account">Хисапны идарә итү</string>
+  <string name="menu_item_settings">Калыплар</string>
+  <string name="menu_item_account_settings">Хисапны урнаштыру</string>
+  <string name="menu_item_share">Минем хисабымны уртаклашыгыз</string>
+  <string name="menu_item_about">Җәми турында</string>
+  <string name="video_setting_title">Видеолар көйләү</string>
+  <!--Dialing Fragment-->
+  <!--History Fragment-->
+  <!--Home Fragment-->
+  <!--ContactList Fragment-->
+  <!--FileExplorerDFragement-->
+  <!--TransferDFragment-->
+  <!--Notifications-->
+  <string name="notif_missed_incoming_call">Килгән чакыруны югалту</string>
+  <string name="notif_missed_outgoing_call">Чыгышны югалткан чакыру</string>
+  <string name="notif_incoming_call">Килүче чакыру</string>
+  <string name="notif_outgoing_call">Чыгышлы чакыру</string>
+  <string name="notif_channel_calls">Чакырулар</string>
+  <string name="notif_channel_messages">Хәбәрләр</string>
+  <string name="notif_channel_file_transfer">Файллар күчерү</string>
+  <string name="notif_group_calls">Чакырулар</string>
+  <string name="notif_dismiss">Китү</string>
+  <string name="notif_reply">Җавап</string>
+  <string name="location_share_action_stop">Бүлешүне туктатыгыз</string>
+  <string name="location_share_about_title">Карта мәгълүматлары</string>
+  <!--Call Fragment-->
+  <string name="action_call_hangup">Шалтыратуны тәмамлау</string>
+  <string name="action_call_maximize">Максимумлырак</string>
+  <string name="action_call_minimize">Киметегез</string>
+  <string name="action_call_mute">Тыңлаучан</string>
+  <string name="action_call_unmute">Тынычлык</string>
+  <string name="switch_to_video">Видеоны кую</string>
+  <string name="action_call_decline">Кирешү</string>
+  <string name="action_call_mic_mute">Тыныч микрофон</string>
+  <string name="action_call_lower_hand">Түбән кул</string>
+  <string name="ab_action_contact_add">Контактларга өстәү</string>
+  <string name="ab_action_audio_call">Аудиокызылышны башлау</string>
+  <string name="ab_action_video_call">Видеокүршетүне башлау</string>
+  <string name="contact_lists_save">Каплагыз</string>
+  <!--Text messages-->
+  <string name="message_failed">Җиңелгән</string>
+  <string name="time_just_now">Әле генә</string>
+  <string name="send_file">Файлларны җибәрү</string>
+  <string name="conversation_share_location">Биредә урнашу</string>
+  <string name="in_reply_to">Бу сорауларга җавап итеп:</string>
+  <!--MediaPreferenceFragment-->
+  <!--Ringtone activity-->
+  <string name="ringtone_error_title">Хата</string>
+  <!--Read contacts permission-->
+  <!--Write call log permission-->
+  <!--Post notifications permission-->
+  <string name="permission_dialog_open_settings">Параметрларны ачу</string>
+  <string name="permission_dialog_later">Соңрак</string>
+  <!--QRCode Scan-->
+  <string name="title_activity_qrcode">Минем хисабымны уртаклашыгыз</string>
+  <!--Settings-->
+  <string name="clear_history">Ачык</string>
+  <!--Conversation-->
+  <string name="conversation_details">Сөйләшүнең җентеклелекләре</string>
+  <string name="contact_details">Контакт мәгълүматлары</string>
+  <string name="leave_conversation">Сөйләшүне калдырыгыз</string>
+  <string name="conversation_action_history_clear">Тарих ачык</string>
+  <string name="remove_conversation">Әңгәмәне алып ташлау</string>
+  <string name="conversation_action_block_this">Блок белән элемтә</string>
+  <string name="conversation_action_incoming_call">Килүче чакыру</string>
+  <string name="conversation_members">Депутатлар</string>
+  <string name="conversation_type_private">Шәхси</string>
+  <string name="audio_recording_send">Җибәр</string>
+  <string name="audio_recording_stop">Язуны туктату</string>
+  <string name="today">Бүген</string>
+  <string name="yesterday">Кичә</string>
+  <!--Contacts-->
+  <string name="prompt_new_password_repeat">Яңа шифәрне раслау</string>
+  <string name="account_create_title">Pug хисабы булдыру</string>
+  <string name="prompt_hint_username">Исем кулланучы</string>
+  <string name="wizard_next">Киләсесе</string>
+  <string name="wizard_back">Кайт!</string>
+  <string name="wizard_skip">Карап чык</string>
+  <string name="hist_contact_added">Контактлар өстәлгән</string>
+  <string name="hist_invitation_received">Чакыру кабул ителгән</string>
+  <!--Account summary-->
+  <string name="profile">Профиль</string>
+  <string name="profile_message_warning">Профиль контактлар белән генә уртаклашалар</string>
+  <string name="take_a_photo">Фотога төшерегез</string>
+  <string name="profile_name_hint">Исемегезне кертегез</string>
+  <string name="identity">Идентификация</string>
+  <string name="identifier">Идентификатор</string>
+  <string name="account">Хисап</string>
+  <string name="link_new_device">Яңа җайланманы тоташтыру</string>
+  <string name="devices_header">Кораллар</string>
+  <string name="devices">Бәйләнешле җайланмалар</string>
+  <!--Share fragment-->
+  <string name="share_label">Бүләкләү</string>
+  <string name="generic_error_migration">Хата</string>
+  <!--Pending invitations-->
+  <string name="accept">Бу сорауны кабул итегез</string>
+  <string name="decline">Кирешү</string>
+  <string name="block">Блок</string>
+  <!--Blacklist-->
+  <string name="no_blocked_contact">Бәйләнешләрне туктату юк</string>
+  <!--Smartlist-->
+  <string name="tv_contact_row_header">Контактлар</string>
+  <!--File Transfer-->
+  <string name="file_transfer_status_canceled">Баш тартты</string>
+  <string name="menu_file_open">Ачык файл</string>
+  <string name="menu_file_save">Файлны сакларга</string>
+  <string name="menu_file_share">Файлны бүлегез</string>
+  <string name="menu_message_copy">Кушымта</string>
+  <string name="menu_message_edit">Хәбәрне үзгәртү</string>
+  <string name="menu_message_delete">Хәбәрне бетерү</string>
+  <string name="menu_message_reply">Җавап</string>
+  <string name="menu_delete">Ачу</string>
+  <!--Bottom Navigation-->
+  <string name="navigation_item_conversation">Сөйләшүләр</string>
+  <string name="navigation_item_contact_request">Чакырулар</string>
+  <string name="navigation_item_account">Хисап</string>
+  <!--TV-->
+  <string name="tv_media_preview">Көзге күренеш</string>
+  <string name="tv_dialog_send">Җибәр</string>
+  <!--Wizard-->
+  <string name="wizard_status_recommended">Тәрбияләү</string>
+  <string name="wizard_status_optional">Факультатив</string>
+  <string name="wizard_status_required">Кирәкле</string>
+  <string name="wizard_username_info">Аккаунтыгыз өчен кулланучы исемен сайлагыз</string>
+  <string name="wizard_password_skip">Хисапны булдыру</string>
+  <string name="wizard_password_switch">Кулланма белән хисапны шифрлау</string>
+  <string name="wizard_profile_info">Профиль контактлар белән генә уртаклашалар</string>
+  <!--Bottom sheet-->
+  <string name="bottomSheet_share_btn">Бүләкләү</string>
+  <string name="bottomSheet_add_participants_btn">Өстәргә</string>
+  <string name="bottomSheet_change_camera_btn">Үзгәрешләр</string>
+  <string name="bottomSheet_hangup_btn">Шалтыратуны тәмамлау</string>
+  <string name="audio_output_mute">Тыңлаучан</string>
+  <string name="bottomSheet_raiseHand_btn">Кулыңны күтәр!</string>
+  <string name="add_participant_btn_description">Катнашучыны өстәү</string>
+  <string name="screen_share_btn_description">Экранны бүлешү</string>
+  <string name="uninstall">Кушымтаны урнаштыру</string>
+  <string name="reset">Кайта кую</string>
+  <!--Swarm Details-->
+  <string name="rename_btn">Ышанычлылык</string>
+  <string name="tab_members">Депутатлар</string>
+  <string name="tab_files">Файллар</string>
+  <string name="tab_settings">Калыплар</string>
+  <string name="dialog_hint_title">Исем</string>
+  <string name="dialog_hint_description">Тәрҗемәсе</string>
+  <string name="group_member_invited">Чакырылганнар</string>
+  <!--PugId-->
+  <string name="jami_id_validate">Кулланучы исемен теркәгез</string>
+  <string name="jami_id_choose_username">Кулланучы исемен сайлагыз</string>
+  <!--WelcomePug-->
+  <string name="welcome_jami_title">Җәмигә рәхим итегез.</string>
+  <!--Conversation details-->
+  <string name="details">Мәгълүматлар</string>
+  <string name="Private">Шәхси</string>
+  <string name="mute_conversation">Тыныч сөйләшү</string>
+  <!--Donation-->
+  <string name="donation_card_not_now">Хәзер түгел</string>
+  <!--Extension-->
+  <string name="export_side_step1_code_connect">Бәйләнешкә кертү</string>
+  <string name="export_side_step2_cancel">Баш тарту</string>
+  <string name="export_side_step2_confirm">Ышанычлылык</string>
+  <string name="import_side_step1_share">Бүләкләү</string>
+  <string name="import_side_step2_password_import">Импорт</string>
+  <!--Accessibility-->
+  <!--Peer services-->
+  <string name="peer_services_connect">Бәйләнешкә кертү</string>
+  <!--Exposed/Hosted services-->
+  <string name="shared_services_edit">Редакция</string>
+  <string name="shared_services_delete">Ачу</string>
+  <string name="shared_services_more_options">Күпрәк мөмкинлекләр</string>
+  <string name="shared_services_save">Каплагыз</string>
+  <!--Collaborative documents-->
+  <string name="collab_documents">Документлар</string>
+  <string name="collab_create">Ясау</string>
+  <string name="collab_link_title">Сылтама</string>
+  <string name="collab_link_hint">Адрес</string>
+  <string name="collab_link_add">Өстәргә</string>
+  <string name="collab_link_remove">Ачтыр</string>
+  <string name="collab_remove">Ачтыр</string>
+  <!--Threaded conversations-->
+</resources>

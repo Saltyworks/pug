@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">Pad dail bernombor</string>
+  <string name="contact_unblock">തടയൽ നീക്കം ചെയ്യുക</string>
+  <string name="file_download_button">ഡൌൺലോഡ് ചെയ്യുക</string>
+  <string name="control_play">Main</string>
+  <string name="control_replay">Main ulang</string>
+  <string name="control_pause">ഇടവേള</string>
+  <string name="collab_format_bold">Tebal</string>
+  <string name="collab_format_italic">Huruf Condong</string>
+  <string name="collab_format_strike">Garis lorek</string>
+  <string name="collab_format_size">ഫോണ്ട് വലുപ്പം</string>
+</resources>

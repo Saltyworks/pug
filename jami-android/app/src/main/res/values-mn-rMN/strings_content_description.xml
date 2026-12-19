@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">Сангийн дуудлага</string>
+  <string name="contact_unblock">Блокийг нээж</string>
+  <string name="file_download_button">Хөгжүүлнэ</string>
+  <string name="control_play">Уурхай тогло</string>
+  <string name="control_pause">Хаашаа</string>
+  <string name="collab_format_bold">Тод</string>
+  <string name="collab_format_italic">Налуу</string>
+  <string name="collab_format_strike">Дээрээс нь дарсан</string>
+  <string name="collab_format_size">Шүрэн бичгийн хэмжээ</string>
+</resources>

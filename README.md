@@ -1,47 +1,49 @@
-# Jami
+# Pug
 
-![jami-logo](https://jami.net/assets/images/logo-jami.svg?v=8595727d35)
+Pug is a private, end-to-end encrypted messenger for Android. It supports
+messages, emojis, file sharing, groups, and voice and video calls.
 
-#### Share, freely and privately
+Pug is peer to peer: there is no Pug server holding your messages or your
+account. Your account lives on your phone, and conversations travel directly
+between devices over an encrypted connection.
 
-# Introduction
+Pug is built on the open source Jami communication platform and is free
+software under the GNU General Public License v3 (see `COPYING`).
 
-Jami provides all its users a universal communication tool, autonomous, free, secure and built on a distributed architecture thus requiring no authority or central server to function.
+## Download
 
-`jami` is the cross platform client for [Jami](https://jami.net/).
+Get the latest APK from the
+[Releases page](https://github.com/Saltyworks/pug/releases/latest).
 
-For more information about the jami project, see the following:
+To install it, open the downloaded file on your phone and allow your browser
+or file manager to install apps when Android asks.
 
-- Main website: https://jami.net/
-- Download: https://jami.net/download/
-- Bug tracker: https://git.jami.net/
-- Repositories: https://review.jami.net
+## Updates
 
-# Getting involved
+Pug checks this repository for a new release when it starts, and you can also
+use **Check for updates** in the menu. When an update is available, Pug
+downloads it and opens Android's install screen. Updates install over the
+existing app and keep your accounts and conversations.
 
-- Browse our [current issues](https://git.jami.net/savoirfairelinux/jami-client-qt/issues), or file an issue.
-- IRC: #jami on libera.chat
-- ML: jami@gnu.org
-- Documentation: https://docs.jami.net
-- Localization happens on [Transifex](https://www.transifex.com/savoirfairelinux/jami/dashboard/)
-- [Our contributions propositions](https://git.jami.net/groups/savoirfairelinux/-/epics/1) or [feature requests](https://docs.jami.net/developer/feature-requests.html) asked by the community
-- Packaging: Feel free to contact us
+## Building
 
-## Notes
+Every push to `master` builds a signed APK with GitHub Actions
+(`.github/workflows/android.yml`) and publishes it as a release. The first
+build compiles all native libraries and takes a few hours. Later builds reuse
+the cached libraries and are much faster.
 
-- Coding style is managed by the clang-format and qmlformat, if you want to contribute, please use the pre-commit hook automatically installed with `./build.py --init --qt=<path/to/qt>`
-- We use gerrit for our review. Please read about [working with Gerrit](https://docs.jami.net/developer/working-with-gerrit.html) if you want to submit patches.
+To build locally you need the Android SDK with NDK `30.0.16248370`, CMake
+`4.1.2`, JDK 25, Node.js 22, Rust with the Android targets, and SWIG 4.4. Then:
 
-## Build
+```sh
+git submodule update --init
+cd daemon/bin/jni && PACKAGEDIR="$PWD/../../../jami-android/libjamiclient/src/main/java" ./make-swig.sh && cd -
+cd jami-android && ./gradlew -Parchs=arm64-v8a assembleNoPushDebug
+```
 
-cf [INSTALL.md](/INSTALL.md)
+### Release signing
 
-# License
-
-Copyright (C) 2020-2026 Savoir-faire Linux Inc.
-
-Jami is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 3 of the License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with this program.  If not, see <http://www.gnu.org/licenses/>.
+Release builds are signed with the key stored in these repository secrets:
+`PUG_KEYSTORE_BASE64`, `PUG_KEYSTORE_PASSWORD`, `PUG_KEY_ALIAS` and
+`PUG_KEY_PASSWORD`. Keep a backup of the keystore: updates only install when
+they are signed with the same key.

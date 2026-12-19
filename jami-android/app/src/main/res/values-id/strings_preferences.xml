@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="pref_category_network">Jaringan</string>
+  <string name="pref_category_contacts">Kontak</string>
+  <string name="pref_category_video">Video</string>
+  <string name="pref_category_system">Sistem</string>
+  <string name="pref_category_privacy">Privasi</string>
+  <string name="pref_category_diagnostic">Diagnostik</string>
+  <string name="pref_category_appearance">Penampilan</string>
+  <string name="pref_category_connectivity">Konektivitas</string>
+  <string name="pref_category_extensions">Ekstensi</string>
+  <string name="pref_category_video_settings">Pengaturan video lanjutan</string>
+  <string name="pref_mobileData_title">Data ponsel</string>
+  <string name="pref_mobileData_summary">Izinkan Pug pada jaringan 3G/LTE tambahan ke Wi-Fi</string>
+  <string name="pref_pushNotifications_title">Notifikasi push</string>
+  <string name="pref_pushNotifications_summary">Gunakan server Google untuk menerima panggilan/pesan di latar belakang</string>
+  <string name="pref_unifiedPush_summary">Gunakan layanan UnifiedPush untuk memungkinkan menerima panggilan/pesan di latar belakang</string>
+  <string name="pref_video_advanced_title">Pengaturan video lanjutan</string>
+  <string name="pref_video_advanced_summary">Ubah bitrate video, resolusi, serta akses fitur eksperimental</string>
+  <string name="pref_hd_summary">Mengirim Video HD</string>
+  <string name="pref_hwEncode_title">Aktifkan pengkodean yang dipercepat</string>
+  <string name="pref_hwEncode_summary">Fitur Eksperimental</string>
+  <string name="pref_videoBitrate_title">Bitrate video</string>
+  <string name="pref_videoBitrate_summary">Pilih bitrate video keluar default (KB/s)</string>
+  <string name="pref_videoResolution_title">Resolusi video</string>
+  <string name="pref_videoResolution_summary">Pilih resolusi keluaran video default</string>
+  <string name="pref_systemContacts_title">Gunakan kontak sistem</string>
+  <string name="pref_systemContacts_summary">Gunakan kontak sistem untuk menampilkan detail penelepon.</string>
+  <string name="pref_systemDialer_title">Lakukan panggilan sistem menggunakan Pug</string>
+  <string name="pref_systemDialer_summary">Gunakan Pug untuk melakukan panggilan sistem jika memungkinkan.</string>
+  <string name="pref_startOnBoot_title">Mulai Pug saat Startup</string>
+  <string name="pref_startOnBoot_summary">Mulai Pug di latar belakang ketika sistem berjalan.</string>
+  <string name="pref_clearHistory_title">Bersihkan riwayat</string>
+  <string name="pref_notification_title">Visibilitas notifikasi</string>
+  <string name="pref_notification_summary">Atur visibilitas notifikasi aplikasi di layar kunci.</string>
+  <string name="pref_blackList_title">Daftar blokir</string>
+  <string name="pref_blackList_summary">Periksa daftar blokir anda</string>
+  <string name="pref_delete_account_title">Hapus akun</string>
+  <string name="pref_newGroup_title">Aktifkan obrolan grup</string>
+  <string name="pref_newGroup_summary">Aktifkan pembuatan grup di Pug.</string>
+  <string name="pref_logs_title">Log diagnostik</string>
+  <string name="pref_logs_summary">Buka pengaturan log diagnostik</string>
+  <string name="pref_logs_start">Mulai logging</string>
+  <string name="pref_logs_stop">Hentikan logging</string>
+  <string name="connection_monitor_channels">Saluran</string>
+  <string name="pref_typing_title">Indikator pengetikan</string>
+  <string name="pref_block_record_title">Cegah tangkapan layar dan rekaman</string>
+  <string name="pref_block_record_summary">Cegah pengambilan tangkapan layar atau rekaman video.</string>
+  <string name="pref_link_preview_title">Pratinjau link web</string>
+  <string name="pref_link_preview_summary">Pratinjau membutuhkan pengunduhan konten dari server pihak ketiga.</string>
+  <!--Notifications Visibility-->
+  <string name="connectivity_custom_title">Kustom</string>
+  <!--Extension-->
+</resources>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="contact_quick_call_description">Hitri klic</string>
+  <string name="contact_picture_description">Slika stika</string>
+  <string name="dial_numeric_pad">Numerična tipkovnica</string>
+  <string name="contact_unblock">Odblokiraj</string>
+  <string name="video_extensions">Razširitve za video</string>
+  <string name="file_download_button">Prenesi</string>
+  <string name="control_play">Predvajaj</string>
+  <string name="control_replay">Ponovno predvajaj</string>
+  <string name="control_pause">Pavza</string>
+  <string name="searchbar_navigation_account">Izberite račun</string>
+  <string name="add_conversation_member">Dodaj člana pogovora</string>
+  <string name="qrcode_to_scan">QR-koda za skeniranje</string>
+  <string name="collab_format_bold">Krepko</string>
+  <string name="collab_format_italic">Ležeče</string>
+  <string name="collab_format_strike">Prečrtano</string>
+  <string name="collab_format_size">Velikost pisave</string>
+  <string name="collab_undo">Razveljavi</string>
+  <string name="collab_redo">Uveljavi</string>
+</resources>

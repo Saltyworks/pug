@@ -1,0 +1,289 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--About-->
+  <string name="section_license">ਲਾਇਸੰਸ</string>
+  <string name="copyright_section">ਕਾਪੀਰਾਈਟ</string>
+  <string name="contribute_section">ਯੋਗਦਾਨ ਪਾਓ</string>
+  <string name="version_section">ਵਰਜਨ</string>
+  <string name="website_chooser_title">ਇਹ ਵਰਤ ਕੇ ਵੈੱਬਸਾਈਟ ਵੇਖੋ…</string>
+  <string name="license">ਇਹ ਸਾਫ਼ਟਵੇਅਰ \"ਜਿਵੇਂ ਵੀ ਐ\", ਕਿਸੇ ਵੀ ਵਰੰਟੀ ਦੇ ਬਿਨਾਂ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਵੇਰਵਿਆਂ ਲਈ, <u>GNU General Public License version 3 ਜਾਂ ਬਾਅਦ ਵਾਲੇ ਲਾਇਸੰਸ</u> ਵੇਖੋ</string>
+  <string name="description">Pug ਦੁਨੀਆ ਭਰ ਵਿੱਚ ਸੰਚਾਰ ਕਰਨ ਲਈ ਮੁਫ਼ਤ ਸਾਫ਼ਟਵੇਅਰ ਹੈ ਜੋ ਆਪਣੇ ਵਰਤੋਂਕਾਰਾਂ ਦੀ ਅਜ਼ਾਦੀ ਅਤੇ ਪਰਦੇਦਾਰੀ ਦਾ ਖਿਆਲ ਰੱਖਦਾ ਹੈ।</string>
+  <string name="credits">ਸ਼ਲਾਘਾਯੋਗ ਵਿਅਕਤੀ</string>
+  <string name="pip_title">Pug ਸੰਮੇਲਨ</string>
+  <string name="call_service_description">ਇਹ ਸੇਵਾ ਤੁਹਾਡੀਆਂ ਕਾਲਾਂ ਮੂਹਰੇ ਜਾਰੀ ਰੱਖਣ ਲਈ ਜ਼ਰੂਰੀ ਹੈ। ਇਹ ਸਿਰਫ਼ ਕਾਲਾਂ ਵੇਲੇ ਚੱਲਦੀ ਹੈ।</string>
+  <string name="data_transfer_service_description">ਇਹ ਸੇਵਾ ਫ਼ਾਈਲਾਂ ਦੇ ਤਬਾਦਲੇ ਵੇਲੇ ਸਥਾਈ ਸੂਚਨਾਵਾਂ ਵਿਖਾਉਣ ਲਈ ਜ਼ਰੂਰੀ ਹੈ। ਇਹ ਸਿਰਫ਼ ਫ਼ਾਈਲਾਂ ਦੇ ਤਬਾਦਲੇ ਵੇਲੇ ਚੱਲਦੀ ਹੈ।</string>
+  <!--About dialog-->
+  <string name="media">ਮੀਡੀਆ</string>
+  <!--RingActivity-->
+  <string name="error_no_network">ਕੋਈ ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ</string>
+  <string name="error_account_offline">ਖਾਤਾ ਆਫ਼ਲਾਈਨ ਹੈ</string>
+  <!--AB menus-->
+  <string name="ab_action_chat">ਲਿਖਤ ਸੁਨੇਹੇ</string>
+  <!--Sections-->
+  <string name="menu_item_contact_request">ਸੰਪਰਕ ਬੇਨਤੀਆਂ</string>
+  <string name="menu_item_accounts">ਖਾਤਿਆਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ</string>
+  <string name="menu_item_account">ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧ ਕਰੋ</string>
+  <string name="menu_item_settings">ਸੈਟਿੰਗਾਂ</string>
+  <string name="menu_item_account_settings">ਖਾਤਾ ਸੈਟਿੰਗਾਂ</string>
+  <string name="menu_item_share">ਮੇਰਾ ਖਾਤਾ ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="menu_item_about">Pug ਬਾਰੇ</string>
+  <!--Dialing Fragment-->
+  <!--History Fragment-->
+  <!--Home Fragment-->
+  <plurals name="home_conferences_title">
+    <item quantity="one">%d ਗੱਲਬਾਤ</item>
+    <item quantity="other">%d ਗੱਲਾਂਬਾਤਾਂ</item>
+  </plurals>
+  <!--ContactList Fragment-->
+  <string name="choose_number">ਨੰਬਰ ਚੁਣੋ</string>
+  <!--FileExplorerDFragement-->
+  <!--TransferDFragment-->
+  <!--Notifications-->
+  <string name="notif_missed_incoming_call">ਆਉਂਦੀ ਕਾਲ ਖੁੰਝੀ</string>
+  <string name="notif_missed_outgoing_call">ਜਾਂਦੀ ਕਾਲ ਖੁੰਝੀ</string>
+  <string name="notif_incoming_call_title">%1$s ਤੋਂ ਆਉਂਦੀ ਕਾਲ</string>
+  <string name="notif_incoming_call">ਆਉਂਦੀ ਕਾਲ</string>
+  <string name="notif_outgoing_call_title">%1$s ਨੂੰ ਜਾਂਦੀ ਕਾਲ</string>
+  <string name="notif_outgoing_call">ਜਾਂਦੀ ਕਾਲ</string>
+  <string name="notif_current_call_title">%1$s ਨਾਲ ਜਾਰੀ ਕਾਲ</string>
+  <string name="notif_current_call">ਜਾਂਦੀ ਕਾਲ</string>
+  <string name="notif_channel_calls">ਕਾਲਾਂ</string>
+  <string name="notif_channel_missed_calls">ਖੁੰਝੀਆਂ ਕਾਲਾਂ</string>
+  <string name="notif_channel_incoming_calls">ਆਈਆਂ ਕਾਲਾਂ</string>
+  <string name="notif_channel_messages">ਸੁਨੇਹੇ</string>
+  <string name="notif_channel_requests">ਬੇਨਤੀਆਂ</string>
+  <string name="notif_channel_file_transfer">ਫ਼ਾਈਲ ਤਬਾਦਲਾ</string>
+  <string name="notif_channel_sync">ਡਾਟਾ ਸਮਕਾਲੀਕਰਨ</string>
+  <string name="notif_channel_background_service">ਪਿਛਲੇ ਪਾਸੇ ਚੱਲਦੀ ਸੇਵਾ</string>
+  <string name="notif_channel_background_service_descr">ਕਿਸੇ ਵੇਲੇ ਵੀ ਕਾਲਾਂ ਅਤੇ ਸੁਨੇਹੇ ਆਉਣ ਦਿਓ।</string>
+  <string name="notif_group_calls">ਕਾਲਾਂ</string>
+  <string name="notif_mark_as_read">ਪੜ੍ਹੇ ਦਾ ਨਿਸ਼ਾਨ ਲਾਓ</string>
+  <string name="notif_dismiss">ਖਾਰਜ ਕਰੋ</string>
+  <string name="notif_reply">ਜਵਾਬ ਦਿਓ</string>
+  <string name="notif_incoming_file_transfer_title">%1$s ਤੋਂ ਆਉਂਦੀ ਫ਼ਾਈਲ</string>
+  <string name="notif_outgoing_file_transfer_title">%1$s ਨੂੰ ਫ਼ਾਈਲ ਭੇਜੀ ਜਾ ਰਹੀ ਹੈ</string>
+  <string name="notif_incoming_picture">%1$s ਵੱਲੋਂ ਤਸਵੀਰ</string>
+  <string name="notif_sync_title">ਡਾਟੇ ਦਾ ਸਮਕਾਲੀਕਰਨ ਹੋ ਰਿਹਾ ਹੈ…</string>
+  <string name="notif_location_title">%1$s ਨਾਲ ਟਿਕਾਣਾ ਸਾਂਝਾ ਹੋ ਰਿਹਾ ਹੈ</string>
+  <string name="location_share_contact">%1$s ਤੁਹਾਡੇ ਨਾਲ ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰ ਰਹੇ ਹਨ</string>
+  <string name="notif_location_multi_title">%1$d ਸੰਪਰਕਾਂ ਨਾਲ ਟਿਕਾਣਾ ਸਾਂਝਾ ਹੋ ਰਿਹਾ ਹੈ</string>
+  <string name="notif_location_remaining">%1$d ਮਿੰਟ ਬਾਕੀ</string>
+  <string name="notif_location_action_stop">ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰਨਾ ਬੰਦ ਕਰੋ</string>
+  <string name="location_share_action_start">ਸਾਂਝਾ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
+  <string name="location_share_action_stop">ਸਾਂਝਾ ਕਰਨਾ ਬੰਦ ਕਰੋ</string>
+  <string name="location_share_about_title">ਨਕਸ਼ੇ ਦੀ ਜਾਣਕਾਰੀ</string>
+  <!--Call Fragment-->
+  <string name="you_txt_prefix">ਤੁਸੀਂ:</string>
+  <string name="action_call_hangup">ਕਾਲ ਸਮਾਪਤ ਕਰੋ</string>
+  <string name="action_call_maximize">ਵੱਡਾ ਕਰੋ</string>
+  <string name="action_call_minimize">ਛੋਟਾ ਕਰੋ</string>
+  <string name="action_call_mute">ਚੁੱਪ ਹੋਵੋ</string>
+  <string name="action_call_unmute">ਬੋਲੋ</string>
+  <string name="ongoing_call">ਜਾਂਦੀ ਕਾਲ</string>
+  <string name="hist_in_call">%1$s ਤੋਂ ਆਉਂਦੀ ਕਾਲ</string>
+  <string name="hist_out_call">%1$s ਨੂੰ ਜਾਂਦੀ ਕਾਲ</string>
+  <string name="switch_to_video">ਵੀਡੀਓ ਚਾਲੂ ਕਰੋ</string>
+  <string name="action_call_decline">ਕਾਲ ਕੱਟੋ</string>
+  <string name="action_call_mic_mute">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਬੰਦ ਕਰੋ</string>
+  <string name="ab_action_contact_add">ਸੰਪਰਕਾਂ ਵਿੱਚ ਜੋੜੋ</string>
+  <string name="ab_action_contact_add_question">ਸੰਪਰਕਾਂ ਵਿੱਚ ਜੋੜੀਏ?</string>
+  <string name="ab_action_change_screen_orientation">ਸਕ੍ਰੀਨ ਦੀ ਦਿਸ਼ਾ ਬਦਲੋ</string>
+  <string name="share_via">ਇਸ ਰਾਹੀਂ ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="scan_qr">QR ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+  <string name="qr_code">QR ਕੋਡ</string>
+  <string name="ab_action_flipcamera">ਕੈਮਰਾ ਪਲਟਾਓ</string>
+  <string name="ab_action_hidepreview">ਝਲਕ ਲੁਕਾਓ</string>
+  <!--Text messages-->
+  <string name="send_message">ਸੁਨੇਹਾ ਭੇਜੋ</string>
+  <string name="message_sending">ਸੁਨੇਹਾ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+  <string name="message_failed">ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ</string>
+  <string name="time_just_now">ਹੁਣੇ ਹੀ</string>
+  <string name="send_file">ਫ਼ਾਈਲ ਭੇਜੋ</string>
+  <string name="hist_file_sent">ਫ਼ਾਈਲ ਭੇਜੀ ਗਈ</string>
+  <string name="hist_file_received">ਫ਼ਾਈਲ ਮਿਲੀ</string>
+  <string name="conversation_send_audio">ਅਵਾਜ਼ੀ ਹਿੱਸਾ ਰਿਕਾਰਡ ਕਰੋ</string>
+  <string name="conversation_send_video">ਵੀਡੀਓ ਹਿੱਸਾ ਰਿਕਾਰਡ ਕਰੋ</string>
+  <string name="conversation_share_location">ਟਿਕਾਣਾ ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="ongoing_group_call">ਜਾਂਦੀ ਕਾਲ</string>
+  <!--MediaPreferenceFragment-->
+  <string name="permission_dialog_camera_title">ਕੈਮਰਾ ਇਜਾਜ਼ਤ</string>
+  <!--Ringtone activity-->
+  <string name="ringtone_error_title">ਗੜਬੜ</string>
+  <string name="ringtone_error_format_not_supported">ਇਸ ਵੰਨਗੀ ਵਿੱਚ ਨਹੀਂ ਵਰਤ ਸਕਦੇ।</string>
+  <string name="ringtone_error_size_too_big">ਇਹ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ। ਵੱਧ ਤੋਂ ਵੱਧ ਆਕਾਰ %1$dkB ਹੋਵੇ।</string>
+  <string name="ringtone_custom_prompt">ਮਨਮਰਜ਼ੀ ਦੀ ਘੰਟੀ ਲਗਾਓ</string>
+  <string name="ringtone_custom_label">ਮਨਮਰਜ਼ੀ</string>
+  <!--Read contacts permission-->
+  <!--Write call log permission-->
+  <!--Post notifications permission-->
+  <!--QRCode Scan-->
+  <string name="scan_qr_account_message">ਉਸ ਖਾਤੇ ਦਾ QR ਕੋਡ ਸਕੈਨ ਕਰੋ, ਜਿਸਨੂੰ ਤੁਸੀਂ ਜੋੜਨਾ ਚਾਹੁੰਦੇ ਹੋ।</string>
+  <string name="title_activity_qrcode">ਮੇਰਾ ਖਾਤਾ ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="tab_code">ਮੇਰਾ ਕੋਡ</string>
+  <string name="tab_scan">ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+  <!--Settings-->
+  <string name="clear_history_dialog_title">ਇਤਿਹਾਸ ਮਿਟਾਈਏ?</string>
+  <string name="clear_history_dialog_message">ਇਹ ਕਾਰਵਾਈ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।</string>
+  <string name="clear_history_completed">ਇਤਿਹਾਸ ਮਿਟ ਗਿਆ ਹੈ।</string>
+  <!--Conversation-->
+  <string name="contact_details">ਸੰਪਰਕ ਵੇਰਵੇ</string>
+  <string name="conversation_action_delete_this">ਇਹ ਗੱਲਬਾਤ ਮਿਟਾਓ</string>
+  <string name="conversation_action_delete_this_message">ਇਹ ਕਾਰਵਾਈ ਹੋਣ ਤੋਂ ਬਾਅਦ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।</string>
+  <string name="conversation_action_history_clear">ਇਤਿਹਾਸ ਮਿਟਾਓ</string>
+  <string name="conversation_action_history_clear_title">ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ ਮਿਟਾਈਏ?</string>
+  <string name="conversation_action_history_clear_message">ਇੰਝ ਕਰਨ ਨਾਲ ਗੱਲਬਾਤ ਇਤਿਹਾਸ ਮਿਟ ਜਾਵੇਗਾ।</string>
+  <string name="delete_contact">ਸੰਪਰਕ ਮਿਟਾਓ</string>
+  <string name="conversation_action_remove_this_title">ਇਹ ਸੰਪਰਕ ਮਿਟਾਈਏ?</string>
+  <string name="conversation_action_remove_this_message">ਇੰਝ ਕਰਨ ਨਾਲ ਸੰਪਰਕ ਅਤੇ ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ ਮਿਟ ਜਾਵੇਗਾ।</string>
+  <string name="conversation_action_select_peer_number">ਕੋਈ ਨੰਬਰ ਚੁਣੋ</string>
+  <string name="conversation_action_block_this">ਸੰਪਰਕ \'ਤੇ ਬੰਦਸ਼ ਲਗਾਓ</string>
+  <string name="conversation_action_incoming_call">ਆਉਂਦੀ ਕਾਲ</string>
+  <string name="conversation_action_latest">ਵਾਰਤਾਲਾਪ ਦੇ ਅੰਤ ਤੱਕ ਸਕ੍ਰੌਲ ਕਰੋ</string>
+  <string name="conversation_open_file_error">ਇਸ ਫ਼ਾਈਲ ਕਿਸਮ ਨੂੰ ਖੋਲ੍ਹਣ ਵਾਲੀ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਸਥਾਪਤ ਨਹੀਂ ਹੈ।</string>
+  <string name="clip_contact_uri">ਸੰਪਰਕ ਦਾ ਪਤਾ</string>
+  <string name="block_contact_dialog_title">%1$s \'ਤੇ ਬੰਦਸ਼ ਲਗਾਈਏ?</string>
+  <string name="block_contact_dialog_message">%1$s ਤੁਹਾਨੂੰ ਤਦ ਤੱਕ ਸੰਪਰਕ ਨਹੀਂ ਕਰ ਸਕਣਗੇ, ਜਦ ਤੱਕ ਤੁਸੀਂ ਉਹਨਾਂ ਤੋਂ ਬੰਦਸ਼ ਨਹੀਂ ਹਟਾਉਂਦੇ।</string>
+  <string name="block_contact_completed">%1$s \'ਤੇ ਬੰਦਸ਼ ਲਗਾਈ ਗਈ।</string>
+  <string name="conversation_contact_is_typing">ਸੰਪਰਕ ਲਿਖ ਰਹੇ ਹਨ…</string>
+  <string name="conversation_members">ਸਾਥੀ</string>
+  <string name="conversation_preference_color">ਗੱਲਬਾਤ ਦਾ ਰੰਗ</string>
+  <string name="conversation_preference_emoji">ਗੱਲਬਾਤ ਲਈ ਇਮੋਜੀ</string>
+  <string name="conversation_type_group">ਸਮੂਹ</string>
+  <string name="audio_recording_in_progress">ਰਿਕਾਰਡ ਹੋ ਰਹੀ ਹੈ…</string>
+  <string name="audio_recording_send">ਭੇਜੋ</string>
+  <string name="audio_recording_play">ਚਲਾਓ</string>
+  <string name="audio_recording_pause">ਰੋਕੋ</string>
+  <string name="today">ਅੱਜ</string>
+  <string name="yesterday">ਕੱਲ੍ਹ</string>
+  <!--Contacts-->
+  <string name="add_call_contact_number_to_contacts">%1$s ਨੂੰ ਜੋੜੀਏ?</string>
+  <string name="prompt_new_password">ਨਵਾਂ ਪਾਸਵਰਡ</string>
+  <string name="prompt_new_password_optional">ਨਵਾਂ ਪਾਸਵਰਡ (ਮਰਜ਼ੀ ਮੁਤਾਬਕ)</string>
+  <string name="prompt_new_username">ਨਵਾਂ ਵਰਤੋਂਕਾਰ ਨਾਂ ਦਾਖਲ ਕਰੋ</string>
+  <string name="prompt_hint_username">ਵਰਤੋਂਕਾਰ ਨਾਂ</string>
+  <string name="help_password_choose">ਆਪਣੇ Pug ਖਾਤੇ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਅਜਿਹਾ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਚੁਣੋ ਜੋ ਤੁਹਾਨੂੰ ਯਾਦ ਰਹੇ।</string>
+  <string name="help_password_enter">ਆਪਣਾ ਮੁੱਖ Pug ਖਾਤਾ ਪਾਸਵਰਡ ਦਾਖਲ ਕਰੋ।</string>
+  <string name="help_server_enter">ਪ੍ਰਬੰਧ ਸਰਵਰ ਦਾ URLਦਾਖਲ ਕਰੋ।</string>
+  <string name="wizard_next">ਅੱਗੇ</string>
+  <string name="wizard_back">ਪਿੱਛੇ</string>
+  <string name="wizard_skip">ਛੱਡੋ</string>
+  <string name="hist_contact_invited">ਸੰਪਰਕ ਸੱਦਿਆ ਗਿਆ</string>
+  <string name="hist_contact_added">ਸੰਪਰਕ ਜੋੜਿਆ ਗਿਆ</string>
+  <string name="hist_invitation_received">ਸੱਦਾ ਮਿਲਿਆ</string>
+  <!--Account summary-->
+  <string name="profile">ਪ੍ਰੋਫ਼ਾਈਲ</string>
+  <string name="profile_message_warning">ਪ੍ਰੋਫ਼ਾਈਲ ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ</string>
+  <string name="open_the_gallery">ਗੈਲਰੀ ਖੋਲ੍ਹੋ</string>
+  <string name="take_a_photo">ਫ਼ੋਟੋ ਖਿੱਚੋ</string>
+  <string name="profile_name_hint">ਆਪਣਾ ਨਾਂ ਦਾਖਲ ਕਰੋ</string>
+  <string name="identity">ਪਛਾਣ</string>
+  <string name="account">ਖਾਤਾ</string>
+  <string name="link_new_device">ਨਵਾਂ ਡੀਵਾਈਸ ਜੋੜੋ</string>
+  <string name="devices_header">ਡੀਵਾਈਸ</string>
+  <!--Share fragment-->
+  <string name="share_message">Pug ਨਾਲ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+  <string name="share_message_no_account">ਕਿਰਪਾ ਕਰਕੇ ਸਾਂਝਾ ਕਰਨ ਲਈ ਕੋਈ ਖਾਤਾ ਚੁਣੋ।</string>
+  <string name="share_your_account_information">ਮੇਰੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰੋ</string>
+  <string name="share_label">ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="generic_error_migration">ਗੜਬੜ</string>
+  <string name="title_share_with">ਇਹਨਾਂ ਨਾਲ ਸਾਂਝਾ ਕਰੋ…</string>
+  <!--Pending invitations-->
+  <string name="accept">ਮਨਜ਼ੂਰ ਕਰੋ</string>
+  <string name="decline">ਕਾਲ ਕੱਟੋ</string>
+  <string name="block">ਬੰਦਸ਼ ਲਗਾਓ</string>
+  <!--Blacklist-->
+  <string name="no_blocked_contact">ਕਿਸੇ ਸੰਪਰਕ \'ਤੇ ਬੰਦਸ਼ ਨਹੀਂ ਹੈ</string>
+  <!--Smartlist-->
+  <string name="no_contact_request">ਕੋਈ ਸੰਪਰਕ ਬੇਨਤੀ ਨਹੀਂ ਭੇਜੀ ਗਈ</string>
+  <string name="conversation_placeholder">ਤੁਸੀਂ ਫ਼ਿਲਹਾਲ ਕਿਸੇ ਨਾਲ ਗੱਲਬਾਤ ਨਹੀਂ ਕੀਤੀ</string>
+  <string name="contact_request_sent">ਸੰਪਰਕ ਬੇਨਤੀ ਭੇਜੀ ਗਈ</string>
+  <string name="start_conversation">ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ</string>
+  <string name="tv_contact_row_header">ਸੰਪਰਕ</string>
+  <string name="gallery_error_title">ਕੋਈ ਗੈਲਰੀ ਐਪ ਨਹੀਂ ਮਿਲੀ</string>
+  <string name="gallery_error_message">ਗੈਲਰੀ ਖੋਲ੍ਹਣ ਲਈ ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ</string>
+  <!--File Transfer-->
+  <string name="file_transfer_status_created">ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
+  <string name="file_transfer_status_invalid_file">ਅਢੁਕਵੀਂ ਫ਼ਾਈਲ</string>
+  <string name="file_transfer_status_canceled">ਰੱਦ ਕੀਤਾ ਗਿਆ</string>
+  <string name="title_media_viewer">ਮੀਡੀਆ ਵਿਊਅਰ</string>
+  <string name="menu_file_open">ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ</string>
+  <string name="menu_file_download">ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+  <string name="menu_file_save">ਫ਼ਾਈਲ ਸਾਂਭੋ</string>
+  <string name="menu_file_delete">ਫ਼ਾਈਲ ਮਿਟਾਓ</string>
+  <string name="menu_file_share">ਫ਼ਾਈਲ ਸਾਂਝੀ ਕਰੋ</string>
+  <string name="menu_message_copy">ਨਕਲ ਲਾਹੋ</string>
+  <string name="menu_message_delete">ਸੁਨੇਹਾ ਮਿਟਾਓ</string>
+  <string name="menu_message_cancel">ਸੁਨੇਹਾ ਰੱਦ ਕਰੋ</string>
+  <string name="menu_message_reply">ਜਵਾਬ ਦਿਓ</string>
+  <string name="menu_delete">ਮਿਟਾਓ</string>
+  <string name="pref_darkTheme_title">ਕਾਲਾ ਥੀਮ</string>
+  <string name="pref_darkTheme_summary">ਸਿਸਟਮ ਦੀ ਮਰਜ਼ੀ ਦੀ ਬਜਾਏ ਹਮੇਸ਼ਾ ਕਾਲਾ ਥੀਮ ਚਾਲੂ ਕਰੋ</string>
+  <!--Bottom Navigation-->
+  <string name="navigation_item_conversation">ਗੱਲਾਂਬਾਤਾਂ</string>
+  <string name="navigation_item_contact_request">ਸੱਦੇ</string>
+  <string name="navigation_item_account">ਖਾਤਾ</string>
+  <string name="search_results_public_directory">ਜਨਤਕ ਨਾਮਾਵਲੀ</string>
+  <!--TV-->
+  <string name="tv_send_audio_dialog_message">ਅਵਾਜ਼ੀ ਸੁਨੇਹਾ ਭੇਜੀਏ?</string>
+  <string name="tv_send_image_dialog_message">ਤਸਵੀਰ ਭੇਜੀਏ?</string>
+  <string name="tv_send_video_dialog_message">ਵੀਡੀਓ ਭੇਜੀਏ?</string>
+  <string name="tv_media_preview">ਝਲਕ ਵੇਖੋ</string>
+  <string name="tv_audio_play">ਚਲਾਓ</string>
+  <string name="tv_audio_pause">ਰੋਕੋ</string>
+  <string name="tv_dialog_send">ਭੇਜੋ</string>
+  <string name="tv_audio_recording">ਰਿਕਾਰਡ ਹੋ ਰਹੀ ਹੈ…</string>
+  <string name="tv_send_text">ਲਿਖਤ ਸੁਨੇਹਾ ਭੇਜੋ</string>
+  <string name="tv_send_audio">ਅਵਾਜ਼ੀ ਸੁਨੇਹਾ ਭੇਜੋ</string>
+  <string name="tv_send_video">ਮੀਡੀਆ ਭੇਜੋ</string>
+  <string name="conversation_input_speech_hint">ਕੁਝ ਕਹੋ…</string>
+  <!--Wizard-->
+  <string name="wizard_status_recommended">ਸਿਫ਼ਾਰਸ਼ੀ</string>
+  <string name="wizard_status_optional">ਮਰਜ਼ੀ ਮੁਤਾਬਕ</string>
+  <string name="wizard_status_required">ਲੁੜੀਂਦਾ</string>
+  <string name="wizard_username_info">ਆਪਣੇ ਖਾਤੇ ਲਈ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣੋ</string>
+  <string name="wizard_username_button">ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣੋ</string>
+  <string name="wizard_username_skip">ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣਨਾ ਛੱਡੋ</string>
+  <string name="wizard_password_info">ਖਾਤੇ ਦਾ ਪਾਸਵਰਡ</string>
+  <string name="wizard_password_placeholder">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਖਾਤਾ ਕੁੰਜੀ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਕੋਈ ਪਾਸਵਰਡ ਚੁਣੋ</string>
+  <string name="wizard_password_button">ਪਾਸਵਰਡ ਚੁਣੋ</string>
+  <string name="wizard_password_skip">ਖਾਤਾ ਬਣਾਓ</string>
+  <string name="wizard_password_switch">ਖਾਤੇ ਨੂੰ ਪਾਸਵਰਡ ਨਾਲ ਸੁਰੱਖਿਅਤ ਰੱਖੋ</string>
+  <string name="wizard_password_warning">ਧਿਆਨ ਰੱਖੋ ਪਾਸਵਰਡ ਮੁੜ-ਹਾਸਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ</string>
+  <string name="wizard_profile_info">ਪ੍ਰੋਫ਼ਾਈਲ ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ</string>
+  <string name="wizard_profile_button">ਪ੍ਰੋਫ਼ਾਈਲ ਸਾਂਭੋ</string>
+  <string name="wizard_profile_skip">ਛੱਡੋ ਅਤੇ ਇਹ ਬਾਅਦ \'ਚ ਕਰੋ</string>
+  <string name="fab_path_choose">ਕੋਈ ਹੋਰ ਫ਼ਾਈਲ ਚੁਣੋ</string>
+  <!--Bottom sheet-->
+  <string name="bottomSheet_share_btn">ਸਾਂਝਾ ਕਰੋ</string>
+  <string name="bottomSheet_change_camera_btn">ਬਦਲੋ</string>
+  <string name="bottomSheet_hangup_btn">ਕਾਲ ਸਮਾਪਤ ਕਰੋ</string>
+  <string name="bottomSheet_sound_output_btn">ਸਪੀਕਰ</string>
+  <string name="audio_output_mute">ਚੁੱਪ ਹੋਵੋ</string>
+  <string name="camera_flip_btn_description">ਕੈਮਰਾ ਪਲਟਾਓ</string>
+  <string name="screen_share_btn_description">ਸਕਰੀਨ ਸਾਂਝੀ ਕਰੋ</string>
+  <!--Swarm Details-->
+  <string name="tab_members">ਸਾਥੀ</string>
+  <string name="tab_settings">ਸੈਟਿੰਗਾਂ</string>
+  <string name="dialog_hint_title">ਸਿਰਲੇਖ</string>
+  <!--PugId-->
+  <!--WelcomePug-->
+  <string name="welcome_jami_title">Pug ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
+  <!--Conversation details-->
+  <!--Donation-->
+  <string name="donation_card_not_now">ਹਾਲੇ ਨਹੀਂ</string>
+  <!--Extension-->
+  <string name="export_side_step1_code_connect">ਜੋੜੋ</string>
+  <string name="export_side_step2_cancel">ਰੱਦ ਕਰੋ</string>
+  <string name="import_side_step1_share">ਸਾਂਝਾ ਕਰੋ</string>
+  <!--Accessibility-->
+  <string name="step_title_set_password">ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ</string>
+  <!--Peer services-->
+  <string name="peer_services_connect">ਜੋੜੋ</string>
+  <!--Exposed/Hosted services-->
+  <string name="shared_services_delete">ਮਿਟਾਓ</string>
+  <string name="shared_services_type_website_label">ਵੈੱਬਸਾਈਟ</string>
+  <string name="shared_services_type_custom_label">ਮਨਮਰਜ਼ੀ</string>
+  <!--Collaborative documents-->
+  <string name="collab_create">ਬਣਾਓ</string>
+  <!--Threaded conversations-->
+</resources>

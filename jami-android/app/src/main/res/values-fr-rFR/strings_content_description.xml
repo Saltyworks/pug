@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="contact_quick_call_description">Appel rapide</string>
+  <string name="contact_picture_description">Photo du contact</string>
+  <string name="dial_numeric_pad">pavé numérique</string>
+  <string name="contact_unblock">débloquer</string>
+  <string name="video_extensions">Extensions Vidéo</string>
+  <string name="file_download_button">Télécharger</string>
+  <string name="control_play">Jouer</string>
+  <string name="control_replay">Répéter</string>
+  <string name="control_pause">Pause</string>
+  <string name="searchbar_navigation_account">Choisir le compte</string>
+  <string name="add_conversation_member">Ajouter un membre à la conversation</string>
+  <string name="qrcode_to_scan">Code QR à scanner</string>
+  <string name="collab_format_bold">Gras</string>
+  <string name="collab_format_italic">Italique</string>
+  <string name="collab_format_strike">Barré</string>
+  <string name="collab_format_size">Taille de la police</string>
+  <string name="collab_undo">Défaire</string>
+  <string name="collab_redo">Rétablir</string>
+</resources>

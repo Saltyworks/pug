@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">Bàn phím số</string>
+  <string name="contact_unblock">Tháo khóa</string>
+  <string name="control_play">Phát</string>
+  <string name="control_pause">Tạm dừng</string>
+  <string name="searchbar_navigation_account">Chọn tài khoản</string>
+  <string name="collab_format_bold">Đậm</string>
+  <string name="collab_format_italic">Nghiêng</string>
+  <string name="collab_format_strike">Gạch ngang</string>
+  <string name="collab_format_size">Kích thước phông chữ</string>
+</resources>

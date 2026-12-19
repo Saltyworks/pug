@@ -1,0 +1,459 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--About-->
+  <string name="submit_issue_title">समस्या सबमिट करें</string>
+  <string name="section_license">अनुज्ञा पत्र</string>
+  <string name="view_switch_camera">कैमरा बदलें</string>
+  <string name="copyright_section">प्रकाशनाधिकार</string>
+  <string name="contribute_section">योगदान दें</string>
+  <string name="version_section">वर्श़न/उल्था</string>
+  <string name="website_chooser_title">इस पृष्ठ को निम्नलिखित में से एक के द्वारा देखें</string>
+  <string name="license">यह सॉफ़्टवेयर किसी भी प्रकार की वारंटी के बिना प्रदान किया जाता है। विवरण के लिए, <u>जीएनयू जनरल पब्लिक लाइसेंस संस्करण 3 या बाद के संस्करण देखे</u></string>
+  <string name="description">जामी सर्व-जन संचार के लिए मुफ्त सॉफ्टवेयर है जो अपने उपयोगकर्ताओं की स्वतंत्रता और गोपनीयता का सम्मान करता है।</string>
+  <string name="credits">आभार</string>
+  <string name="pip_title">जामी सम्मेलन</string>
+  <string name="call_service_description">यह सेवा आपके कॉल को अग्रभूमि में चलाने के लिए आवश्यक है। यह केवल कॉल के दौरान चलता है।</string>
+  <string name="data_transfer_service_description">फ़ाइल स्थानान्तरण के दौरान लगातार अधिसूचनाओं को प्रदर्शित करने के लिए यह सेवा आवश्यक है। यह केवल फ़ाइल स्थानान्तरण के दौरान चलता है।</string>
+  <!--About dialog-->
+  <string name="thank_note">हम अपने योगदानकर्ताओं को धन्यवाद देना चाहते हैं, जिनके कई वर्षों के प्रयासों ने इस सॉफ़्टवेयर को वह बनाया है जो यह है।</string>
+  <string name="developers">डेवलपर्स</string>
+  <string name="media">मीडिया</string>
+  <string name="community_management">समुदाय प्रबंधन</string>
+  <string name="special_thanks">विशेष धन्यवाद</string>
+  <!--RingActivity-->
+  <string name="error_no_network">नेटवर्क संपर्क नही है</string>
+  <string name="error_account_offline">खाता ऑफ़लाइन है</string>
+  <!--AB menus-->
+  <string name="ab_action_chat">टेक्स्ट संदेश</string>
+  <!--Sections-->
+  <string name="menu_item_contact_request">संपर्क अनुरोध</string>
+  <string name="menu_item_accounts">खातों का संचालन करे</string>
+  <string name="menu_item_account">खाते का संचालन करे</string>
+  <string name="menu_item_settings">सेटिंग्स</string>
+  <string name="menu_item_account_settings">खाता सेटिंग</string>
+  <string name="menu_item_share">मेरा खाता साझा करें</string>
+  <string name="menu_item_about">जामी के बारे में</string>
+  <string name="video_setting_title">वीडियो सेटिंग्स</string>
+  <!--Dialing Fragment-->
+  <!--History Fragment-->
+  <!--Home Fragment-->
+  <string name="invitation_card_title">आमंत्रण प्राप्त हुवा</string>
+  <plurals name="home_conferences_title">
+    <item quantity="one">%d वार्तालाप</item>
+    <item quantity="other">%d वार्तालाप</item>
+  </plurals>
+  <!--ContactList Fragment-->
+  <string name="searchbar_hint">खोजें या जोड़ें</string>
+  <string name="choose_number">एक नंबर चुनें</string>
+  <!--FileExplorerDFragement-->
+  <!--TransferDFragment-->
+  <!--Notifications-->
+  <string name="notif_missed_incoming_call">मिस्ड इनकमिंग कॉल</string>
+  <string name="notif_missed_outgoing_call">आउटगोइंग कॉल छूट गयी </string>
+  <string name="notif_incoming_call_title">%1$sसे फोन आ रहा है </string>
+  <string name="notif_incoming_call">फोन आ रहा है </string>
+  <string name="notif_outgoing_call_title">%1$s को  आउटगोइंग कॉल</string>
+  <string name="notif_outgoing_call">आउटगोइंग कॉल</string>
+  <string name="notif_current_call_title">%1$s के साथ चल रहा कॉल </string>
+  <string name="notif_current_call">चल रहा कॉल</string>
+  <string name="notif_channel_call_in_progress">कॉल चल रहा है/कॉल जारी है</string>
+  <string name="notif_channel_calls">कॉल</string>
+  <string name="notif_channel_missed_calls">छूटे हुए कॉल </string>
+  <string name="notif_channel_incoming_calls">आने वाले फोन कॉले </string>
+  <string name="notif_channel_messages">संदेश</string>
+  <string name="notif_channel_requests">अनुरोध </string>
+  <string name="notif_channel_file_transfer">फ़ाइल स्थानांतरण</string>
+  <string name="notif_channel_sync">डेटा सिंक</string>
+  <string name="notif_channel_background_service">पृष्ठभूमि सेवा</string>
+  <string name="notif_channel_background_service_descr">किसी भी समय कॉल और संदेश प्राप्त करने की अनुमति दे ।</string>
+  <string name="notif_group_calls">कॉल</string>
+  <string name="notif_inprogress_group_call">कॉल चल रहा है/कॉल जारी है</string>
+  <string name="notif_mark_as_read">पढ़ा हुआ चिह्नित करें</string>
+  <string name="notif_dismiss">खारिज करे </string>
+  <string name="notif_reply">जवाब दे</string>
+  <string name="notif_incoming_file_transfer_title">%1$s से आने वाली फाइल </string>
+  <string name="notif_outgoing_file_transfer_title">%1$sको भेजी जा रही फ़ाइल  </string>
+  <string name="notif_incoming_picture">%1$s की फोटो</string>
+  <string name="notif_sync_title">डेटा सिंक हो रहा है...</string>
+  <string name="notif_location_title">%1$sसे स्थिति साझा हो रही है  </string>
+  <string name="location_share_contact">%1$s आपके साथ स्थान साझा कर रहा/रही है</string>
+  <string name="notif_location_multi_title">%1$dसंपर्कों से स्थिति साझा हो रही है </string>
+  <string name="notif_location_remaining">%1$dमिनट रह गये</string>
+  <string name="notif_location_action_stop">स्थान साझा करना बंद करें</string>
+  <string name="location_share_action_start">साझा करना प्रारंभ करें</string>
+  <string name="location_share_action_stop">साझा करना बंद</string>
+  <string name="location_share_about_title">मानचित्र की जानकारी</string>
+  <!--Call Fragment-->
+  <string name="you_txt_prefix">आप:</string>
+  <string name="action_call_hangup">कॉल समाप्त करें</string>
+  <string name="action_call_maximize">बड़ा करें</string>
+  <string name="action_call_minimize">कम करें</string>
+  <string name="action_call_mute">आवाज़ बंद करें</string>
+  <string name="action_call_unmute">आवाज़ शुरू करें</string>
+  <string name="ongoing_call">चल रहा कॉल/जारी कॉल</string>
+  <string name="hist_in_call">%1$s का आने वाला कॉल</string>
+  <string name="hist_out_call">%1$s का आउटगोइंग कॉल</string>
+  <string name="call_duration">%sचला</string>
+  <string name="action_call_accept">कॉल स्वीकार करें</string>
+  <string name="action_call_accept_audio">ऑडियो के साथ स्वीकार करें</string>
+  <string name="action_call_accept_video">वीडियो के साथ स्वीकार करें</string>
+  <string name="switch_to_video">वीडियो सक्षम करें</string>
+  <string name="action_call_decline">गिरावट</string>
+  <string name="action_call_mic_mute">मूक माइक्रोफोन</string>
+  <string name="action_call_mic_unmute">माइक्रोफ़ोन अनम्यूट करें</string>
+  <string name="action_call_lower_hand">निचला हाथ</string>
+  <string name="ab_action_speakerphone">स्पीकर चालू करें</string>
+  <string name="ab_action_contact_add">संपर्क के खाते में जोड़ें</string>
+  <string name="ab_action_contact_add_question">संपर्क जोड़ें?</string>
+  <string name="ab_action_audio_call">ऑडियो कॉल प्रारंभ करें</string>
+  <string name="ab_action_video_call">वीडियो कॉल शुरू करें</string>
+  <string name="ab_action_change_screen_orientation">स्क्रीन अभिविन्यास बदलें</string>
+  <string name="share_via">साझा करें</string>
+  <string name="scan_qr">QR कोड स्कैन करें</string>
+  <string name="qr_code">क्यूआर कोड</string>
+  <string name="qr_code_not_contact">यह जामी संपर्क क्यूआर कोड नहीं है</string>
+  <string name="contact_lists_save">सहेजें</string>
+  <string name="new_group">नया समूह</string>
+  <string name="ab_action_flipcamera">फ्लिप कैमरा</string>
+  <string name="ab_action_hidepreview">पूर्वावलोकन छिपाएँ</string>
+  <string name="remote_recording">%s रिकॉर्डिंग...</string>
+  <!--Text messages-->
+  <string name="send_message">संदेश भेजें</string>
+  <string name="message_sending">संदेश भेजने...</string>
+  <string name="message_failed">असफल</string>
+  <string name="time_just_now">अभी</string>
+  <string name="send_file">फ़ाइल भेजें</string>
+  <string name="select_media">खुली गैलरी</string>
+  <string name="hist_file_sent">फ़ाइल भेजी गई</string>
+  <string name="hist_file_received">प्राप्त फ़ाइल</string>
+  <string name="conversation_send_audio">ऑडियो क्लिप रिकॉर्ड करें</string>
+  <string name="conversation_send_video">वीडियो क्लिप रिकॉर्ड करें</string>
+  <string name="conversation_share_location">साझा स्थान</string>
+  <string name="ongoing_group_call">चल रहा कॉल/जारी कॉल</string>
+  <string name="started_call">कॉल शुरू हुई</string>
+  <string name="in_reply_to">उत्तर में</string>
+  <!--MediaPreferenceFragment-->
+  <string name="permission_dialog_camera_title">कैमरा अनुमति</string>
+  <string name="camera_error">कैमरा शुरू करते समय एक त्रुटि हुई</string>
+  <!--Ringtone activity-->
+  <string name="ringtone_error_title">त्रुटि</string>
+  <string name="ringtone_error_format_not_supported">यह प्रारूप समर्थित नहीं है।</string>
+  <string name="ringtone_error_size_too_big">यह फ़ाइल बहुत बड़ी है. अधिकतम आकार %1$dkB है.</string>
+  <string name="ringtone_custom_prompt">कस्टम रिंगटोन सेट करें</string>
+  <string name="ringtone_custom_label">कस्टम</string>
+  <!--Read contacts permission-->
+  <!--Write call log permission-->
+  <!--Post notifications permission-->
+  <string name="permission_dialog_open_settings">खुली सेटिंग्स</string>
+  <string name="permission_dialog_later">बाद में</string>
+  <!--QRCode Scan-->
+  <string name="scan_qr_account_message">आपके द्वारा जोड़ा जाने वाले खाते का QR कोड स्कैन करें।</string>
+  <string name="title_activity_qrcode">मेरा खाता साझा करें</string>
+  <string name="tab_code">मेरा कोड</string>
+  <string name="tab_scan">स्कैन कोड</string>
+  <!--Settings-->
+  <string name="clear_history_dialog_title">स्पष्ट इतिहास?</string>
+  <string name="clear_history_dialog_message">इस कार्य को निरस्त नहीं किया जा सकता।</string>
+  <string name="clear_history_completed">इतिहास साफ हो गया है।</string>
+  <string name="clear_history">स्पष्ट</string>
+  <!--Conversation-->
+  <string name="conversation_details">वार्तालाप विवरण</string>
+  <string name="contact_details">संपर्क विवरण</string>
+  <string name="conversation_action_delete_this">इस वार्तालाप को हटा दें</string>
+  <string name="leave_conversation">बातचीत छोड़ दें</string>
+  <string name="conversation_action_delete_this_message">इस कार्य को निरस्त नहीं किया जा सकता।</string>
+  <string name="conversation_action_history_clear">स्पष्ट इतिहास</string>
+  <string name="conversation_action_history_clear_title">बातचीत इतिहास को साफ करें?</string>
+  <string name="conversation_action_history_clear_message">यह निश्चित रूप से बातचीत इतिहास को साफ करेगा।</string>
+  <string name="delete_contact">संपर्क हटाएँ</string>
+  <string name="conversation_action_remove_this_title">इस संपर्क को हटा दें?</string>
+  <string name="conversation_action_remove_this_message">यह संपर्क को हटा देगा और बातचीत इतिहास को निश्चित रूप से साफ कर देगा।</string>
+  <string name="remove_conversation">बातचीत को हटा दें</string>
+  <string name="swarm_group_action_leave">समूह छोड़ें</string>
+  <string name="conversation_action_select_peer_number">एक संख्या चुनें</string>
+  <string name="conversation_action_block_this">ब्लॉक संपर्क</string>
+  <string name="conversation_action_unblock_this">संपर्क अवरोधित करें</string>
+  <string name="conversation_action_go_to_call">कॉल पर वापस लौटें</string>
+  <string name="conversation_action_incoming_call">फोन आ रहा है </string>
+  <string name="conversation_action_latest">वार्तालाप के अंत तक स्क्रॉल करें</string>
+  <string name="conversation_open_file_error">इस प्रकार की फ़ाइल खोलने में सक्षम कोई स्थापित एप्लिकेशन नहीं है।</string>
+  <string name="clip_contact_uri">संपर्क पता</string>
+  <string name="block_contact_dialog_title">%1$s को ब्लॉक करें?</string>
+  <string name="block_contact_dialog_message">%1$s जब तक आप इसे अनब्लॉक नहीं करते तब तक आपसे संपर्क नहीं कर पाएगा।</string>
+  <string name="block_contact_completed">%1$s अवरुद्ध था।</string>
+  <string name="unblock_contact_dialog_title">%1$s को अनब्लॉक करें?</string>
+  <string name="unblock_contact_dialog_message">%1$s आपसे फिर से संपर्क कर पाएगा।</string>
+  <string name="unblock_contact_completed">%1$s अनब्लॉक किया गया था।</string>
+  <string name="conversation_contact_is_typing">संपर्क टाइप कर रहा है...</string>
+  <string name="conversation_info_contact_you">तुम</string>
+  <string name="conversation_members">सदस्य</string>
+  <string name="conversation_syncing">सहकर्मी से बातचीत डाउनलोड करना</string>
+  <string name="conversation_blocked">यह संपर्क अवरुद्ध है.</string>
+  <string name="conversation_ended">बातचीत समाप्त हो गई।</string>
+  <string name="conversation_message_deleted">%s ने एक संदेश हटा दिया</string>
+  <string name="conversation_reply_you">तुम</string>
+  <string name="conversation_preference_color">वार्तालाप का रंग</string>
+  <string name="conversation_preference_emoji">वार्तालाप इमोजी</string>
+  <string name="conversation_type_contact">जमी संपर्क</string>
+  <string name="conversation_type_private">निजी</string>
+  <string name="conversation_contact_invited">%1$s को बातचीत में शामिल होने के लिए आमंत्रित किया गया।</string>
+  <string name="conversation_contact_added">%1$s बातचीत में शामिल हुआ।</string>
+  <string name="conversation_contact_left">%1$s ने बातचीत छोड़ दी।</string>
+  <string name="conversation_contact_blocked">%1$s को बातचीत से अवरुद्ध किया गया।</string>
+  <string name="conversation_contact_unblocked">%1$s को बातचीत से अनवरुद्ध किया गया।</string>
+  <string name="conversation_search_hint">खोज वार्तालाप</string>
+  <string name="audio_recording_in_progress">रिकॉर्डिंग...</string>
+  <string name="audio_recording_send">भेजें</string>
+  <string name="audio_recording_play">शुरू करें</string>
+  <string name="audio_recording_pause">विराम</string>
+  <string name="audio_recording_stop">रिकॉर्डिंग बंद करें</string>
+  <string name="open_camera_error">कैमरा खोलते समय एक त्रुटि हुई</string>
+  <string name="starting_recorder_error">रिकॉर्डर प्रारंभ करते समय एक त्रुटि हुई</string>
+  <string name="starting_camera_error">कैमरा शुरू करते समय एक त्रुटि हुई</string>
+  <string name="browser_error">इस डिवाइस पर कोई फ़ाइल ब्राउज़र उपलब्ध नहीं है</string>
+  <string name="import_archive_error">संग्रह आयात करते समय एक त्रुटि हुई</string>
+  <string name="export_archive_error">संग्रह निर्यात करते समय एक त्रुटि हुई</string>
+  <string name="no_native_crash">हाल ही में कोई स्थानीय दुर्घटना नहीं हुई</string>
+  <string name="today">आज</string>
+  <string name="yesterday">कल</string>
+  <!--Contacts-->
+  <string name="add_call_contact_number_to_contacts">%1$s जोड़ें?</string>
+  <string name="prompt_new_password">नया पासवर्ड</string>
+  <string name="prompt_new_password_optional">नया पासवर्ड (वैकल्पिक)</string>
+  <string name="prompt_new_password_repeat">नया पासवर्ड पुष्टि करें</string>
+  <string name="account_create_title">Pug खाता बनाएं</string>
+  <string name="prompt_new_username">नया उपयोगकर्ता नाम दर्ज करें</string>
+  <string name="prompt_hint_username">उपयोगकर्ता नाम</string>
+  <string name="help_password_choose">अपने जेमी खाते की सुरक्षा के लिए एक मजबूत पासवर्ड चुनें जिसे आप याद रखेंगे।</string>
+  <string name="help_password_enter">अपने मुख्य जेमी खाते का पासवर्ड दर्ज करें।</string>
+  <string name="help_server_enter">प्रबंधन सर्वर का URL दर्ज करें।</string>
+  <string name="copied_clipboard">क्लिपबोर्ड पर कॉपी किया गया।</string>
+  <string name="wizard_next">अगला</string>
+  <string name="wizard_back">वापस</string>
+  <string name="wizard_skip">स्किप</string>
+  <string name="hist_contact_invited">संपर्क आमंत्रित</string>
+  <string name="hist_contact_added">संपर्क जोड़ा गया</string>
+  <string name="hist_contact_left">संपर्क बाएं</string>
+  <string name="hist_contact_blocked">संपर्क अवरुद्ध किया गया</string>
+  <string name="hist_invitation_received">प्राप्त निमंत्रण</string>
+  <!--Account summary-->
+  <string name="profile">प्रोफ़ाइल</string>
+  <string name="profile_name">प्रोफ़ाइल नाम</string>
+  <string name="profile_message_warning">प्रोफ़ाइल केवल संपर्कों के साथ साझा की जाती है</string>
+  <string name="open_the_gallery">गैलरी खोलें</string>
+  <string name="take_a_photo">तस्वीरें लें</string>
+  <string name="profile_name_hint">अपना नाम दर्ज करें</string>
+  <string name="registered_name">पंजीकृत नाम</string>
+  <string name="no_registered_name">कोई नाम पंजीकृत नहीं</string>
+  <string name="identity">पहचान</string>
+  <string name="identifier">पहचानकर्ता</string>
+  <string name="account">खाता</string>
+  <string name="link_new_device">एक नई डिवाइस को लिंक करें</string>
+  <string name="devices_header">उपकरण</string>
+  <string name="devices">जुड़े हुए उपकरण</string>
+  <string name="total_devices">कुल उपकरण: </string>
+  <!--Share fragment-->
+  <string name="share_message">जामी के साथ इस कोड स्कैन</string>
+  <string name="share_message_no_account">कृपया साझा करने के लिए एक खाता चुनें।</string>
+  <string name="share_your_account_information">मेरी संपर्क जानकारी साझा करें</string>
+  <string name="share_contact_information">संपर्क जानकारी साझा करें</string>
+  <string name="share_label">बाटें </string>
+  <string name="generic_error_migration">त्रुटि</string>
+  <string name="title_share_with">साझा करें...</string>
+  <!--Pending invitations-->
+  <string name="accept">स्वीकार करें</string>
+  <string name="decline">गिरावट</string>
+  <string name="block">ब्लॉक</string>
+  <string name="decline_invitation">निमंत्रण अस्वीकार करें</string>
+  <string name="accept_invitation">निमंत्रण स्वीकार करें</string>
+  <string name="invitation_message">आपके पास %1$d संपर्क अनुरोध है</string>
+  <!--Blacklist-->
+  <string name="no_blocked_contact">कोई अवरुद्ध संपर्क नहीं</string>
+  <!--Smartlist-->
+  <string name="no_contact_request">संपर्क अनुरोध नहीं भेजा गया</string>
+  <string name="conversation_placeholder">आप अभी तक कोई बातचीत नहीं की है</string>
+  <string name="contact_request_sent">संपर्क अनुरोध भेजा गया</string>
+  <string name="start_conversation">बातचीत शुरू करें</string>
+  <string name="search_results">खोज परिणाम</string>
+  <string name="tv_contact_row_header">संपर्क</string>
+  <string name="gallery_error_title">कोई गैलरी ऐप नहीं मिला</string>
+  <string name="gallery_error_message">गैलरी खोलने के लिए डिवाइस पर कोई एप्लिकेशन नहीं मिला</string>
+  <!--File Transfer-->
+  <string name="file_transfer_status_invalid_file">अमान्य फ़ाइल</string>
+  <string name="file_transfer_status_unjoinable_peer">अगम्य सहकर्मी</string>
+  <string name="file_transfer_status_canceled">रद्द किया गया</string>
+  <string name="file_download">डाउनलोड करें</string>
+  <string name="title_media_viewer">मीडिया दर्शक</string>
+  <string name="menu_file_open">फ़ाइल खोलें</string>
+  <string name="menu_file_download">फ़ाइल डाउनलोड करें</string>
+  <string name="menu_file_save">फ़ाइल सहेजें</string>
+  <string name="menu_file_delete">फ़ाइल को हटाना</string>
+  <string name="menu_file_share">फ़ाइल साझा करें</string>
+  <string name="menu_message_copy">कॉपी</string>
+  <string name="menu_message_edit">संदेश संपादित करें</string>
+  <string name="menu_message_history">संदेश इतिहास</string>
+  <string name="menu_message_delete">संदेश हटाएँ</string>
+  <string name="menu_message_cancel">संदेश रद्द करें</string>
+  <string name="menu_message_reply">जवाब दे</string>
+  <string name="menu_delete">हटाएँ</string>
+  <string name="pref_darkTheme_title">अंधेरी विषय</string>
+  <string name="pref_darkTheme_summary">हमेशा सिस्टम व्यवहार का उपयोग करने के बजाय अंधेरे विषय सक्षम करें</string>
+  <!--Bottom Navigation-->
+  <string name="navigation_item_conversation">वार्तालाप</string>
+  <string name="navigation_item_contact_request">आमंत्रण</string>
+  <string name="navigation_item_account">खाता</string>
+  <string name="search_results_public_directory">सार्वजनिक निर्देशिका</string>
+  <!--TV-->
+  <string name="tv_send_audio_dialog_message">ऑडियो संदेश भेजें?</string>
+  <string name="tv_send_image_dialog_message">छवि भेजें?</string>
+  <string name="tv_send_video_dialog_message">वीडियो भेजें?</string>
+  <string name="tv_media_preview">पूर्वावलोकन</string>
+  <string name="tv_audio_play">शुरू करें</string>
+  <string name="tv_audio_pause">विराम</string>
+  <string name="tv_dialog_send">भेजें</string>
+  <string name="tv_audio_recording">रिकॉर्डिंग...</string>
+  <string name="tv_send_text">पाठ भेजें</string>
+  <string name="tv_send_audio">ऑडियो भेजें</string>
+  <string name="tv_send_video">मीडिया भेजें</string>
+  <string name="tv_action_more">अधिक</string>
+  <string name="conversation_input_speech_hint">कुछ कहो...</string>
+  <string name="audio_permission_rationale_title">ऑडियो अनुमति आवश्यक</string>
+  <string name="audio_permission_rationale_message">जैमी को स्पीच-टू-टेक्स्ट और ऑडियो रिकॉर्ड करने की सुविधाओं का उपयोग करने के लिए माइक्रोफ़ोन की अनुमति की आवश्यकता होती है। यह अगले चरण में पूछा जाएगा</string>
+  <string name="camera_permission_rationale_message">जैमी को वीडियो रिकॉर्ड करने और वीडियो कॉल करने के लिए कैमरे की अनुमति की आवश्यकता है। यह अगले चरण में पूछा जाएगा</string>
+  <string name="unable_to_start_recorder">ऑडियो रिकॉर्डिंग शुरू करने में असमर्थ</string>
+  <string name="error_sharing_file">फ़ाइल साझा करते समय एक त्रुटि हुई।</string>
+  <!--Wizard-->
+  <string name="wizard_status_recommended">अनुशंसित</string>
+  <string name="wizard_status_optional">वैकल्पिक</string>
+  <string name="wizard_status_required">आवश्यक</string>
+  <string name="wizard_username_info">अपने खाते के लिए एक उपयोगकर्ता नाम चुनें</string>
+  <string name="wizard_username_button">उपयोगकर्ता नाम चुनें</string>
+  <string name="wizard_username_skip">उपयोगकर्ता नाम चुनना छोड़ें</string>
+  <string name="wizard_password_info">खाता पासवर्ड</string>
+  <string name="wizard_password_placeholder">इस डिवाइस पर खाता कुंजी को एन्क्रिप्ट करने के लिए पासवर्ड चुनें</string>
+  <string name="wizard_password_button">पासवर्ड चुनें</string>
+  <string name="wizard_password_skip">खाता बनाएं</string>
+  <string name="wizard_password_switch">पासवर्ड के साथ खाता एन्क्रिप्ट करें</string>
+  <string name="wizard_password_warning">ध्यान दें कि पासवर्ड को पुनर्प्राप्त नहीं किया जा सकता है</string>
+  <string name="wizard_profile_info">प्रोफ़ाइल केवल संपर्कों के साथ साझा की जाती है</string>
+  <string name="wizard_profile_button">प्रोफ़ाइल सहेजें</string>
+  <string name="wizard_profile_skip">छोड़ और बाद में यह करें</string>
+  <string name="fab_path_choose">एक और फ़ाइल चुनें</string>
+  <!--Bottom sheet-->
+  <string name="bottomSheet_share_btn">बाटें </string>
+  <string name="bottomSheet_dialpad_btn">डायलपैड</string>
+  <string name="bottomSheet_extensions_btn">एक्सटेंशन</string>
+  <string name="bottomSheet_add_participants_btn">जोड़ें</string>
+  <string name="bottomSheet_change_camera_btn">परिवर्तन</string>
+  <string name="bottomSheet_camera_onoff_switch_btn">कैमरा</string>
+  <string name="bottomSheet_hangup_btn">कॉल समाप्त करें</string>
+  <string name="bottomSheet_mute_microphone_btn">माइक्रो</string>
+  <string name="bottomSheet_sound_output_btn">ध्वनि</string>
+  <string name="audio_output_mute">आवाज़ बंद करें</string>
+  <string name="bottomSheet_raiseHand_btn">हाथ उठाओ</string>
+  <string name="camera_flip_btn_description">फ्लिप कैमरा</string>
+  <string name="add_participant_btn_description">प्रतिभागी जोड़ें</string>
+  <string name="screen_share_btn_description">स्क्रीन साझा करें</string>
+  <string name="uninstall">अनइंस्टॉल करें</string>
+  <string name="reset">रीसेट करें</string>
+  <!--Swarm Details-->
+  <string name="rename_btn">पुष्टि करें</string>
+  <string name="swarm_description">विवरण जोड़ें</string>
+  <string name="tab_members">सदस्य</string>
+  <string name="tab_files">फ़ाइलें</string>
+  <string name="tab_settings">सेटिंग्स</string>
+  <string name="not_admin_toast">केवल व्यवस्थापक ही इस समूह की जानकारी संपादित कर सकते हैं</string>
+  <string name="dialogtitle_title">समूह शीर्षक संपादित करें</string>
+  <string name="dialogtitle_description">समूह विवरण संपादित करें</string>
+  <string name="dialog_hint_title">शीर्षक</string>
+  <string name="dialog_hint_description">विवरण</string>
+  <string name="picker_title">संपर्क चुनें</string>
+  <string name="picker_btn">संपर्क चुनें</string>
+  <string name="no_contact_to_add">आपके पास जोड़ने के लिए कोई संपर्क नहीं है</string>
+  <string name="bottomsheet_contact">जामी\n%1$s से संपर्क करें</string>
+  <string name="bottomsheet_block">सदस्य को ब्लॉक करें</string>
+  <string name="bottomsheet_unblock">सदस्य को अनब्लॉक करें</string>
+  <string name="error_open_no_app_found">%1$s :इस फ़ाइल को संभालने के लिए कोई अनुप्रयोग नहीं मिला</string>
+  <string name="swarm_detail_no_document">आपके पास अभी तक कोई दस्तावेज़ नहीं है</string>
+  <string name="group_admin">व्यवस्थापक</string>
+  <string name="group_member_blocked">ब्लॉक किया गया</string>
+  <string name="group_member_invited">आमंत्रित किया गया</string>
+  <!--PugId-->
+  <string name="jami_id_copy">जामीआईडी कॉपी करें</string>
+  <string name="jami_id_share">जामीआईडी शेयर करें</string>
+  <string name="jami_id_validate">उपयोगकर्ता नाम पंजीकृत करें</string>
+  <string name="jami_id_available">उपयोगकर्ता नाम उपलब्ध है।</string>
+  <string name="jami_id_not_available">उपयोगकर्ता नाम अनुपलब्ध है।</string>
+  <string name="jami_id_info">अधिकतम 32 वर्ण\n• स्वीकृत विशेष वर्ण: डैश (-), अंडरस्कोर (_)</string>
+  <string name="jami_id_looking_for_availability">उपयोगकर्ता नाम की उपलब्धता जाँची जा रही है…</string>
+  <string name="jami_id_choose_username">एक उपयोगकर्ता नाम चुनें</string>
+  <!--WelcomePug-->
+  <string name="welcome_jami_title">जामी में आपका स्वागत है</string>
+  <string name="welcome_jami_description">अधिक आसानी से संपर्क करने के लिए अपना जामी पहचानकर्ता साझा करें</string>
+  <!--Conversation details-->
+  <string name="details">विवरण</string>
+  <string name="swarm_type">बातचीत प्रकार</string>
+  <string name="Private">निजी</string>
+  <string name="mute_conversation">मूक बातचीत</string>
+  <!--Donation-->
+  <string name="donation_card_description">यदि आप Pug का उपयोग करने का आनंद लेते हैं और हमारे मिशन में विश्वास करते हैं, तो क्या आप दान करना चाहते हैं?</string>
+  <string name="donation_card_not_now">अभी नहीं</string>
+  <string name="donation_donate">दान करें</string>
+  <string name="donation_setting_title">दान अनुस्मारक</string>
+  <string name="donation_setting_description">दान अनुस्मारक सक्षम करें</string>
+  <!--Extension-->
+  <string name="unable_to_load">%1$sभरने में असमर्थ</string>
+  <string name="load_success">%1$s: सक्षम</string>
+  <string name="unload_success">%1$s: अक्षम</string>
+  <string name="install_error">एक्सटेंशन आयात करते समय एक त्रुटि हुई</string>
+  <string name="import_side_main_title">खाता आयात करें</string>
+  <string name="link_device_dialog_stop_import_body">रोकने पर खाता आयात संचालन रद्द हो जाएगा।</string>
+  <string name="export_side_step1_error_malformed">अपरिचित नया डिवाइस पहचानकर्ता। कृपया ऊपर दिए गए निर्देशों का पालन करें।</string>
+  <string name="export_side_step1_code_connect">कनेक्ट करें</string>
+  <string name="export_side_step2_ip_only">नए डिवाइस का IP पता: %1$s</string>
+  <string name="export_side_step2_cancel">रद्द करें</string>
+  <string name="export_side_step2_confirm">पुष्टि करें</string>
+  <string name="export_side_step3_body_done">नए डिवाइस पर खाता सफलतापूर्वक आयात किया गया।</string>
+  <string name="import_side_step1_share">बाटें </string>
+  <string name="import_side_step2_password_import">आयात</string>
+  <string name="import_side_step2_action_required">कार्रवाई आवश्यक है। कृपया स्रोत डिवाइस पर खाते की पुष्टि करें।</string>
+  <string name="import_side_step3_body_done">खाता सफलतापूर्वक आयात किया गया।</string>
+  <string name="link_device_error_authentication">डिवाइस को लिंक करते समय एक प्रमाणीकरण त्रुटि हुई। कृपया क्रेडेंशियल जांचें और पुनः प्रयास करें।</string>
+  <string name="link_device_error_canceled">संचालन उपयोगकर्ता द्वारा रद्द कर दिया गया।</string>
+  <!--Accessibility-->
+  <string name="step_title_set_password">पासवर्ड सेट करें</string>
+  <!--Peer services-->
+  <string name="peer_services_title">साझा सेवाएँ</string>
+  <string name="peer_services_refresh">सेवाएँ ताज़ा करें</string>
+  <string name="peer_services_connect">कनेक्ट करें</string>
+  <string name="peer_services_disconnect">डिस्कनेक्ट करें</string>
+  <string name="peer_services_empty">कोई साझा सेवाएँ उपलब्ध नहीं</string>
+  <string name="peer_services_error_offline">संपर्क ऑफ़लाइन है</string>
+  <string name="peer_services_error_unreachable">संपर्क तक नहीं पहुँचा जा सकता</string>
+  <string name="peer_services_error_timeout">अनुरोध का समय समाप्त हुआ</string>
+  <string name="peer_services_error_unknown">सेवाएँ प्राप्त नहीं की जा सकीं</string>
+  <string name="notif_channel_peer_tunnel">साझा सेवाएं</string>
+  <!--Exposed/Hosted services-->
+  <string name="shared_services_settings_title">साझा सेवाएँ</string>
+  <string name="shared_services_edit">संपादित करें</string>
+  <string name="shared_services_delete">हटाएँ</string>
+  <string name="shared_services_description_hint">विवरण (वैकल्पिक)</string>
+  <string name="shared_services_port_hint">स्थानीय पोर्ट</string>
+  <string name="shared_services_no_description">कोई विवरण नहीं</string>
+  <string name="shared_services_more_options">अधिक विकल्प</string>
+  <string name="shared_services_disconnect_all_confirm">डिस्कनेक्ट करें</string>
+  <string name="shared_services_type_custom_label">कस्टम</string>
+  <string name="shared_services_host_hint">स्थानीय होस्ट</string>
+  <string name="shared_services_policy_hint">इनके द्वारा पहुंच योग्य</string>
+  <string name="shared_services_policy_public">सार्वजनिक</string>
+  <string name="shared_services_save">सहेजें</string>
+  <!--Collaborative documents-->
+  <string name="collab_documents">दस्तावेज</string>
+  <string name="collab_create">सृजन</string>
+  <string name="collab_link_title">लिंक</string>
+  <string name="collab_link_hint">पता</string>
+  <string name="collab_link_add">जोड़ें</string>
+  <string name="collab_link_remove">हटाएँ</string>
+  <string name="collab_remove">हटाएँ</string>
+  <!--Threaded conversations-->
+</resources>

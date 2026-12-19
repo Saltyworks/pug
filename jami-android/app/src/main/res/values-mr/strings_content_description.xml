@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">क्रमांक डायलपॅड</string>
+  <string name="contact_unblock">अवरोधित करा</string>
+  <string name="file_download_button">डाऊनलोड करा</string>
+  <string name="control_play">प्ले करा</string>
+  <string name="control_pause">विराम</string>
+  <string name="collab_format_bold">ठळक</string>
+  <string name="collab_format_italic">तिर्यक</string>
+  <string name="collab_format_strike">मध्यरेखीत</string>
+  <string name="collab_format_size">फॉन्ट आकार</string>
+</resources>

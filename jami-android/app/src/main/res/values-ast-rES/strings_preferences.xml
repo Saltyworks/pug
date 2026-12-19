@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="pref_category_network">La rede</string>
+  <string name="pref_category_contacts">Contactos</string>
+  <string name="pref_category_video">Video</string>
+  <string name="pref_category_system">Sistema</string>
+  <string name="pref_category_privacy">La privacidá</string>
+  <string name="pref_category_diagnostic">Los diagnósticos</string>
+  <string name="pref_category_appearance">El so aspeutu</string>
+  <string name="pref_category_connectivity">La conectividá</string>
+  <string name="pref_category_video_settings">La configuración avanzada de video</string>
+  <string name="pref_mobileData_title">Datu de movilidá</string>
+  <string name="pref_mobileData_summary">Permitir Pug en redes 3G/LTE amás de Wi-Fi</string>
+  <string name="pref_pushNotifications_title">Notificaciones de empuxa</string>
+  <string name="pref_pushNotifications_summary">Utiliza servidores de Google pa permitir la recepción de llamadas/mensaxes en fondu</string>
+  <string name="pref_unifiedPush_summary">Utiliza un serviciu UnifiedPush pa permitir la recepción d\'escuestes/mensaxes en fondu</string>
+  <string name="pref_video_advanced_title">La configuración avanzada de video</string>
+  <string name="pref_video_advanced_summary">Cambiar la tasa de bits del video, la resolución, y tamién les funciones experimentales d\'accesu</string>
+  <string name="pref_hd_summary">Activizar l\' envío de video HD</string>
+  <string name="pref_hwEncode_title">Activu la codificación acelerada</string>
+  <string name="pref_hwEncode_summary">El términu \"Colour\" ye un términu que se usa pa describir la superficie de la superficie.</string>
+  <string name="pref_videoBitrate_title">La tasa de bits de video</string>
+  <string name="pref_videoBitrate_summary">Seleccione la velocidá de bits de video saliente predeterminada (KB/s)</string>
+  <string name="pref_videoResolution_title">Resolución de video</string>
+  <string name="pref_videoResolution_summary">Seleccione la resolución de video saliente predeterminada</string>
+  <string name="pref_systemContacts_title">Utiliza contactos del sistema</string>
+  <string name="pref_systemContacts_summary">Utiliza los contactos del sistema pa mostrar detalles de l\'anunciante.</string>
+  <string name="pref_systemDialer_title">Lugar de les llamadas del sistema usando Pug</string>
+  <string name="pref_systemDialer_summary">La so madre ye una de les muyeres más importantes del mundu.</string>
+  <string name="pref_startOnBoot_title">Iniciar Pug na puesta en marcha</string>
+  <string name="pref_startOnBoot_summary">La so carrera foi de la so carrera.</string>
+  <string name="pref_clearHistory_title">La hestoria clara</string>
+  <string name="pref_notification_title">La visibilidá de la notificación</string>
+  <string name="pref_notification_summary">Establecer la visibilidá de les notificaciones d\'aplicaciones na pantalla de bloqueo.</string>
+  <string name="pref_blackList_title">Lista de bloques</string>
+  <string name="pref_blackList_summary">Verificar la so llista de bloques.</string>
+  <string name="pref_delete_account_title">La cuenta ye borrada</string>
+  <string name="pref_newGroup_title">Activu del grupu de charla</string>
+  <string name="pref_newGroup_summary">Permite crear grupos en Pug.</string>
+  <string name="pref_logs_title">Los rexistros de diagnósticu</string>
+  <string name="pref_logs_summary">Configuraciones abiertes del rexistru de diagnósticu</string>
+  <string name="pref_logs_start">Comienza la arquivada</string>
+  <string name="pref_logs_stop">Pa parar la tala</string>
+  <string name="pref_typing_title">Indicador de mecanografía</string>
+  <string name="pref_block_record_title">Bloquear captura d\' pantalla y grabación</string>
+  <string name="pref_block_record_summary">Bloquear la toma de captura de pantalla o grabación de video.</string>
+  <string name="pref_link_preview_summary">La vista previa requiere descargar conteníos de servidores de terceros.</string>
+  <!--Notifications Visibility-->
+  <string name="connectivity_custom_title">La personalidá</string>
+  <!--Extension-->
+</resources>

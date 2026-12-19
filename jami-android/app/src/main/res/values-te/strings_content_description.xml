@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="dial_numeric_pad">సంఖ్యా డయల్ పాడ్</string>
+  <string name="contact_unblock">బ్లాక్ ను అన్బ్లాక్ చేయండి</string>
+  <string name="file_download_button">డౌన్లోడ్</string>
+  <string name="control_play">ఆడటం</string>
+  <string name="control_pause">విరామం</string>
+  <string name="collab_format_bold">లావు</string>
+  <string name="collab_format_italic">ఏటవాలు</string>
+  <string name="collab_format_strike">కొట్టివేత</string>
+  <string name="collab_format_size">ఫాంట్ పరిమాణం</string>
+</resources>

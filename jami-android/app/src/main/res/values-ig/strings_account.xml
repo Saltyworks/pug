@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings related to account edition screen-->
+  <string name="ic_delete_menu">Ihichapụ</string>
+  <string name="ic_advanced_menu">Ntọala dị elu</string>
+  <string name="ic_blacklist_menu">Ndị a na-egbochi</string>
+  <!--Strings related to account creation-->
+  <string name="add_ring_account_title">Tinye akaụntụ</string>
+  <string name="add_sip_account_title">Tinye akaụntụ SIP</string>
+  <string name="ring_account_default_name">Akaụntụ Pug %1$s</string>
+  <string name="prompt_alias">Ndị a na-akpọ</string>
+  <string name="prompt_hostname">Aha nnabata</string>
+  <string name="prompt_username">Aha njirimara</string>
+  <string name="prompt_password">Paswọdu</string>
+  <string name="action_create">Mepụta akaụntụ</string>
+  <string name="action_create_short">Mepụta</string>
+  <string name="action_register">Debanye aha</string>
+  <string name="action_settings">Ntọala</string>
+  <string name="error_field_required">A chọrọ ubi a</string>
+  <string name="dialog_wait_create">Ihe ndekọ</string>
+  <string name="dialog_wait_create_details">Biko chere ruo mgbe a ga-agbakwunye akaụntụ ọhụrụ gị...</string>
+  <string name="dialog_wait_update">Akụkọ nke akụkọ</string>
+  <string name="dialog_wait_update_details">Biko chere ruo mgbe akaụntụ ọhụrụ gị emelitere...</string>
+  <string name="account_type_ip2ip">Akụkọ IP</string>
+  <string name="help_ring">Ihe ndekọ Pug na-enye gị ohere iru ndị mmadụ n\'enweghị nsogbu site na ibe site na netwọk zuru oke.</string>
+  <string name="help_sip_title">Tinye akaụntụ SIP</string>
+  <string name="help_sip">Hazie akaụntụ SIP dị adị</string>
+  <string name="create_sip_account">Hazie akaụntụ SIP</string>
+  <!--Strings related to account deletion-->
+  <!--AccountManagementFragment-->
+  <string name="empty_account_list">Enweghị akaụntụ edebanyere aha</string>
+  <string name="normal_accounts_titles">Ihe ndekọ</string>
+  <string name="normal_devices_titles">Ngwaọrụ jikọtara</string>
+  <string name="account_device_revoke">Ngwaọrụ iwepụ</string>
+  <string name="account_device_revocation_success_title">Ihe Ịga nke Ọma</string>
+  <string name="account_device_revocation_success">A kagbuola ngwaọrụ ahụ ugbu a!</string>
+  <string name="account_device_revocation_wrong_password">Paswọọdụ na-ezighi ezi.</string>
+  <string name="account_device_revocation_unknown_device">Ihe a na-amaghị.</string>
+  <string name="account_device_revocation_error_unknown">Njehie a na-amaghị.</string>
+  <string name="account_password_change">Gbanwee Paswọdu</string>
+  <string name="account_password_set">Setịpụ paswọọdụ</string>
+  <string name="account_password_summary">Jikwaa paswọọdụ akaụntụ gị.</string>
+  <string name="account_password_change_wait_message">Ịgbanwe paswọọdụ akaụntụ</string>
+  <!--Basic Details-->
+  <string name="account_preferences_basic_tab">General</string>
+  <string name="account_basic_category">Ntọala Ntọala</string>
+  <string name="account_alias_label">Aha ngosi</string>
+  <string name="account_hostname_label">Aha nnabata</string>
+  <string name="account_bootstrap_label">Akpụkpọ ụkwụ</string>
+  <string name="account_name_server_label">Aha ihe nkesa</string>
+  <string name="account_username_label">Aha njirimara</string>
+  <string name="account_password_label">Paswọdu</string>
+  <string name="account_optionnal_category">Ntọala Nhọrọ</string>
+  <string name="account_useragent_label">Onye ọrụ ọrụ</string>
+  <string name="account_autoanswer_label">Azịza Akpaka</string>
+  <string name="account_rendezvous_label">Ụzọ Ịgba Ọsọ</string>
+  <string name="account_rendezvous_summary">N\'ọnọdụ Rendezvous, a ga-agbakwunye oku na-abata na ụlọ nzukọ.</string>
+  <string name="account_upnp_label">Gbaa UPnP</string>
+  <string name="account_proxy_field">Onye nnọchianya</string>
+  <!--Extension Details-->
+  <string name="account_preferences_extension_tab">Ndọtị</string>
+  <!--Audio Details-->
+  <string name="account_audio_label">Ihe a na-anụ</string>
+  <string name="account_preferences_media_tab">Ndị mgbasa ozi</string>
+  <string name="account_ringtone_label">Ihe ndị e ji eme mkpọtụ</string>
+  <string name="account_ringtone_enabled_label">Gbanye ụdaolu</string>
+  <string name="account_ringtone_path_label">Ụzọ ụdaolu</string>
+  <string name="account_ringtone_custom_label">Jiri ụdaolu omenala</string>
+  <string name="account_ringtone_title">Họrọ ụdaolu</string>
+  <string name="account_ringtone_summary">Họrọ ụdaolu ma ọ bụ họrọ nke gị</string>
+  <!--Video Details-->
+  <string name="account_video_label">Vidio</string>
+  <string name="account_video_enable">Gbaa vidiyo ahụ</string>
+  <!--Advanced Details-->
+  <string name="account_preferences_advanced_tab">Ihe Ndị Dị Elu</string>
+  <string name="account_read_receipts_label">Akwụkwọ nnata ọgụgụ</string>
+  <string name="account_read_receipts_summary">Zipu ma rịọ akwụkwọ nnata nnyefe na ọgụgụ ka e zipu mgbe e nyefere ma ọ bụ gụọ ozi.</string>
+  <string name="account_call_settings_title">Ntọala oku</string>
+  <string name="account_dht_public_in_calls_label">Kwe ka oku na-abata site na kọntaktị ndị a na-amaghị</string>
+  <string name="account_registration_exp_label">Ndebanye aha ahụ na-agwụ</string>
+  <string name="account_local_interface_label">Nhazi mpaghara</string>
+  <string name="account_local_port_label">Ọdụ ụgbọ mmiri</string>
+  <string name="account_stun_enable_label">Jiri STUN</string>
+  <string name="account_accept_files">Nabata faịlụ na-abata na akpaghị aka</string>
+  <string name="account_conversation_settings_title">Ntọala mkparịta ụka</string>
+  <string name="account_accept_files_max_size">Oke faịlụ size iji nabata na-akpaghị aka</string>
+  <string name="account_accept_files_never">Anaghị m anabata ya na-akpaghị aka</string>
+  <string name="account_accept_files_always">Na-anabata ya mgbe niile</string>
+  <string name="size_mb">%1$d MB</string>
+  <string name="account_turn_enable_label">Jiri TURN</string>
+  <string name="account_turn_server_label">N\'ọrụ ọrụ</string>
+  <string name="account_turn_username_label">Aha njirimara TURN</string>
+  <string name="account_turn_password_label">Paswọdu TURN</string>
+  <string name="account_published_same_as_local_label">E bipụtara ya n\'otu oge ahụ dị ka mpaghara</string>
+  <string name="account_published_port_label">Ebe a na-ebipụta ya</string>
+  <string name="account_published_address_label">Adreesị E Bipụtara</string>
+  <string name="disabled">Ndị nwere nkwarụ</string>
+  <string name="enabled">Enyere ya</string>
+  <string name="default_value">Eburupụta</string>
+  <string name="account_proxy_label">DHT proxy</string>
+  <string name="account_proxy_enable_label">Jiri DHT proxy</string>
+  <string name="account_proxy_server_label">DHT proxy address</string>
+  <string name="account_proxy_server_list_label">DHT proxy ndepụta URL</string>
+  <string name="account_sip_proxy_label">Onye nnọchianya</string>
+  <string name="account_peer_discovery_label">Nchọpụta ndị ọgbọ n\'ebe ahụ</string>
+  <string name="account_peer_discovery_enable_label">Mee ka nchọpụta ndị ọgbọ dị n\'ógbè ahụ</string>
+  <string name="account_peer_discovery_enable_summary">Jikọọ na ndị ọzọ DHT ọnụ mgbasa ozi na anyị na netwọk mpaghara</string>
+  <!--Security Details-->
+  <string name="account_credentials_label">Akwụkwọ ikike</string>
+  <string name="account_credentials_edit">Dezie nzere</string>
+  <string name="account_credentials_add">Tinye nzere</string>
+  <!--SRTP Details-->
+  <string name="account_preferences_security_tab">Nchebe</string>
+  <string name="account_srtp_switch_label">Encrypt media iyi (SRTP)</string>
+  <!--SIP-->
+  <!--TLS Details-->
+  <string name="account_tls_transport_switch_label">Jiri TLS Transport</string>
+  <string name="account_tls_password_label">Paswọdu isi nzuzo</string>
+  <string name="account_rtp_max_port">Ihe kachasị</string>
+  <string name="account_rtp_min_port">Ihe kacha nta</string>
+  <!--restore/backup-->
+  <string name="account_new_device_password">Tinye isi paswọọdụ iji mepee akaụntụ</string>
+  <string name="error_password_char_count">Ihe dịkarịa ala mkpụrụedemede 6</string>
+  <string name="export_account_wait_title">Biko chere...</string>
+  <string name="export_account_wait_message">Ozi gbasara akaụntụ mbupụ</string>
+  <string name="account_export_file">Akaụntụ ndabere</string>
+  <string name="account_export_file_summary">Mee nkwado ndabere na mpaghara akaụntụ gị na ngwaọrụ gị iji weghachite ya mgbe e mesịrị.</string>
+  <string name="account_enter_password">Tinye paswọọdụ</string>
+  <string name="account_contact_me">Kpọtụrụ m na Pug!</string>
+  <string name="update_account">Akụkọ mmelite</string>
+  <string name="account_migration">Enwere ike imelite akaụntụ Pug gị. Biko tinye paswọọdụ gị.</string>
+  <string name="ring_account">Akaụntụ Pug</string>
+  <string name="sip_account">Akụ̀ SIP</string>
+  <string name="ring_account_identity">Ihe Ndị A Kpọrọ Mmadụ</string>
+  <string name="account_migration_title_dialog">Mbugharị akaụntụ</string>
+  <string name="account_update_needed">Achọrọ mmelite</string>
+  <string name="account_sip_cannot_be_registered_message">Ị nwere ike ịga n\'ihu na usoro nke ịmepụta akaụntụ ma ọ bụ dezie ozi gị ebe a. Edition ka nwere ike mgbe e mesịrị na akaụntụ ntọala.</string>
+  <string name="account_no_network_title">Njehie netwọk</string>
+  <string name="account_device_added_title">E gbakwunyere ngwaọrụ akaụntụ</string>
+  <string name="account_device_updated_title">Akụkọ nke akụrụngwa akaụntụ</string>
+  <string name="account_sip_register_anyway">Debanye aha gị n\' agbanyeghị</string>
+  <!--TV-->
+  <string name="account_tv_settings_header">Ntọala akaụntụ</string>
+  <string name="account_tv_advance_settings_header">Ntọala dị elu</string>
+  <string name="account_tv_add_contact">Tinye kọntaktị</string>
+  <string name="account_tv_advanced_settings">Gbanwee ntọala ndị ọzọ</string>
+  <string name="account_tv_about">Banyere Pug</string>
+  <string name="tv_about_version">Version</string>
+  <string name="tv_about_license">Akwụkwọ ikike</string>
+  <string name="tv_about_author">Ikike ndị dere akwụkwọ</string>
+  <string name="tv_about_credits">Ihe ndị e ji akwụ ụgwọ</string>
+  <string name="account_link_device">Jikọọ site na ngwaọrụ ọzọ</string>
+  <string name="account_link_button">Jikọọ site na netwọk</string>
+  <string name="account_link_archive_button">Jikọọ site nkwado ndabere</string>
+  <string name="account_new_button">Mepụta akaụntụ Pug</string>
+  <string name="account_link_export_button">Jikọọ ngwaọrụ ọhụrụ</string>
+  <string name="account_link_show_button">Gosi %d ọzọ jikọrọ ngwaọrụ</string>
+  <string name="account_link_hide_button">Ochechi njikọ ngwaọrụ</string>
+  <string name="account_end_export_button">nso</string>
+  <string name="account_export_title">Njikọ akaụntụ na ngwaọrụ ndị ọzọ</string>
+  <string name="account_connect_server_button">Jikọọ na njikwa ihe nkesa</string>
+  <string name="account_connect_button">Jikọọ</string>
+  <string name="prompt_server">URL sava njikwa</string>
+  <string name="help_credentials_enter">Tinye nzere nke nzukọ gị</string>
+  <string name="help_connect_password_enter">Tinye paswọọdụ gị</string>
+  <string name="account_connect_prompt_username">Aha njirimara</string>
+  <string name="account_connect_server">Jikọọ na njikwa ihe nkesa</string>
+  <!--Name registration-->
+  <string name="error_username_empty">Tinye aha njirimara</string>
+  <string name="register_name">Aha ndekọ</string>
+  <string name="registered_username">Aha njirimara edebanyere aha</string>
+  <string name="register_username">Debanye aha njirimara ọha</string>
+  <string name="register_recommended">A Na-atụ aro ya</string>
+  <string name="username_already_taken">Aha njirimara e nwetara</string>
+  <string name="invalid_username">Aha njirimara na-ezighi ezi</string>
+  <string name="unknown_error">Njehie a na-amaghị. Biko chọpụta njikọ netwọk gị!</string>
+  <string name="account_status_connecting">Njikọ</string>
+  <string name="account_status_connection_error">Njehie Njikọ</string>
+  <string name="account_status_online">N\'Ịntanet</string>
+  <string name="account_status_unknown">A maghị</string>
+  <string name="account_status_offline">N\'ịntanetị</string>
+  <string name="account_status_error">Njehie</string>
+  <!--Create account-->
+  <string name="account_creation_home">Mmadụ Bịa na Pug</string>
+  <string name="account_creation_profile">Mepụta profaịlụ gị</string>
+  <string name="account_creation_ring">Mepụta akaụntụ Pug gị</string>
+  <!--Edit profile-->
+  <!--Devices-->
+  <string name="account_revoke_device_hint">Tinye paswọọdụ iji kwado</string>
+  <string name="enter_password">Tinye paswọọdụ</string>
+  <string name="revoke_device_title">Ngwaọrụ iwepụ</string>
+  <string name="revoke_device_wait_title">Biko chere...</string>
+  <string name="revoke_device_wait_message">Ngwaọrụ na-agbagha</string>
+  <string name="rename_device_title">Gbanwee aha ngwaọrụ a</string>
+  <string name="rename_device_button">Ngwá ọrụ aha ọhụrụ</string>
+  <string name="account_rename_device_hint">Họrọ aha ngwaọrụ ọhụrụ</string>
+  <string name="account_device_this_indicator">Ngwaọrụ a</string>
+  <string name="account_disabled_indicator">Ndị nwere nkwarụ</string>
+  <string name="account_device_id">ID ngwaọrụ</string>
+  <!--Link a new device-->
+  <string name="account_link_device_title">Jikọọ ngwaọrụ ọhụrụ</string>
+  <string name="account_link_device_button">Jikọọ</string>
+  <!--Biometry-->
+</resources>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <string name="pref_category_network">Мрежа</string>
+  <string name="pref_category_contacts">Контакти</string>
+  <string name="pref_category_video">Видео</string>
+  <string name="pref_category_system">Система</string>
+  <string name="pref_category_privacy">Поверителност</string>
+  <string name="pref_category_diagnostic">Диагностика</string>
+  <string name="pref_category_appearance">Изглед</string>
+  <string name="pref_category_connectivity">Свързаност</string>
+  <string name="pref_category_extensions">Разширения</string>
+  <string name="pref_category_video_settings">Разширен видео настройка</string>
+  <string name="pref_mobileData_title">Мобилни данни</string>
+  <string name="pref_mobileData_summary">Позволете Pug на 3G/LTE мрежи допълнително към Wi-Fi</string>
+  <string name="pref_pushNotifications_title">Push известия</string>
+  <string name="pref_pushNotifications_summary">Използвайте Google сървъри, за да получавате повиквания/съобщения във фонов режим</string>
+  <string name="pref_unifiedPush_summary">Използвайте услуга UnifiedPush, за да позволите получаване на обаждания/послания в фона</string>
+  <string name="pref_video_advanced_title">Разширен видео настройка</string>
+  <string name="pref_video_advanced_summary">Промените битова скорост на видео, резолюция, както и достъп до експериментални функции</string>
+  <string name="pref_hd_summary">Активиране на изпращане на HD видео</string>
+  <string name="pref_hwEncode_title">Активиране на ускорено кодиране</string>
+  <string name="pref_hwEncode_summary">Експериментална функция</string>
+  <string name="pref_videoBitrate_title">Битровият на видео</string>
+  <string name="pref_videoBitrate_summary">Изберете дефолтната скорост на битови разходи на видео (KB/s)</string>
+  <string name="pref_videoResolution_title">Видео резолюция</string>
+  <string name="pref_videoResolution_summary">Изберете дефолтната резолюция на изходящото видео</string>
+  <string name="pref_systemContacts_title">Използване на системните контакти</string>
+  <string name="pref_systemContacts_summary">Използване на системните контакти за показване на информация при обаждане.</string>
+  <string name="pref_systemDialer_title">Системни повиквания с Pug </string>
+  <string name="pref_systemDialer_summary">Използване на Pug за системни повиквания, когато е възможно.</string>
+  <string name="pref_startOnBoot_title">Стартиране на Pug при включване</string>
+  <string name="pref_startOnBoot_summary">Pug стартира във фонов режим, когато системата се включи.</string>
+  <string name="pref_clearHistory_title">Изчистване на историята</string>
+  <string name="pref_notification_title">Видимост на уведомленията</string>
+  <string name="pref_notification_summary">Настройка на видимостта на уведомленията за приложения на екрана за заключване.</string>
+  <string name="pref_blackList_title">Списък на блокиране</string>
+  <string name="pref_blackList_summary">Проверете списъка с блокове.</string>
+  <string name="pref_delete_account_title">Изтриване на акаунта</string>
+  <string name="pref_newGroup_title">Осигуряване на групния чат</string>
+  <string name="pref_newGroup_summary">Осигуряване на създаване на групи в Pug.</string>
+  <string name="pref_logs_title">Диагностични дневници</string>
+  <string name="pref_logs_summary">Отворете настройките на диагностичния дневник</string>
+  <string name="pref_logs_start">Започнете събирането на дървесина</string>
+  <string name="pref_logs_stop">Спрете да дървете</string>
+  <string name="connection_monitor_channels">Канали</string>
+  <string name="pref_typing_title">Индикатор за типоване</string>
+  <string name="pref_block_record_title">Блокиране на екран и записване</string>
+  <string name="pref_block_record_summary">Не снимайте екран или записвайте видео.</string>
+  <string name="pref_link_preview_title">Визуализация на уеб връзки</string>
+  <string name="pref_link_preview_summary">Прегледът изисква изтегляне на съдържание от сървъри на трети страни.</string>
+  <!--Notifications Visibility-->
+  <string name="connectivity_custom_title">Персонализиран</string>
+  <!--Extension-->
+</resources>

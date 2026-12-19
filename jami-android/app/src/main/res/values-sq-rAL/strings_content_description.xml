@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings for xml content description of images-->
+  <string name="contact_quick_call_description">Thirrje e shpejtë</string>
+  <string name="contact_picture_description">Foto kontakti</string>
+  <string name="dial_numeric_pad">Numërator me shifra</string>
+  <string name="contact_unblock">Zhbllokoje</string>
+  <string name="video_extensions">Zgjerime për video</string>
+  <string name="file_download_button">Shkarkoje</string>
+  <string name="control_play">Luaje</string>
+  <string name="control_replay">Riluaje</string>
+  <string name="control_pause">Pushim</string>
+  <string name="searchbar_navigation_account">Përzgjidhni llogari</string>
+  <string name="add_conversation_member">Shtoni anëtar bisede</string>
+  <string name="qrcode_to_scan">Kod QR për skanim</string>
+  <string name="collab_format_bold">Të trasha</string>
+  <string name="collab_format_italic">Të pjerrëta</string>
+  <string name="collab_format_underline">Nënvijëzoje</string>
+  <string name="collab_format_strike">Hequrvije</string>
+  <string name="collab_format_h1">Krye 1</string>
+  <string name="collab_format_h2">Krye 2</string>
+  <string name="collab_format_h3">Krye 3</string>
+  <string name="collab_format_bullet_list">Listë me toptha</string>
+  <string name="collab_format_ordered_list">Listë e numërtuar</string>
+  <string name="collab_format_align_left">Vendose majtas</string>
+  <string name="collab_format_align_center">Në qendër</string>
+  <string name="collab_format_align_right">Vendose djathtas</string>
+  <string name="collab_format_align_justify">Përligje</string>
+  <string name="collab_format_link">Futni lidhje</string>
+  <string name="collab_format_image">Futni figurë</string>
+  <string name="collab_format_clear">Spastroja formatimin</string>
+  <string name="collab_format_paragraph_style">Stil paragrafësh</string>
+  <string name="collab_format_font">Shkronja</string>
+  <string name="collab_format_size">Madhësi shkronjash</string>
+  <string name="collab_format_alignment">Drejtim paragrafi</string>
+  <string name="collab_format_choice">%1$s: %2$s</string>
+  <string name="collab_undo">Zhbëje</string>
+  <string name="collab_redo">Ribëje</string>
+</resources>

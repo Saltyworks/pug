@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--Strings related to account edition screen-->
+  <string name="ic_delete_menu">Հեռացնել</string>
+  <string name="ic_advanced_menu">Հրագաթնակետային կարգավորումներ</string>
+  <string name="ic_blacklist_menu">Պակված շփումներ</string>
+  <!--Strings related to account creation-->
+  <string name="add_ring_account_title">Բաժնորդագրություն ավելացնել</string>
+  <string name="add_sip_account_title">Ավելացնել SIP հաշիվ</string>
+  <string name="ring_account_default_name">Pug հաշիվ %1$s</string>
+  <string name="prompt_alias">Անանուններ</string>
+  <string name="prompt_hostname">Հյուրընկալող անուն</string>
+  <string name="prompt_username">Օգտագործողի անունը</string>
+  <string name="prompt_password">Անձանագրություն</string>
+  <string name="action_create">Հաշիվ ստեղծեք</string>
+  <string name="action_create_short">Ստեղծել</string>
+  <string name="action_register">Գրանցվել</string>
+  <string name="action_settings">Կարգավորումներ</string>
+  <string name="error_field_required">Այս դաշտը պահանջվում է</string>
+  <string name="dialog_wait_create">Բաժին ավելացում</string>
+  <string name="dialog_wait_create_details">Խնդրում եմ սպասել, մինչեւ ձեր նոր հաշիվը ավելացվի...</string>
+  <string name="dialog_wait_update">Հաշվետու թարմացում</string>
+  <string name="dialog_wait_update_details">Խնդրում եմ սպասել, մինչեւ ձեր նոր հաշիվը թարմացվի...</string>
+  <string name="account_type_ip2ip">IP հաշիվ</string>
+  <string name="help_ring">Pug հաշիվը թույլ է տալիս ապահովորեն հասնել մարդկանց, զուգընկերների միջոցով ամբողջությամբ տարածված ցանցի միջոցով:</string>
+  <string name="help_sip_title">Ավելացնել SIP հաշիվ</string>
+  <string name="help_sip">Կարգավորել առկա SIP հաշիվը</string>
+  <string name="create_sip_account">Կարգավորել SIP հաշիվ</string>
+  <!--Strings related to account deletion-->
+  <string name="account_delete_dialog_message">Այս գործողությունը չի կարող չեղարկվել:</string>
+  <!--AccountManagementFragment-->
+  <string name="empty_account_list">Ոչ մի հաշիվ չի գրանցվել</string>
+  <string name="normal_accounts_titles">Հաշվետոմսեր</string>
+  <string name="normal_devices_titles">Կապակցված սարքեր</string>
+  <string name="account_device_revoke">Վերադարձի սարք</string>
+  <string name="account_device_revocation_success_title">Հաջողություն</string>
+  <string name="account_device_revocation_success">Հեռացրեք սարքը:</string>
+  <string name="account_device_revocation_wrong_password">Սխալ գաղտնաբառ։</string>
+  <string name="account_device_revocation_unknown_device">Անհայտ սարք:</string>
+  <string name="account_device_revocation_error_unknown">Անհայտ սխալ:</string>
+  <string name="account_password_change">Փոխել գաղտնաբառը</string>
+  <string name="account_password_set">Անձանագրային գաղտնաբառ</string>
+  <string name="account_password_summary">Ուղարկեք ձեր հաշիվի գաղտնաբառը:</string>
+  <string name="account_password_change_wait_message">Հաշվեի գաղտնաբառը փոխելը</string>
+  <!--Basic Details-->
+  <string name="account_preferences_basic_tab">Գլխավոր</string>
+  <string name="account_basic_category">Հիմնական կարգավորումներ</string>
+  <string name="account_alias_label">Ցուցադրվող անուն</string>
+  <string name="account_hostname_label">Հյուրընկալող անուն</string>
+  <string name="account_bootstrap_label">Բուտստրաֆ</string>
+  <string name="account_name_server_label">Անունային սերվեր</string>
+  <string name="account_username_label">Օգտագործողի անունը</string>
+  <string name="account_password_label">Անձանագրություն</string>
+  <string name="account_optionnal_category">Ընտրական կարգավորումներ</string>
+  <string name="account_useragent_label">Օգտագործողի գործակալ</string>
+  <string name="account_autoanswer_label">Ավտոմատ պատասխան</string>
+  <string name="account_rendezvous_label">Հանդիպման ռեժիմ</string>
+  <string name="account_rendezvous_summary">Հանդիպման ռեժիմում ներկա զանգերը կավելացվեն խորհրդակցությունների սենյակին:</string>
+  <string name="account_upnp_label">Հնարավորացնել UPnP- ը</string>
+  <string name="account_proxy_field">Պրոկսի</string>
+  <!--Extension Details-->
+  <string name="account_preferences_extension_tab">Ընդլայնումներ</string>
+  <!--Audio Details-->
+  <string name="account_audio_label">Ձայնային ձայն</string>
+  <string name="account_preferences_media_tab">ԶԼՄ-ներ</string>
+  <string name="account_ringtone_label">Անջնորդներ</string>
+  <string name="account_ringtone_enabled_label">Արգաղթել զանգահարիչները</string>
+  <string name="account_ringtone_path_label">Զանգահարված ուղին</string>
+  <string name="account_ringtone_custom_label">Օգտագործեք հարմարվողական զանգահարման ձայն</string>
+  <string name="account_ringtone_title">Ընտրեք զանգի ձայնը</string>
+  <string name="account_ringtone_summary">Ընտրեք զանգի ձայնը կամ ընտրեք ձեր սեփականը</string>
+  <!--Video Details-->
+  <string name="account_video_label">Տեսանյութ</string>
+  <string name="account_video_enable">Հեռուստատեսություն</string>
+  <!--Advanced Details-->
+  <string name="account_preferences_advanced_tab">Առաջադեմ</string>
+  <string name="account_read_receipts_label">Կարդալու անդորրագրեր</string>
+  <string name="account_read_receipts_summary">Ուղարկել և պահանջել առաքման ու կարդալու անդորրագրեր, որոնք ուղարկվում են, երբ հաղորդագրությունները առաքվում կամ կարդացվում են։</string>
+  <string name="account_call_settings_title">Հեռախոսազանգի կարգավորումները</string>
+  <string name="account_dht_public_in_calls_label">Թույլ տալ մուտքագրվող զանգերը անհայտ կոնտակտներից</string>
+  <string name="account_registration_exp_label">Գրանցման ժամկետը լրանում է</string>
+  <string name="account_local_interface_label">Տեղական ինտերֆեյս</string>
+  <string name="account_local_port_label">Տեղական նավահանգիստ</string>
+  <string name="account_stun_enable_label">Օգտագործեք STUN</string>
+  <string name="account_accept_files">Հեռուստացույցի մուտքագրման համար</string>
+  <string name="account_conversation_settings_title">Զրույցի կարգավորումները</string>
+  <string name="account_accept_files_max_size">Ավտոմատ ընդունելու համար ֆայլերի առավելագույն չափը</string>
+  <string name="account_accept_files_never">Երբեք մի ընդունեք ավտոմատ կերպով</string>
+  <string name="account_accept_files_always">Միշտ ընդունեք ավտոմատ կերպով</string>
+  <string name="size_mb">%1$d MB</string>
+  <string name="account_turn_enable_label">Օգտագործեք TURN</string>
+  <string name="account_turn_server_label">TURN սերվեր</string>
+  <string name="account_turn_username_label">TURN օգտատերու անուն</string>
+  <string name="account_turn_password_label">TURN գաղտնաբառ</string>
+  <string name="account_published_same_as_local_label">Տեղականի հետ նույնը</string>
+  <string name="account_published_port_label">Պublikացված նավահանգիստ</string>
+  <string name="account_published_address_label">Հրապարակված հասցե</string>
+  <string name="disabled">Հաշմանդամություն ունեցող անձինք</string>
+  <string name="enabled">Թույլատրվում է</string>
+  <string name="default_value">Անշարժ գույք</string>
+  <string name="account_proxy_label">DHT- ի փոխարենը</string>
+  <string name="account_proxy_enable_label">Օգտագործեք DHT- ի պրոկսի</string>
+  <string name="account_proxy_server_label">DHT- ի պրոկսի հասցեն</string>
+  <string name="account_proxy_server_list_label">DHT պրոկսի ցուցակի URL- ը</string>
+  <string name="account_sip_proxy_label">Պրոկսի</string>
+  <string name="account_peer_discovery_label">Տեղական զուգընկերների հայտնաբերում</string>
+  <string name="account_peer_discovery_enable_label">Հնարավորացնել տեղական զուգընկերների հայտնաբերումը</string>
+  <string name="account_peer_discovery_enable_summary">Կապակցեք DHT-ի այլ խանութների հետ, որոնք գովազդում են մեր տեղական ցանցում</string>
+  <!--Security Details-->
+  <string name="account_credentials_label">Հավատարմագրեր</string>
+  <string name="account_credentials_edit">Դեղագիրներ խմբագրել</string>
+  <string name="account_credentials_add">Բարձրացնել վավերականությունները</string>
+  <!--SRTP Details-->
+  <string name="account_preferences_security_tab">Անվտանգություն</string>
+  <string name="account_srtp_switch_label">ԶԼՄ-ների հոսքերը կոդավորեք (SRTP)</string>
+  <!--SIP-->
+  <!--TLS Details-->
+  <string name="account_tls_transport_switch_label">Օգտագործեք TLS տրանսպորտ</string>
+  <string name="account_tls_password_label">Անձնական բանալի գաղտնաբառ</string>
+  <string name="account_rtp_max_port">Մաքսիմալ</string>
+  <string name="account_rtp_min_port">Մինիմում</string>
+  <!--restore/backup-->
+  <string name="account_new_device_password">Գտեք հիմնական գաղտնաբառը հաշիվ բացելու համար</string>
+  <string name="error_password_char_count">6 տառերի նվազագույնը</string>
+  <string name="export_account_wait_title">Խնդրում եմ սպասեք...</string>
+  <string name="export_account_wait_message">Արտահանման հաշվետվության տեղեկատվություն</string>
+  <string name="account_export_file">Բաքու հաշիվ</string>
+  <string name="account_export_file_summary">Ձեր հաշիվը պահուստային պահեստով պահեք ձեր սարքում, որպեսզի այն հետագայում վերականգնվի:</string>
+  <string name="account_enter_password">Գտեք գաղտնաբառ</string>
+  <string name="account_contact_me">Կապվեք ինձ հետ Ջամիի մասին:</string>
+  <string name="update_account">Հաշիվի թարմացում</string>
+  <string name="account_migration">Ձեր Ջամի հաշիվը կարող է թարմացվել: Խնդրում ենք մուտքագրել գաղտնաբառը:</string>
+  <string name="ring_account">Ջամի հաշիվը</string>
+  <string name="sip_account">SIP հաշիվ</string>
+  <string name="ring_account_identity">Անձնագրություն</string>
+  <string name="account_migration_title_dialog">Հաշվետու միգրացիա</string>
+  <string name="account_update_needed">Պահանջվում է թարմացում</string>
+  <string name="account_sip_cannot_be_registered_message">Դուք կարող եք շարունակել հաշիվ ստեղծելու գործընթացը կամ խմբագրել ձեր տեղեկատվությունը այստեղ: Էդիգիան դեռ հնարավոր է ավելի ուշ հաշիվի կարգավորումների մեջ:</string>
+  <string name="account_no_network_title">Համացանցի սխալ</string>
+  <string name="account_device_added_title">Բաժնորդագրության սարք ավելացվել</string>
+  <string name="account_device_updated_title">Հաշվետու սարքը թարմացվել է</string>
+  <string name="account_sip_register_anyway">Գրանցվեք ամեն դեպքում</string>
+  <!--TV-->
+  <string name="account_tv_settings_header">Հաշվեի կարգավորումները</string>
+  <string name="account_tv_advance_settings_header">Հրագաթնակետային կարգավորումներ</string>
+  <string name="account_tv_add_contact">Բարձրացնել շփումը</string>
+  <string name="account_tv_advanced_settings">Փոխել ընդհանուր կարգավորումները</string>
+  <string name="account_tv_about">Ջամիի մասին</string>
+  <string name="tv_about_version">Վարկած</string>
+  <string name="tv_about_license">Անվճար</string>
+  <string name="tv_about_author">Գրողի իրավունքներ</string>
+  <string name="tv_about_credits">Վարկեր</string>
+  <string name="account_link_device">Կապակցել այլ սարք</string>
+  <string name="account_link_button">Հեռախոսային ցանցից միանալ</string>
+  <string name="account_link_archive_button">Կապակցեք պահուստային համակարգից</string>
+  <string name="account_new_button">Ստեղծեք Pug հաշիվ</string>
+  <string name="account_link_export_button">Կապակցեք նոր սարքը</string>
+  <string name="account_link_show_button">Ցուցադրել %d ավելի շատ կապված սարք</string>
+  <string name="account_link_hide_button">Հավաքել միացված սարքը</string>
+  <string name="account_end_export_button">մոտ</string>
+  <string name="account_export_title">Կապակցում հաշիվ այլ սարքեր</string>
+  <string name="account_connect_server_button">Կապակցեք կառավարման սերվերի հետ</string>
+  <string name="account_connect_button">Կապակցել</string>
+  <string name="prompt_server">Կառավարման սերվերի URL</string>
+  <string name="help_credentials_enter">Ներբեռնեք ձեր կազմակերպության հավատարմագրերը</string>
+  <string name="help_connect_password_enter">Տեղադրել ձեր կազմակերպության գաղտնաբառը</string>
+  <string name="account_connect_prompt_username">Օգտագործողի անունը</string>
+  <string name="account_connect_server">Կապակցեք կառավարման սերվերի հետ</string>
+  <!--Name registration-->
+  <string name="error_username_empty">Գտեք օգտվողի անուն</string>
+  <string name="register_name">Գրանցման անուն</string>
+  <string name="registered_username">գրանցված օգտատերերի անուն</string>
+  <string name="register_username">Գրանցել հանրային օգտատերու անուն</string>
+  <string name="register_recommended">Հրჩევվում է</string>
+  <string name="username_already_taken">Օգտագործողի անունը արդեն վերցված</string>
+  <string name="invalid_username">Անհավեր օգտագործողի անունը</string>
+  <string name="unknown_error">Անհայտ սխալ. Խնդրում ենք ստուգել ձեր ցանցային կապը:</string>
+  <string name="account_status_connecting">Կապակցում</string>
+  <string name="account_status_connection_error">Կապման սխալ</string>
+  <string name="account_status_online">Ինտերնետում</string>
+  <string name="account_status_unknown">Անհայտ</string>
+  <string name="account_status_offline">Հեռախոսից</string>
+  <string name="account_status_error">Սխալ</string>
+  <!--Create account-->
+  <string name="account_creation_home">Բարի գալուստ Ջամի:</string>
+  <string name="account_creation_profile">Ստեղծեք ձեր պրոֆիլը</string>
+  <string name="account_creation_ring">Ստեղծեք ձեր Pug հաշիվը</string>
+  <!--Edit profile-->
+  <!--Devices-->
+  <string name="account_revoke_device_hint">Փոխանցեք գաղտնաբառը հաստատելու համար</string>
+  <string name="enter_password">Գտեք գաղտնաբառ</string>
+  <string name="revoke_device_title">Վերադարձի սարք</string>
+  <string name="revoke_device_wait_title">Խնդրում եմ սպասեք...</string>
+  <string name="revoke_device_wait_message">Վերադարձի սարք</string>
+  <string name="rename_device_title">Վերանվանեք այս սարքը</string>
+  <string name="rename_device_button">Անունափոխման սարք</string>
+  <string name="account_rename_device_hint">Ընտրեք սարքի նոր անունը</string>
+  <string name="account_device_this_indicator">Այս սարքը</string>
+  <string name="account_disabled_indicator">Հաշմանդամություն ունեցող անձինք</string>
+  <string name="account_device_id">Սարքի ID</string>
+  <!--Link a new device-->
+  <string name="error_format_not_supported">Այս ձեւաչափը չի աջակցվում:</string>
+  <string name="account_link_device_title">Կապակցեք նոր սարք</string>
+  <string name="account_link_device_button">Կապակցել</string>
+  <!--Biometry-->
+</resources>

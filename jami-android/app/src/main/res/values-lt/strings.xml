@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<resources>
+  <!--About-->
+  <string name="submit_issue_title">Pateikti pranešimą apie klaidą</string>
+  <string name="submit_issue_action_description"><u>Sukurti naują pranešimą apie klaidą</u></string>
+  <string name="section_license">Licencija</string>
+  <string name="delete_conversation_confirmation">Ar tikrai norite ištrinti šį pokalbį?</string>
+  <string name="acc_profile_photo_capture">Fotografuoti</string>
+  <string name="view_switch_camera">Perjungti kamerą</string>
+  <string name="sponsor_section">Pug yra laisvoji programinė įrangą, kurią plėtoja ir palaiko</string>
+  <string name="copyright_section">Autorių teisės</string>
+  <string name="contribute_section">Talkinti</string>
+  <string name="version_section">Versija</string>
+  <string name="no_browser_app_installed">Nerasta jokia saityno naršyklė, įdiekite ją norėdami peržiūrėti šį puslapį.</string>
+  <string name="website_chooser_title">Rodyti svetainę naudojant...</string>
+  <string name="license">Ši programinė įranga yra pateikiama „tokia, kokia yra“, be jokios garantijos. Išsamesnei informacijai, žiūrėkite <u>GNU Bendrąją Viešąją Licenciją, versiją 3 arba vėlesnę</u></string>
+  <string name="description">Pug yra visuotiniam bendravimui skirta laisva programinė įranga, kuri gerbia naudotojų laisves ir privatumą.</string>
+  <string name="credits">Padėkos</string>
+  <string name="pip_title">Pug konferencija</string>
+  <string name="call_service_description">Ši tarnyba reikalinga, kad jūsų skambučiai galėtų veikti priekiniame plane. Ji veikia tik skambučių metu.</string>
+  <string name="data_transfer_service_description">Ši tarnyba reikalinga, kad failų persiuntimo metu būtų rodomi pastovūs pranešimai. Ji veikia tik failų persiuntimo metu.</string>
+  <!--About dialog-->
+  <string name="thank_note">Norėtume padėkoti mūsų pagalbininkams, dėl kurių daugiamečių pastangų ši programa tapo tokia, kokia yra.</string>
+  <string name="developers">Plėtotojai</string>
+  <string name="media">Medija</string>
+  <string name="special_thanks">Ypatingai dėkojame</string>
+  <!--RingActivity-->
+  <string name="error_no_network">Nėra tinklo ryšio</string>
+  <!--AB menus-->
+  <string name="ab_action_chat">Tekstinis susirašinėjimas</string>
+  <!--Sections-->
+  <string name="menu_item_contact_request">Adresatų užklausos</string>
+  <string name="menu_item_accounts">Tvarkyti paskyras</string>
+  <string name="menu_item_account">Tvarkyti paskyrą</string>
+  <string name="menu_item_settings">Nustatymai</string>
+  <string name="menu_item_app_settings">Programėlės nustatymai</string>
+  <string name="menu_item_account_settings">Paskyros nustatymai</string>
+  <string name="menu_item_extension_list">Plėtinių nustatymai</string>
+  <string name="menu_item_share">Bendrinti mano paskyrą</string>
+  <string name="menu_item_about">Apie Pug</string>
+  <string name="video_setting_title">Vaizdo nustatymai</string>
+  <!--Dialing Fragment-->
+  <string name="dial_number">Rinkti numerį</string>
+  <!--History Fragment-->
+  <!--Home Fragment-->
+  <string name="join_feed">Prisijungti</string>
+  <plurals name="home_conferences_title">
+    <item quantity="one">%d pokalbis</item>
+    <item quantity="few">%d pokalbiai</item>
+    <item quantity="many">%d pokalbių</item>
+    <item quantity="other">%d pokalbių</item>
+  </plurals>
+  <!--ContactList Fragment-->
+  <string name="searchbar_hint">Ieškoti arba pridėti</string>
+  <!--FileExplorerDFragement-->
+  <!--TransferDFragment-->
+  <!--Notifications-->
+  <string name="notif_missed_incoming_call">Praleistas gaunamasis skambutis</string>
+  <string name="notif_incoming_call_title">Gaunamasis skambutis nuo %1$s</string>
+  <string name="notif_incoming_call">Gaunamasis skambutis</string>
+  <string name="notif_outgoing_call_title">Išsiunčiamasis skambutis naudotojui %1$s</string>
+  <string name="notif_outgoing_call">Išsiunčiamasis skambutis</string>
+  <string name="notif_channel_calls">Skambučiai</string>
+  <string name="notif_channel_missed_calls">Praleisti skambučiai</string>
+  <string name="notif_channel_incoming_calls">Gaunamieji skambučiai</string>
+  <string name="notif_channel_messages">Žinutės</string>
+  <string name="notif_channel_requests">Užklausos</string>
+  <string name="notif_channel_file_transfer">Failų persiuntimas</string>
+  <string name="notif_channel_sync">Duomenų sinchronizavimas</string>
+  <string name="notif_channel_background_service">Foninė tarnyba</string>
+  <string name="notif_channel_background_service_descr">Leidžia bet kuriuo metu priimti skambučius ir gauti žinutes.</string>
+  <string name="notif_group_calls">Skambučiai</string>
+  <string name="notif_background_service">Pug šiuo metu veikia fone</string>
+  <string name="notif_mark_as_read">Žymėti kaip skaitytą</string>
+  <string name="notif_dismiss">Atmesti</string>
+  <string name="notif_reply">Atsakyti</string>
+  <string name="notif_incoming_file_transfer_title">Gaunamas failas nuo %1$s</string>
+  <string name="notif_outgoing_file_transfer_title">Siunčiamas failas naudotojui %1$s</string>
+  <string name="notif_incoming_picture">Paveikslas nuo %1$s</string>
+  <string name="notif_sync_title">Sinchronizuojami duomenys…</string>
+  <string name="notif_location_title">Vietovė bendrinama su %1$s</string>
+  <string name="notif_reconnect_title">Pug sinchronizuojama…</string>
+  <string name="location_share_contact">%1$s bendrina su jumis savo vietovę</string>
+  <string name="notif_location_multi_title">Vietovė bendrinama su %1$d adresatais</string>
+  <string name="notif_location_remaining">Liko %1$d min.</string>
+  <string name="notif_location_action_stop">Nustoti bendrinti vietovę</string>
+  <string name="location_share_action_start">Pradėti bendrinti</string>
+  <string name="location_share_action_stop">Nustoti bendrinti</string>
+  <string name="location_share_about_title">Informacija apie žemėlapį</string>
+  <!--Call Fragment-->
+  <string name="you_txt_prefix">Jūs:</string>
+  <string name="action_call_hangup">Baigti skambutį</string>
+  <string name="action_call_resume">Pratęsti</string>
+  <string name="action_call_maximize">Išskleisti</string>
+  <string name="action_call_minimize">Sumažinti</string>
+  <string name="hist_in_call">%1$s gaunamasis skambutis</string>
+  <string name="hist_out_call">%1$s išsiunčiamasis skambutis</string>
+  <string name="call_duration">Trukmė: %s</string>
+  <string name="start_error_title">Nepavyko paleisti Pug</string>
+  <string name="action_call_accept">Atsiliepti</string>
+  <string name="action_call_accept_audio">Atsiliepti su garsu</string>
+  <string name="action_call_accept_video">Atsiliepti su vaizdu</string>
+  <string name="switch_to_audio">Išjungti vaizdą</string>
+  <string name="switch_to_video">Įjungti vaizdą</string>
+  <string name="action_call_decline">Atmesti</string>
+  <string name="action_call_mic_mute">Išjungti mikrofoną</string>
+  <string name="action_call_mic_unmute">Įjungti mikrofoną</string>
+  <string name="action_call_lower_hand">Nuleisti ranką</string>
+  <string name="action_load_extension">Įkelti plėtinį</string>
+  <string name="ab_action_speakerphone">Įjungti garsiakalbį</string>
+  <string name="ab_action_contact_add">Pridėti prie adresatų</string>
+  <string name="ab_action_contact_add_question">Pridėti prie adresatų?</string>
+  <string name="ab_action_audio_call">Pradėti garso skambutį</string>
+  <string name="ab_action_video_call">Pradėti vaizdo skambutį</string>
+  <string name="ab_action_change_screen_orientation">Keisti ekrano orientaciją</string>
+  <string name="share_via">Bendrinti per</string>
+  <string name="write_a_message">Rašyti žinutę</string>
+  <string name="scan_qr">Skenuoti QR kodą</string>
+  <string name="qr_code">QR kodas</string>
+  <string name="qr_code_not_contact">Ne Pug adresato QR kodas</string>
+  <string name="contact_lists_save">Įrašyti</string>
+  <string name="new_group">Nauja grupė</string>
+  <string name="ab_action_flipcamera">Apversti kamerą</string>
+  <string name="ab_action_hidepreview">Slėpti peržiūrą</string>
+  <!--Text messages-->
+  <string name="send_message">Siųsti žinutę</string>
+  <string name="message_sending">Siunčiama žinutė...</string>
+  <string name="message_failed">Nepavyko</string>
+  <string name="time_just_now">Ką tik</string>
+  <string name="send_file">Siųsti failą</string>
+  <string name="select_media">Atverti galeriją</string>
+  <string name="hist_file_sent">Failas išsiųstas</string>
+  <string name="hist_file_received">Failas gautas</string>
+  <string name="conversation_share_location">Bendrinti vietovę</string>
+  <!--MediaPreferenceFragment-->
+  <string name="permission_dialog_camera_title">Kameros leidimas</string>
+  <string name="camera_error">Paleidžiant kamerą įvyko klaida.</string>
+  <!--Ringtone activity-->
+  <string name="ringtone_error_title">Klaida</string>
+  <string name="ringtone_error_format_not_supported">Šis formatas yra nepalaikomas.</string>
+  <string name="ringtone_error_size_too_big">Šis failas yra per didelis. Didžiausias dydis yra %1$dkB.</string>
+  <string name="ringtone_custom_prompt">Nustatyti tinkintą skambučio melodiją</string>
+  <string name="ringtone_custom_label">Tinkinta</string>
+  <string name="ringtone_jami_tones">Pug skambučio melodijos</string>
+  <!--Read contacts permission-->
+  <!--Write call log permission-->
+  <!--Post notifications permission-->
+  <string name="permission_dialog_post_notifications_title">Leisti pranešimus</string>
+  <string name="permission_dialog_open_settings">Atverti nustatymus</string>
+  <string name="permission_dialog_later">Vėliau</string>
+  <!--QRCode Scan-->
+  <string name="scan_qr_account_message">Nuskenuokite paskyros, kurią norite pridėti, QR kodą.</string>
+  <string name="title_activity_qrcode">Bendrinti mano paskyrą</string>
+  <string name="tab_code">Mano kodas</string>
+  <string name="tab_scan">Skenuoti kodą</string>
+  <!--Settings-->
+  <string name="clear_history_dialog_title">Išvalyti istoriją?</string>
+  <string name="clear_history_dialog_message">Šį veiksmą neįmanoma bus atšaukti.</string>
+  <string name="clear_history_completed">Istorija išvalyta.</string>
+  <string name="clear_history">Išvalyti</string>
+  <!--Conversation-->
+  <string name="conversation_details">Išsamiau apie pokalbį</string>
+  <string name="contact_details">Išsamiau apie adresatą</string>
+  <string name="conversation_action_delete_this">Ištrinti šį pokalbį</string>
+  <string name="conversation_action_delete_this_title">Ištrinti šį pokalbį?</string>
+  <string name="leave_conversation">Išeiti iš pokalbio</string>
+  <string name="conversation_action_delete_this_message">Šį veiksmą neįmanoma bus atšaukti.</string>
+  <string name="conversation_action_history_clear">Išvalyti istoriją</string>
+  <string name="conversation_action_history_clear_title">Išvalyti pokalbio istoriją?</string>
+  <string name="conversation_action_history_clear_message">Tai išvalys pokalbio istoriją.</string>
+  <string name="delete_contact">Ištrinti adresatą</string>
+  <string name="conversation_action_remove_this_title">Ištrinti šį adresatą?</string>
+  <string name="conversation_action_remove_this_message">Tai ištrins adresatą ir išvalys pokalbio istoriją.</string>
+  <string name="remove_conversation">Šalinti pokalbį</string>
+  <string name="conversation_action_remove_title">Šalinti pokalbį?</string>
+  <string name="swarm_group_action_leave">Išeiti iš grupės</string>
+  <string name="swarm_group_action_leave_title">Išeiti iš šios grupės?</string>
+  <string name="swarm_group_action_leave_message">Tai pašalins pokalbį iš jūsų pokalbių sąrašo</string>
+  <string name="conversation_action_copy_peer_number">Kopijuoti adreso identifikatorių</string>
+  <string name="copied_to_clipboard">%1$s nukopijuota į iškarpinę.</string>
+  <string name="conversation_action_select_peer_number">Pasirinkite numerį</string>
+  <string name="conversation_action_block_this">Užblokuoti adresatą</string>
+  <string name="conversation_action_unblock_this">Atblokuoti adresatą</string>
+  <string name="conversation_action_go_to_call">Grįžti į skambutį</string>
+  <string name="conversation_action_incoming_call">Gaunamasis skambutis</string>
+  <string name="conversation_open_file_error">Nėra įdiegtos programos, kuri galėtų atverti šį failo tipą.</string>
+  <string name="clip_contact_uri">Adresato adresas</string>
+  <string name="clip_message">Žinutės turinys</string>
+  <string name="block_contact_dialog_title">Užblokuoti %1$s?</string>
+  <string name="block_contact_dialog_message">%1$s negalės su jumis susisiekti tol, kol neatblokuosite.</string>
+  <string name="block_contact_completed">%1$s buvo užblokuota(s).</string>
+  <string name="unblock_contact_dialog_title">Atblokuoti %1$s?</string>
+  <string name="unblock_contact_dialog_message">%1$s galės vėl su jumis susisiekti.</string>
+  <string name="unblock_contact_completed">%1$s buvo atblokuota(s).</string>
+  <string name="conversation_contact_is_typing">Adresatas rašo…</string>
+  <string name="conversation_info_contact_you">Jūs</string>
+  <string name="conversation_members">Nariai</string>
+  <string name="conversation_blocked">Šis adresatas yra užblokuotas.</string>
+  <string name="conversation_ended">Pokalbis pasibaigė.</string>
+  <string name="conversation_message_deleted">Žinutę ištrynė: %s</string>
+  <string name="conversation_reply_you">Jūs</string>
+  <string name="video_not_found">Vaizdo įrašo failas nerastas</string>
+  <string name="conversation_preference_color">Pokalbio spalva</string>
+  <string name="conversation_preference_emoji">Pokalbio šypsenėlė</string>
+  <string name="conversation_type_contact">Pug adresatas</string>
+  <string name="conversation_type_private">Privatus</string>
+  <string name="conversation_type_group">Grupė</string>
+  <string name="conversation_contact_invited">%1$s buvo pakviesta(s) prisijungti prie pokalbio.</string>
+  <string name="conversation_contact_added">%1$s prisijungė prie pokalbio.</string>
+  <string name="conversation_contact_left">%1$s išėjo iš pokalbio.</string>
+  <string name="conversation_search_hint">Ieškoti pokalbyje</string>
+  <string name="audio_recording_playing">Atkuriama…</string>
+  <string name="audio_recording_send">Siųsti</string>
+  <string name="audio_recording_play">Atkurti</string>
+  <string name="audio_recording_pause">Pristabdyti</string>
+  <string name="audio_recording_delete">Atmesti</string>
+  <string name="audio_recording_discard_confirm">Atmesti</string>
+  <string name="taking_picture_error">Fotografuojant įvyko klaida.</string>
+  <string name="open_camera_error">Atveriant kamerą įvyko klaida.</string>
+  <string name="starting_camera_error">Paleidžiant kamerą įvyko klaida.</string>
+  <string name="browser_error">Šiame įrenginyje neprieinama jokia failų naršyklė.</string>
+  <string name="load_ringtone_error">Įkeliant skambučio melodiją įvyko klaida.</string>
+  <string name="today">Šiandien</string>
+  <string name="yesterday">Vakar</string>
+  <!--Contacts-->
+  <string name="add_call_contact_number_to_contacts">Pridėti %1$s?</string>
+  <string name="prompt_new_password">Naujas slaptažodis</string>
+  <string name="prompt_new_password_optional">Naujas slaptažodis (nebūtina)</string>
+  <string name="prompt_new_password_repeat">Pakartokite naują slaptažodį</string>
+  <string name="account_create_title">Susikurkite Pug paskyrą</string>
+  <string name="prompt_new_username">Įveskite naują naudotojo vardą</string>
+  <string name="prompt_hint_username">Naudotojo vardas</string>
+  <string name="help_password_choose">Pasirinkite stiprų slaptažodį, kurį prisiminsite, kad apsaugotumėte savo Pug paskyrą.</string>
+  <string name="pin_copied">Tapatybės nustatymo kodas nukopijuotas į iškarpinę.</string>
+  <string name="copied_clipboard">Nukopijuota į iškarpinę.</string>
+  <string name="wizard_next">Kitas</string>
+  <string name="wizard_back">Atgal</string>
+  <string name="wizard_skip">Praleisti</string>
+  <string name="hist_contact_invited">Adresatas pakviestas</string>
+  <string name="hist_contact_added">Adresatas pridėtas</string>
+  <string name="hist_contact_left">Adresatas išėjo</string>
+  <string name="hist_contact_blocked">Adresatas užblokuotas</string>
+  <string name="hist_contact_unblocked">Adresatas atblokuotas</string>
+  <string name="hist_invitation_received">Gautas pakvietimas</string>
+  <!--Account summary-->
+  <string name="profile">Profilis</string>
+  <string name="profile_name">Profilio pavadinimas</string>
+  <string name="profile_message_warning">Profilis yra bendrinamas tik su adresatais</string>
+  <string name="open_the_gallery">Atverti galeriją</string>
+  <string name="take_a_photo">Padaryti nuotrauką</string>
+  <string name="remove_photo">Šalinti nuotrauką</string>
+  <string name="profile_name_hint">Įveskite savo vardą</string>
+  <string name="registered_name">Registruotas vardas</string>
+  <string name="no_registered_name">Nėra registruoto vardo</string>
+  <string name="identity">Tapatybė</string>
+  <string name="identifier">Identifikatorius</string>
+  <string name="account">Paskyra</string>
+  <string name="link_new_device">Susieti naują įrenginį</string>
+  <string name="devices_header">Įrenginiai</string>
+  <string name="devices">Susieti įrenginiai</string>
+  <string name="total_devices">Iš viso įrenginių: </string>
+  <!--Share fragment-->
+  <string name="share_message">Nuskenuokite šį kodą naudodami Pug</string>
+  <string name="share_message_no_account">Pasirinkite paskyrą, kurią norite bendrinti.</string>
+  <string name="share_your_account_information">Bendrinti mano kontaktinę informaciją</string>
+  <string name="share_contact_information">Bendrinti kontaktinę informaciją</string>
+  <string name="share_label">Bendrinti</string>
+  <string name="generic_error_migration">Klaida</string>
+  <string name="title_share_with">Bendrinti su…</string>
+  <!--Pending invitations-->
+  <string name="accept">Priimti</string>
+  <string name="decline">Atmesti</string>
+  <string name="block">Užblokuoti</string>
+  <string name="decline_invitation">Atmesti pakvietimą</string>
+  <string name="accept_invitation">Priimti pakvietimą</string>
+  <string name="accept_invitation_body">Gautas pakvietimas iš %s.</string>
+  <string name="new_invitation_request_title">Naujas pakvietimas</string>
+  <string name="outgoing_contact_invitation_message">Šio adresato nėra jūsų adresatų sąraše.</string>
+  <!--Blacklist-->
+  <string name="no_blocked_contact">Nėra užblokuotų adresatų</string>
+  <!--Smartlist-->
+  <string name="conversation_placeholder">Kol kas neturite jokių pokalbių</string>
+  <string name="contact_request_sent">Adresato užklausa išsiųsta</string>
+  <string name="start_conversation">Pradėti pokalbį</string>
+  <string name="search_results">Paieškos rezultatai</string>
+  <string name="tv_contact_row_header">Adresatai</string>
+  <string name="gallery_error_title">Nerasta jokios Galerijos programėlės</string>
+  <string name="gallery_error_message">Įrenginyje nerasta jokios programėlės atverti Galeriją</string>
+  <string name="generic_error">Įvyko nežinoma klaida.</string>
+  <!--File Transfer-->
+  <string name="file_transfer_status_created">Inicijuojama</string>
+  <string name="file_transfer_status_unsupported">Nepalaikoma</string>
+  <string name="file_transfer_status_invalid_file">Neteisingas failas</string>
+  <string name="file_transfer_status_canceled">Atsisakyta</string>
+  <string name="file_transfer_status_timed_out">Pasibaigė operacijai skirtas laikas.</string>
+  <string name="file_saved_in">Failas įrašytas į %s.</string>
+  <string name="file_saved_successfully">Failas buvo sėkmingai įrašytas.</string>
+  <string name="file_download">Atsisiųsti</string>
+  <string name="no_space_left_on_device">Įrenginio saugykloje nebėra prieinamos vietos.</string>
+  <string name="title_media_viewer">Medijos žiūryklė</string>
+  <string name="menu_file_open">Atverti failą</string>
+  <string name="menu_file_download">Atsisiųsti failą</string>
+  <string name="menu_file_save">Įrašyti failą</string>
+  <string name="menu_file_delete">Ištrinti failą</string>
+  <string name="menu_file_share">Bendrinti failą</string>
+  <string name="menu_message_copy">Kopijuoti</string>
+  <string name="menu_message_edit">Taisyti žinutę</string>
+  <string name="menu_message_delete">Ištrinti žinutę</string>
+  <string name="menu_message_cancel">Atsisakyti žinutės</string>
+  <string name="menu_message_reply">Atsakyti</string>
+  <string name="menu_delete">Ištrinti</string>
+  <string name="pref_darkTheme_title">Tamsus apipavidalinimas</string>
+  <string name="pref_darkTheme_summary">Vietoj sistemos elgsenos, visada naudoti tamsų apipavidalinimą</string>
+  <!--Bottom Navigation-->
+  <string name="navigation_item_conversation">Pokalbiai</string>
+  <string name="navigation_item_contact_request">Pakvietimai</string>
+  <string name="navigation_item_account">Paskyra</string>
+  <string name="search_results_public_directory">Viešasis katalogas</string>
+  <!--TV-->
+  <string name="tv_send_audio_dialog_message">Siųsti garso žinutę?</string>
+  <string name="tv_send_image_dialog_message">Siųsti paveikslą?</string>
+  <string name="tv_send_video_dialog_message">Siųsti vaizdo įrašą?</string>
+  <string name="tv_media_preview">Peržiūra</string>
+  <string name="tv_audio_play">Atkurti</string>
+  <string name="tv_audio_pause">Pristabdyti</string>
+  <string name="tv_dialog_send">Siųsti</string>
+  <string name="tv_send_text">Siųsti tekstą</string>
+  <string name="tv_send_audio">Siųsti garsą</string>
+  <string name="tv_send_video">Siųsti mediją</string>
+  <string name="tv_action_more">Daugiau</string>
+  <string name="conversation_input_speech_hint">Ką nors sakykite…</string>
+  <string name="speech_recogniton_unavailable">Šnekos atpažinimas neprieinamas.</string>
+  <string name="error_sharing_file">Bendrinant failą įvyko klaida.</string>
+  <string name="error_opening_file">Atveriant failą įvyko klaida.</string>
+  <!--Wizard-->
+  <string name="wizard_status_recommended">Rekomenduojama</string>
+  <string name="wizard_status_optional">Nebūtina</string>
+  <string name="wizard_username_info">Pasirinkite paskyrai naudotojo vardą</string>
+  <string name="wizard_username_button">Pasirinkti naudotojo vardą</string>
+  <string name="wizard_username_skip">Praleisti naudotojo vardo pasirinkimą</string>
+  <string name="wizard_password_info">Paskyros slaptažodis</string>
+  <string name="wizard_password_placeholder">Pasirinkite slaptažodį, skirtą šifruoti paskyros raktą šiame įrenginyje</string>
+  <string name="wizard_password_skip">Sukurti paskyrą</string>
+  <string name="wizard_password_switch">Šifruoti paskyrą slaptažodžiu</string>
+  <string name="wizard_password_warning">Turėkite omenyje, kad slaptažodis negali būti atkurtas</string>
+  <string name="wizard_profile_info">Profilis yra bendrinamas tik su adresatais</string>
+  <string name="wizard_profile_button">Įrašyti profilį</string>
+  <string name="wizard_profile_skip">Praleisti ir atlikti tai vėliau</string>
+  <!--Bottom sheet-->
+  <string name="bottomSheet_share_btn">Bendrinti</string>
+  <string name="bottomSheet_dialpad_btn">Numerio rinkiklis</string>
+  <string name="bottomSheet_extensions_btn">Plėtiniai</string>
+  <string name="bottomSheet_add_participants_btn">Pridėti</string>
+  <string name="bottomSheet_change_camera_btn">Keisti</string>
+  <string name="bottomSheet_camera_onoff_switch_btn">Kamera</string>
+  <string name="bottomSheet_hangup_btn">Baigti skambutį</string>
+  <string name="bottomSheet_sound_output_btn">Garsai</string>
+  <string name="audio_output_mute">Nešlapti</string>
+  <string name="bottomSheet_raiseHand_btn">Pakelti ranką</string>
+  <string name="screen_share_btn_description">Bendrinti ekraną</string>
+  <string name="uninstall">Pašalinti</string>
+  <string name="reset">Atstatyti</string>
+  <!--Swarm Details-->
+  <string name="rename_btn">Patvirtinti</string>
+  <string name="swarm_description">Pridėti aprašą</string>
+  <string name="tab_members">Nariai</string>
+  <string name="tab_files">Failai</string>
+  <string name="tab_settings">Nustatymai</string>
+  <string name="not_admin_toast">Tik administratoriai gali taisyti šios grupės informaciją</string>
+  <string name="dialog_title_contact">Taisyti rodomą vardą</string>
+  <string name="dialogtitle_title">Taisyti grupės pavadinimą</string>
+  <string name="dialogtitle_description">Taisyti grupės aprašą</string>
+  <string name="dialog_hint_title">Pavadinimas</string>
+  <string name="dialog_hint_description">Aprašas</string>
+  <string name="error_open_no_app_found">Nerasta programa, galinti apdoroti šį failą: %1$s</string>
+  <string name="swarm_detail_no_document">Kol kas neturite jokių dokumentų.</string>
+  <string name="group_admin">Administratorius</string>
+  <string name="group_member_blocked">Užblokuota</string>
+  <string name="group_member_invited">Pakviestas</string>
+  <!--PugId-->
+  <string name="jami_id_copy">Kopijuoti PugId</string>
+  <string name="jami_id_share">Bendrinti PugId</string>
+  <string name="jami_id_validate">Registruoti naudotojo vardą</string>
+  <string name="jami_id_available">Naudotojo vardas yra prieinamas.</string>
+  <string name="jami_id_not_available">Naudotojo vardas yra neprieinamas.</string>
+  <string name="jami_id_looking_for_availability">Tikrinamas naudotojo vardo prieinamumas…</string>
+  <!--WelcomePug-->
+  <string name="welcome_jami_title">Sveiki atvykę į Pug</string>
+  <!--Conversation details-->
+  <string name="details">Išsamiau</string>
+  <string name="secure_p2p_connection">Saugus lygiarangis ryšys</string>
+  <string name="swarm_type">Pokalbio tipas</string>
+  <string name="Private">Privatus</string>
+  <string name="show_qr_code">Rodyti QR kodą</string>
+  <string name="show_certificate">Rodyti liudijimą</string>
+  <!--Donation-->
+  <string name="donation_card_not_now">Ne dabar</string>
+  <string name="donation_donate">Paremkite</string>
+  <!--Extension-->
+  <string name="unable_to_load">Nepavyko įkelti %1$s</string>
+  <string name="load_success">%1$s: įjungta</string>
+  <string name="unload_success">%1$s: išjungta</string>
+  <string name="install_success">Plėtinys %1$s sėkmingai įdiegtas.</string>
+  <string name="install_error">Importuojant plėtinį įvyko klaida.</string>
+  <string name="export_side_main_title">Eksportuoti paskyrą</string>
+  <string name="import_side_main_title">Importuoti paskyrą</string>
+  <string name="export_side_step1_code_connect">Prisijungti</string>
+  <string name="export_side_step2_cancel">Atsisakyti</string>
+  <string name="export_side_step2_confirm">Patvirtinti</string>
+  <string name="export_side_step3_exit">Užbaigti</string>
+  <string name="import_side_step1_share">Bendrinti</string>
+  <string name="import_side_step1_switch_to_code">Arba spustelėkite čia norėdami rodyti tapatybės nustatymo kodą</string>
+  <string name="import_side_step1_switch_to_qr">Arba spustelėkite čia norėdami rodyti QR kodą</string>
+  <string name="import_side_step1_preparing_device">Ruošiamas įrenginys…</string>
+  <string name="import_side_step2_password_import">Importuoti</string>
+  <string name="import_side_step2_password_unlocking">Atrakinama paskyra…</string>
+  <string name="import_side_step3_body_done">Paskyra buvo sėkmingai importuota.</string>
+  <string name="import_side_step3_go_to_account">Eiti į naują paskyrą</string>
+  <string name="import_side_step3_exit">Užbaigti</string>
+  <string name="link_device_error_authentication">Susiejant paskyrą įvyko tapatybės nustatymo klaida. Patikrinkite prisijungimo duomenis ir bandykite dar kartą.</string>
+  <string name="link_device_error_timeout">Pasibaigė operacijai skirtas laikas.</string>
+  <string name="link_device_error_unknown">Įvyko klaida.</string>
+  <string name="link_device_error_bad_password">Patikrinkite prisijungimo duomenis ir bandykite dar kartą.</string>
+  <!--Accessibility-->
+  <string name="step_title_create_username">Sukurti naudotojo vardą</string>
+  <string name="step_title_set_password">Nustatyti slaptažodį</string>
+  <string name="step_format">Žingsnis %1$d iš %2$d: %3$s</string>
+  <!--Peer services-->
+  <string name="peer_services_link_copied">Nuoroda nukopijuota į iškarpinę</string>
+  <!--Exposed/Hosted services-->
+  <string name="shared_services_edit">Taisyti</string>
+  <string name="shared_services_delete">Ištrinti</string>
+  <string name="shared_services_description_hint">Aprašas (nebūtinas)</string>
+  <string name="shared_services_port_hint">Vietinis prievadas</string>
+  <string name="shared_services_port">Prievadas: %d</string>
+  <string name="shared_services_no_description">Nėra aprašo</string>
+  <string name="shared_services_more_options">Daugiau parinkčių</string>
+  <string name="shared_services_type_custom">Tinkintas serveris</string>
+  <string name="shared_services_type_website">Pridėti internetinę svetainę</string>
+  <string name="shared_services_add_custom_title">Pridėti tinkintą serverį</string>
+  <string name="shared_services_add_website_title">Pridėti internetinę svetainę</string>
+  <string name="shared_services_directory_hint">Vietinis katalogas</string>
+  <string name="shared_services_directory_required">Pasirinkite katalogą</string>
+  <string name="shared_services_policy_contacts">Mano adresatai</string>
+  <string name="shared_services_save">Įrašyti</string>
+  <!--Collaborative documents-->
+  <string name="collab_documents">Dokumentai</string>
+  <string name="collab_create">Sukurti</string>
+  <string name="collab_link_title">Susieti</string>
+  <string name="collab_link_hint">Adresas</string>
+  <string name="collab_link_add">Pridėti</string>
+  <string name="collab_link_remove">Šalinti</string>
+  <string name="collab_remove">Šalinti</string>
+  <!--Threaded conversations-->
+</resources>
