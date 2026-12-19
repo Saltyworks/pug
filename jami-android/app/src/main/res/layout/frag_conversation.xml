@@ -30,8 +30,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:animateLayoutChanges="true"
-        android:background="?attr/colorSurfaceContainer"
-        android:elevation="4dp"
+        android:background="@color/background"
+        android:elevation="0dp"
         android:fitsSystemWindows="true"
         app:liftOnScroll="false">
 
@@ -80,8 +80,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:ellipsize="middle"
                     android:singleLine="true"
+                    android:fontFamily="sans-serif-medium"
                     android:textColor="@color/colorOnSurface"
-                    android:textSize="16sp"
+                    android:textSize="17sp"
                     tools:text="@tools:sample/first_names" />
 
                 <TextView
@@ -90,7 +91,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:ellipsize="middle"
                     android:singleLine="true"
-                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp"
                     tools:text="@tools:sample/full_names" />
             </LinearLayout>
 
@@ -429,6 +431,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:visibility="gone"
                 app:cardBackgroundColor="@color/conversation_message_input_background"
                 app:cardCornerRadius="@dimen/conversation_message_input_radius"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/outline_variant"
+                app:strokeWidth="1dp"
                 tools:visibility="visible">
 
                 <LinearLayout

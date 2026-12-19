@@ -20,7 +20,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_primary_dark"
+    android:background="@color/background"
     tools:context="cx.ring.account.AccountWizardActivity">
 
     <cx.ring.views.BoundedRelativeLayout
@@ -37,10 +37,10 @@
             android:layout_alignTop="@id/card"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="-200dp"
-            android:alpha="0.1"
+            android:alpha="0"
             android:contentDescription="@string/account_connect_server_button"
             android:src="@drawable/baseline_router_black_36"
-            app:tint="@color/white" />
+            app:tint="@color/text_secondary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -51,7 +51,7 @@
             android:layout_centerHorizontal="true"
             android:text="@string/account_connect_server_button"
             android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5"
-            android:textColor="@color/color_primary_light"
+            android:textColor="?attr/colorOnSurface"
             android:textStyle="bold" />
 
         <androidx.cardview.widget.CardView
@@ -62,7 +62,7 @@
             android:layout_centerHorizontal="true"
             android:layout_gravity="center"
             android:layout_margin="16dp"
-            android:background="@color/white"
+            android:background="@color/surface_container"
             app:cardCornerRadius="12dp">
 
             <ScrollView

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">@color/grey_25</color>
-    <color name="background_secondary">#F0F0F0</color>
+    <color name="background">#FAF8F5</color>
+    <color name="background_secondary">#F1EDE7</color>
     <color name="background_on_surface">#FFF</color>
-    <color name="surface">@color/grey_150</color>
-    <color name="icon_tint">#000</color>
+    <color name="surface">#F1EDE7</color>
+    <color name="icon_tint">#1C1917</color>
 
     <color name="colorPrimary">@color/color_primary_dark</color>
     <color name="colorPrimaryTranslucent">@color/color_primary_dark_translucent</color>
@@ -13,13 +13,13 @@
 
     <color name="colorSecondary">@color/color_primary_light</color>
     <color name="colorSecondaryContainer">@color/color_primary_light_container</color>
-    <color name="colorOnSecondary">@color/white</color>
-    <color name="colorOnSecondaryContainer">@color/grey_700</color>
+    <color name="colorOnSecondary">#1C1917</color>
+    <color name="colorOnSecondaryContainer">#57504A</color>
     <color name="call_accept">#2E7D6F</color>
     <color name="call_decline">#8E3B46</color>
-    <color name="call_button_ripple">#E6F5F1</color>
+    <color name="call_button_ripple">#FBEBD6</color>
 
-    <color name="colorError">@color/red_500</color>
+    <color name="colorError">#D93A3A</color>
     <color name="colorOnError">#ffffff</color>
 
     <!--  Text color  -->
@@ -28,10 +28,10 @@
     <color name="text_color_primary_dark">@color/abc_primary_text_material_dark</color>
     <color name="text_color_secondary_dark">@color/abc_secondary_text_material_dark</color>
 
-    <color name="conversation_primary_background">#005699</color>
-    <color name="conversation_secondary_background">#E5E5E5</color>
+    <color name="conversation_primary_background">#AD5A14</color>
+    <color name="conversation_secondary_background">#ECE7E0</color>
     <color name="conversation_message_input_background">@color/white</color>
-    <color name="conversation_primary_selection">@color/grey_700</color>
+    <color name="conversation_primary_selection">#57504A</color>
     <color name="conversation_primary_selection_handles">@color/blue_grey_500</color>
 
     <color name="darker_gray">#c4c4c4</color>
@@ -53,18 +53,18 @@
     <color name="available_indicator">#E59028</color>
     <color name="online_indicator">#0B8271</color>
 
-    <color name="icon_color">#656565</color>
+    <color name="icon_color">#6B645D</color>
     <color name="qr_background">@color/transparent</color>
 
     <!--  TwoButton EditText  -->
-    <color name="edit_text_background">@color/grey_100</color>
-    <color name="text_color">#414141</color>
+    <color name="edit_text_background">#F1EDE7</color>
+    <color name="text_color">#2B2622</color>
     <color name="text_hint">@color/color_primary_dark</color>
     <color name="button_border">@color/color_primary_dark</color>
-    <color name="chip_background">#330f426b</color>
+    <color name="chip_background">#338F4A0F</color>
 
-    <color name="settings_option_background">#EBEBEB</color>
-    <color name="settings_submenu_header">@color/grey_500</color>
+    <color name="settings_option_background">#F1EDE7</color>
+    <color name="settings_submenu_header">#8A8179</color>
 
     <color name="material_switch_thumb_checked">@color/white</color>
     <color name="material_switch_thumb_unchecked">@color/black</color>
@@ -73,37 +73,37 @@
 
     <!--  TV  -->
     <color name="tv_transparent">#a0000000</color>
-    <color name="tv_contact_background">#00335C</color>
-    <color name="tv_contact_row_background">#002B4E</color>
-    <color name="tv_search_background">#0095EB</color>
+    <color name="tv_contact_background">#2A1D14</color>
+    <color name="tv_contact_row_background">#21170F</color>
+    <color name="tv_search_background">#F5A94D</color>
     <color name="tv_group_call_background">#C9C9C9</color>
 
     <!--  Home  -->
-    <color name="appbar_gradient_color">#ccfdfdfd</color>
-    <color name="searchbar_color">#F0EFEF</color>
+    <color name="appbar_gradient_color">#F2FAF8F5</color>
+    <color name="searchbar_color">#F1EDE7</color>
     <color name="contact_list_details_background">#DDEFEA</color>
     <color name="contact_list_details_text">#225D50</color>
-    <color name="fab_background_color">#005699</color>
+    <color name="fab_background_color">#8F4A0F</color>
     <color name="fab_text_color">#FFFFFF</color>
 
     <!--  InvitationCard  -->
-    <color name="invitation_card_background_color">#00223C</color>
-    <color name="invitation_card_badge_color">#005699</color>
+    <color name="invitation_card_background_color">#2A1D14</color>
+    <color name="invitation_card_badge_color">#AD5A14</color>
     <color name="invitation_card_text_color">#FFFFFF</color>
     <color name="invitation_card_on_surface_text_color">#FFFFFF</color>
     <color name="invitation_card_on_badge_text_color">#FFFFFF</color>
     <color name="invitation_drawable_p1_color">@color/white</color>
-    <color name="invitation_drawable_p2_color">#03b9e9</color>
+    <color name="invitation_drawable_p2_color">#F5A94D</color>
 
     <!--  JamiId  -->
     <color name="jami_id_background_color">#4CFFFFFF</color>
-    <color name="jami_id_surface_color">#005699</color>
-    <color name="jami_id_validate_background_disabled_color">#4C005699</color>
-    <color name="jami_id_validate_background_enabled_color">#CC005699</color>
+    <color name="jami_id_surface_color">#8F4A0F</color>
+    <color name="jami_id_validate_background_disabled_color">#4C8F4A0F</color>
+    <color name="jami_id_validate_background_enabled_color">#CC8F4A0F</color>
     <color name="jami_id_validate_icon_enabled_color">@color/white</color>
     <color name="jami_id_validate_icon_disabled_color">#4DFFFFFF</color>
     <color name="jami_id_info_color">#4D4D4D</color>
-    <color name="jami_id_edit_text_underline_color">#02B9E9</color>
+    <color name="jami_id_edit_text_underline_color">#F5A94D</color>
 
     <!--  ChatView  -->
     <color name="call_missed">#FA2E30</color>
@@ -111,9 +111,9 @@
     <color name="call_drawable_color">@color/white</color>
     <color name="call_missed_text_message">#A7A7A7</color>
     <color name="icon_background_color">#FFFFFF</color>
-    <color name="link_peer_color">#005699</color>
-    <color name="msg_display_name">#A7A7A7</color>
-    <color name="menu_conversation_icons">#005699</color>
+    <color name="link_peer_color">#8F4A0F</color>
+    <color name="msg_display_name">#8A8179</color>
+    <color name="menu_conversation_icons">#8F4A0F</color>
     <color name="accept_call_button">#48454E</color>
     <color name="file_time_text_in">#99000000</color>
     <color name="file_time_text_out">#99FFFFFF</color>
@@ -126,7 +126,7 @@
     <color name="conversation_palette_pink">@color/pink_700</color>
     <color name="conversation_palette_purple">#5934AE</color>
     <color name="conversation_palette_indigo">@color/indigo_700</color>
-    <color name="conversation_palette_dark_blue">#005699</color>
+    <color name="conversation_palette_dark_blue">#1F5FA8</color>
     <color name="conversation_palette_blue">@color/light_blue_700</color>
     <color name="conversation_palette_blue_jean">#417FC2</color>
     <color name="conversation_palette_cyan">@color/cyan_700</color>
@@ -140,8 +140,24 @@
     <color name="conversation_palette_grey">#6C6C6C</color>
 
     <!--  Donation Card  -->
-    <color name="donation_card_background_color">#D5E4EF</color>
-    <color name="donation_card_button_color">#005699</color>
+    <color name="donation_card_background_color">#F3E6D6</color>
+    <color name="donation_card_button_color">#8F4A0F</color>
     <color name="donation_card_favorite_color">#FF0045</color>
+
+
+    <!--  Pug surfaces  -->
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F6F3EE</color>
+    <color name="surface_container">#F1EDE7</color>
+    <color name="surface_container_high">#EAE5DE</color>
+    <color name="surface_container_highest">#E3DDD5</color>
+    <color name="outline">#B9B0A6</color>
+    <color name="outline_variant">#E3DDD5</color>
+    <color name="text_primary">#1C1917</color>
+    <color name="text_secondary">#6B645D</color>
+    <color name="accent">#8F4A0F</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_container">#FBE3C4</color>
+    <color name="on_accent_container">#4A2607</color>
 
 </resources>

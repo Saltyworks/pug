@@ -19,24 +19,37 @@
 
             <ImageView
                 android:id="@+id/imageView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
                 android:layout_gravity="center"
-                android:layout_marginRight="16dp"
-                android:layout_marginLeft="16dp"
+                android:layout_marginTop="24dp"
+                android:adjustViewBounds="true"
                 android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
                 app:srcCompat="@drawable/ic_jami_full_logo" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
                 android:gravity="center"
-                android:padding="30dp"
-                android:layout_marginBottom="18dp"
-                android:layout_marginTop="18dp"
+                android:letterSpacing="-0.01"
+                android:text="@string/app_name"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="40dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:paddingHorizontal="40dp"
                 android:text="@string/help_ring"
-                android:textSize="18sp"
-                android:textStyle="bold"/>
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/ring_create_btn"
@@ -44,56 +57,48 @@
                 android:layout_width="@dimen/wizard_button_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="@string/account_new_button"
-                android:drawableLeft="@drawable/baseline_account_circle_white_36"
-                android:drawableRight="@drawable/baseline_arrow_forward_white_18"/>
+                android:layout_marginHorizontal="24dp"
+                android:text="@string/account_new_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/link_device"
-                style="@style/WizardButton"
+                style="@style/WizardButton.Secondary"
                 android:layout_width="@dimen/wizard_button_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginBottom="12dp"
-                android:text="@string/account_link_device"
-                android:drawableLeft="@drawable/baseline_devices_white_36"
-                android:drawableRight="@drawable/baseline_arrow_forward_white_18"/>
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/account_link_device" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/ring_import_account"
-                style="@style/ButtonOutLined"
+                style="@style/TextButton"
                 android:layout_width="@dimen/wizard_button_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="@string/account_link_archive_button"
-                android:drawableTint="@color/color_primary_dark"
-                android:drawableLeft="@drawable/baseline_backup_black_36"
-                android:drawableRight="@drawable/baseline_arrow_forward_black_18"/>
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/account_link_archive_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:visibility="gone"
                 android:id="@+id/account_connect_server"
-                style="@style/ButtonOutLined"
+                style="@style/TextButton"
                 android:layout_width="@dimen/wizard_button_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginBottom="12dp"
-                android:text="@string/account_connect_server_button"
-                android:drawableTint="@color/color_primary_dark"
-                android:drawableLeft="@drawable/baseline_router_black_36"
-                android:drawableRight="@drawable/baseline_arrow_forward_black_18"/>
+                android:layout_marginHorizontal="24dp"
+                android:text="@string/account_connect_server_button" />
 
             <com.google.android.material.button.MaterialButton
                 android:visibility="gone"
                 android:id="@+id/sip_add_account"
-                style="@style/ButtonOutLined"
+                style="@style/TextButton"
                 android:layout_width="@dimen/wizard_button_width"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="@string/add_sip_account_title"
-                android:drawableTint="@color/color_primary_dark"
-                android:drawableLeft="@drawable/baseline_dialer_sip_24"
-                android:drawableRight="@drawable/baseline_arrow_forward_black_18"/>
+                android:layout_marginHorizontal="24dp"
+                android:text="@string/add_sip_account_title" />
 
         </LinearLayout>
 

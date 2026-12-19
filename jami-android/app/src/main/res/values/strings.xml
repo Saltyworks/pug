@@ -583,6 +583,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Smartlist -->
     <string name="no_contact_request">No contact request sent</string>
     <string name="conversation_placeholder">You have no conversations yet</string>
+    <string name="conversation_placeholder_hint">Tap + to start a new message or group</string>
     <string name="contact_request_sent">Contact request sent</string>
     <string name="start_conversation">Start conversation</string>
 
