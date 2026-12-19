@@ -53,8 +53,6 @@ junit4 = "4.13.2"
 robolectric = "4.18.1"
 mockito = "5.25.0"
 gson = "2.15.0"
-huawei-agconnect = "1.9.6.300"
-huaweiPush = "6.13.0.301"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -124,9 +122,6 @@ androidx-documentfile = { group = "androidx.documentfile", name = "documentfile"
 nanohttpd = { group = "org.nanohttpd", name = "nanohttpd", version.ref = "nanohttpd" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 
-huawei-agconnect = { group = "com.huawei.agconnect", name = "agcp", version.ref = "huawei-agconnect" }
-huawei-agconnect-core = { group = "com.huawei.agconnect", name = "agconnect-core", version.ref = "huawei-agconnect" }
-huawei-push = { group = "com.huawei.hms", name = "push", version.ref = "huaweiPush" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
