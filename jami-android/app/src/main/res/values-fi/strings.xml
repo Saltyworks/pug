@@ -399,7 +399,6 @@
   <string name="menu_message_cancel_reply">Peruuta vastaus</string>
   <string name="menu_delete">Poista</string>
   <string name="pref_darkTheme_title">Tumma teema</string>
-  <string name="pref_darkTheme_summary">Käytä aina tummaa teemaa järjestelmän oman teeman sijaan</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Keskustelu</string>
   <string name="navigation_item_contact_request">Kutsut</string>

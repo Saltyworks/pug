@@ -273,7 +273,6 @@
   <string name="menu_message_reply">Պատասխանել</string>
   <string name="menu_delete">Հեռացնել</string>
   <string name="pref_darkTheme_title">Սեւ թեման</string>
-  <string name="pref_darkTheme_summary">Միշտ ակտիվացնել մութ թեման փոխարեն օգտագործելով համակարգի վարքագիծը</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Զրույցներ</string>
   <string name="navigation_item_contact_request">հրավիրումներ</string>

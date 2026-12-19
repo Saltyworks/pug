@@ -355,7 +355,6 @@
   <string name="menu_message_reply">മറുപടി</string>
   <string name="menu_delete">ഇല്ലാതാക്കുക</string>
   <string name="pref_darkTheme_title">ഇരുണ്ട വിഷയം</string>
-  <string name="pref_darkTheme_summary">സിസ്റ്റം പെരുമാറ്റം ഉപയോഗിക്കുന്നതിനു പകരം എപ്പോഴും ഇരുണ്ട തീം പ്രവർത്തനക്ഷമമാക്കുക</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">സംഭാഷണങ്ങൾ</string>
   <string name="navigation_item_contact_request">ക്ഷണങ്ങള്</string>

@@ -18,7 +18,6 @@ package cx.ring.services
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import android.text.TextUtils
 import androidx.annotation.ColorInt
 import androidx.appcompat.app.AppCompatDelegate
@@ -167,7 +166,7 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
         get() = videoPreferences.getBoolean(PREF_HW_ENCODING, true)
 
     override var darkMode: Boolean
-        get() = themePreferences.getBoolean(PREF_DARK_MODE, false)
+        get() = themePreferences.getBoolean(PREF_DARK_MODE, true)
         set(enabled) {
             themePreferences.edit().putBoolean(PREF_DARK_MODE, enabled).apply()
             applyDarkMode(enabled)
@@ -184,7 +183,8 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
 
     private fun applyDarkMode(enabled: Boolean) {
         AppCompatDelegate.setDefaultNightMode(
-            if (enabled) AppCompatDelegate.MODE_NIGHT_YES else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM else AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY
+            // Pug is dark by default, and the switch in settings picks light mode instead.
+            if (enabled) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
         )
     }
 

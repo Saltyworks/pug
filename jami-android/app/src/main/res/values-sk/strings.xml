@@ -391,7 +391,6 @@
   <string name="menu_message_cancel_reply">Zrušiť odpoveď</string>
   <string name="menu_delete">Vymazať</string>
   <string name="pref_darkTheme_title">Tmavá téma</string>
-  <string name="pref_darkTheme_summary">Vždy použiť tmavú tému namiesto systémovej</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konverzácie</string>
   <string name="navigation_item_contact_request">Pozvánky</string>

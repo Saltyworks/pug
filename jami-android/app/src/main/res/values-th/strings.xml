@@ -272,7 +272,6 @@
   <string name="menu_message_reply">ตอบกลับ</string>
   <string name="menu_delete">ลบ</string>
   <string name="pref_darkTheme_title">ธีมมืด</string>
-  <string name="pref_darkTheme_summary">เปิดใช้งานธีมสีเข้มเสมอแทนที่จะใช้พฤติกรรมของระบบ</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">บทสนทนา</string>
   <string name="navigation_item_contact_request">คำเชิญ</string>

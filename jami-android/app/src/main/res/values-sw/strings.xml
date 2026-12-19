@@ -273,7 +273,6 @@
   <string name="menu_message_reply">Jibu</string>
   <string name="menu_delete">Futa</string>
   <string name="pref_darkTheme_title">Suala la giza</string>
-  <string name="pref_darkTheme_summary">Daima kuwezesha mandhari ya giza badala ya kutumia tabia ya mfumo</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Mazungumzo</string>
   <string name="navigation_item_contact_request">Maombi</string>

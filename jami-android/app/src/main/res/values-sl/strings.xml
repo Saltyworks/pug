@@ -391,7 +391,6 @@
   <string name="menu_message_cancel_reply">Prekliči odgovor</string>
   <string name="menu_delete">Izbriši</string>
   <string name="pref_darkTheme_title">Temna tema</string>
-  <string name="pref_darkTheme_summary">Vedno vklopi temno temo namesto upoštevanja sistemskih nastavitev</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Pogovori</string>
   <string name="navigation_item_contact_request">Povabila</string>

@@ -253,7 +253,6 @@
   <string name="menu_message_reply">उत्तर</string>
   <string name="menu_delete">हटाउनु</string>
   <string name="pref_darkTheme_title">अन्धकार विषय</string>
-  <string name="pref_darkTheme_summary">प्रणाली व्यवहार प्रयोग गर्नुको सट्टा सधैं डार्क थिम सक्षम गर्नुहोस्</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">वार्तालाप</string>
   <string name="navigation_item_contact_request">निमन्त्रणाहरू</string>

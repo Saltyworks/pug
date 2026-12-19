@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Fortryd svar</string>
   <string name="menu_delete">Slet</string>
   <string name="pref_darkTheme_title">Mørk tema</string>
-  <string name="pref_darkTheme_summary">Hav altid mørk tema aktiveret i stedet for at bruge system-indstilligen</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Samtaler</string>
   <string name="navigation_item_contact_request">Invitationer</string>

@@ -255,7 +255,6 @@
   <string name="menu_message_reply">Respòsta</string>
   <string name="menu_delete">Suprimir</string>
   <string name="pref_darkTheme_title">Tematica escura</string>
-  <string name="pref_darkTheme_summary">Abilitar sempre lo tèma foncumental al luòc d\'utilizar lo comportament del sistèma</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Discutidas</string>
   <string name="navigation_item_contact_request">Invitacions</string>

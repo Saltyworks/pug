@@ -276,7 +276,6 @@
   <string name="menu_message_reply">Odgovori</string>
   <string name="menu_delete">Izbriši</string>
   <string name="pref_darkTheme_title">Tamna tema</string>
-  <string name="pref_darkTheme_summary">Uvijek uključite tamnu temu umjesto korištenja sustava ponašanja</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Razgovori</string>
   <string name="navigation_item_contact_request">Pozivi</string>

@@ -273,7 +273,6 @@
   <string name="menu_message_reply">Erantzun</string>
   <string name="menu_delete">Ezabatu</string>
   <string name="pref_darkTheme_title">Gai iluna</string>
-  <string name="pref_darkTheme_summary">Gaitu beti gai iluna sistemaren portaerari jarraitu ordez</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Elkarrizketak</string>
   <string name="navigation_item_contact_request">Gonbidapenak</string>

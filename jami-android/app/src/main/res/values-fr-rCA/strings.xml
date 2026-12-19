@@ -390,7 +390,6 @@
   <string name="menu_message_cancel_reply">Annuler la réponse</string>
   <string name="menu_delete">Supprimer</string>
   <string name="pref_darkTheme_title">Thème sombre</string>
-  <string name="pref_darkTheme_summary">Toujours activer le thème sombre plutôt que d\'utiliser les paramètres du système</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversations</string>
   <string name="navigation_item_contact_request">Invitations</string>

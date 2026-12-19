@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Antwoord annuleren</string>
   <string name="menu_delete">Verwijderen</string>
   <string name="pref_darkTheme_title">Donker thema</string>
-  <string name="pref_darkTheme_summary">Donker thema altijd gebruiken in plaats van systeemgedrag volgen</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Gesprekken</string>
   <string name="navigation_item_contact_request">Uitnodigingen</string>

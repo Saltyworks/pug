@@ -453,7 +453,6 @@
   <string name="menu_message_cancel_reply">Antwort abbrechen</string>
   <string name="menu_delete">Löschen</string>
   <string name="pref_darkTheme_title">Dunkles Design</string>
-  <string name="pref_darkTheme_summary">Dunklen Modus immer aktivieren, anstatt das Systemverhalten zu verwenden.</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Unterhaltungen</string>
   <string name="navigation_item_contact_request">Einladungen</string>

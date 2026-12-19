@@ -627,8 +627,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="menu_message_reply">Reply</string>
     <string name="menu_message_cancel_reply">Cancel reply</string>
     <string name="menu_delete">Delete</string>
-    <string name="pref_darkTheme_title">Dark theme</string>
-    <string name="pref_darkTheme_summary">Always enable dark theme instead of using system behavior</string>
+    <string name="pref_darkTheme_title">Dark mode</string>
+    <string name="pref_darkTheme_summary">On by default. Turn it off to use light mode.</string>
 
     <!-- Bottom Navigation -->
     <string name="navigation_item_conversation">Conversations</string>

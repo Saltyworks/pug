@@ -310,7 +310,6 @@
   <string name="menu_message_reply">Atsakyti</string>
   <string name="menu_delete">Ištrinti</string>
   <string name="pref_darkTheme_title">Tamsus apipavidalinimas</string>
-  <string name="pref_darkTheme_summary">Vietoj sistemos elgsenos, visada naudoti tamsų apipavidalinimą</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Pokalbiai</string>
   <string name="navigation_item_contact_request">Pakvietimai</string>

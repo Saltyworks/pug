@@ -388,7 +388,6 @@
   <string name="menu_message_cancel_reply">Avbryt svar</string>
   <string name="menu_delete">Ta bort</string>
   <string name="pref_darkTheme_title">Dimt tema</string>
-  <string name="pref_darkTheme_summary">Alltid aktivera mørk tema i staden for å bruke systemadferd</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Samtalar</string>
   <string name="navigation_item_contact_request">Invitasjonar</string>

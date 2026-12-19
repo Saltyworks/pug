@@ -253,7 +253,6 @@
   <string name="menu_message_reply">Хариулт</string>
   <string name="menu_delete">Хасах</string>
   <string name="pref_darkTheme_title">Төмөр сэдэв</string>
-  <string name="pref_darkTheme_summary">Системийн зан үйл хэрэглэхээс илүү үргэлж хар сэдэвт ашиглах</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Хэлэлцүүлэг</string>
   <string name="navigation_item_contact_request">Нэрлэг</string>

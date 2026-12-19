@@ -273,7 +273,6 @@
   <string name="menu_message_reply">ಉತ್ತರ</string>
   <string name="menu_delete">ಅಳಿಸು</string>
   <string name="pref_darkTheme_title">ಡಾರ್ಕ್ ಥೀಮ್</string>
-  <string name="pref_darkTheme_summary">ಯಾವಾಗಲೂ ವ್ಯವಸ್ಥೆಯ ವರ್ತನೆಯನ್ನು ಬಳಸುವ ಬದಲು ಡಾರ್ಕ್ ಥೀಮ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">ಸಂಭಾಷಣೆ</string>
   <string name="navigation_item_contact_request">ಆಹ್ವಾನಗಳು</string>

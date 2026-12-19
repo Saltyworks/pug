@@ -273,7 +273,6 @@
   <string name="menu_message_reply">উত্তর</string>
   <string name="menu_delete">মুছে ফেলুন</string>
   <string name="pref_darkTheme_title">অন্ধকার থিম</string>
-  <string name="pref_darkTheme_summary">সিস্টেমের আচরণ ব্যবহার করার পরিবর্তে সবসময় অন্ধকার থিম সক্ষম করুন</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">কথোপকথন</string>
   <string name="navigation_item_contact_request">আমন্ত্রণ</string>

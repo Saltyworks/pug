@@ -217,7 +217,6 @@
   <string name="menu_message_reply">ਜਵਾਬ ਦਿਓ</string>
   <string name="menu_delete">ਮਿਟਾਓ</string>
   <string name="pref_darkTheme_title">ਕਾਲਾ ਥੀਮ</string>
-  <string name="pref_darkTheme_summary">ਸਿਸਟਮ ਦੀ ਮਰਜ਼ੀ ਦੀ ਬਜਾਏ ਹਮੇਸ਼ਾ ਕਾਲਾ ਥੀਮ ਚਾਲੂ ਕਰੋ</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">ਗੱਲਾਂਬਾਤਾਂ</string>
   <string name="navigation_item_contact_request">ਸੱਦੇ</string>

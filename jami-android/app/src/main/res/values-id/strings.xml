@@ -273,7 +273,6 @@
   <string name="menu_message_reply">Balas</string>
   <string name="menu_delete">Hapus</string>
   <string name="pref_darkTheme_title">Tema gelap</string>
-  <string name="pref_darkTheme_summary">Selalu aktifkan tema gelap daripada menggunakan bawaan sistem</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Obrolan</string>
   <string name="navigation_item_contact_request">Undangan</string>

@@ -253,7 +253,6 @@
   <string name="menu_message_reply">జవాబు</string>
   <string name="menu_delete">తొలగించు</string>
   <string name="pref_darkTheme_title">చీకటి థీమ్</string>
-  <string name="pref_darkTheme_summary">ఎల్లప్పుడూ వ్యవస్థ ప్రవర్తన ఉపయోగించి బదులుగా డార్క్ థీమ్ ప్రారంభించండి</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">సంభాషణలు</string>
   <string name="navigation_item_contact_request">ఆహ్వానాలు</string>

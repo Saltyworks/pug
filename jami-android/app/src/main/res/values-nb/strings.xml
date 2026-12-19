@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Avbryt svar</string>
   <string name="menu_delete">Slett</string>
   <string name="pref_darkTheme_title">Mørkt tema</string>
-  <string name="pref_darkTheme_summary">Aktiver alltid mørkt tema i stedet for å bruke systematferd</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Samtaler</string>
   <string name="navigation_item_contact_request">Invitasjoner</string>

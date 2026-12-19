@@ -274,7 +274,6 @@
   <string name="menu_message_reply">பதில்</string>
   <string name="menu_delete">நீக்கவும்</string>
   <string name="pref_darkTheme_title">இருண்ட தீம்</string>
-  <string name="pref_darkTheme_summary">எப்போதும் அமைப்பு நடத்தை பயன்படுத்தி பதிலாக இருண்ட தீம் செயல்படுத்த</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">உரையாடல்கள்</string>
   <string name="navigation_item_contact_request">அழைப்பிதழ்கள்</string>

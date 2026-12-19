@@ -400,7 +400,6 @@
   <string name="menu_message_cancel_reply">Anulează răspunsul</string>
   <string name="menu_delete">Șterge</string>
   <string name="pref_darkTheme_title">Fond negru</string>
-  <string name="pref_darkTheme_summary">Activează mereu fondul negru în loc să folosești fondul sistemului</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversații</string>
   <string name="navigation_item_contact_request">Invitații</string>

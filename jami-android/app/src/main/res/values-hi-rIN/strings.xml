@@ -297,7 +297,6 @@
   <string name="menu_message_reply">जवाब दे</string>
   <string name="menu_delete">हटाएँ</string>
   <string name="pref_darkTheme_title">अंधेरी विषय</string>
-  <string name="pref_darkTheme_summary">हमेशा सिस्टम व्यवहार का उपयोग करने के बजाय अंधेरे विषय सक्षम करें</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">वार्तालाप</string>
   <string name="navigation_item_contact_request">आमंत्रण</string>

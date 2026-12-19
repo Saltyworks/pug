@@ -273,7 +273,6 @@
   <string name="menu_message_reply">Жауап беру</string>
   <string name="menu_delete">Өшіру</string>
   <string name="pref_darkTheme_title">Қараңғы тақырып</string>
-  <string name="pref_darkTheme_summary">Жүйелік мінез-құлықты қолданудың орнына әрдайым қараңғы тақырыпты қосу</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Әңгіме</string>
   <string name="navigation_item_contact_request">Шақырулар</string>

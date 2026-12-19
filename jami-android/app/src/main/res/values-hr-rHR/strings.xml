@@ -157,7 +157,6 @@
   <string name="menu_message_delete">Izbrišite poruku</string>
   <string name="menu_message_reply">Odgovori</string>
   <string name="pref_darkTheme_title">Tamna tema</string>
-  <string name="pref_darkTheme_summary">Uvijek uključite tamnu temu umjesto korištenja sustava ponašanja</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_contact_request">Pozivi</string>
   <string name="search_results_public_directory">U skladu s člankom 1.</string>

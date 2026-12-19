@@ -316,7 +316,6 @@
   <string name="menu_message_reply">Respuesta</string>
   <string name="menu_delete">Esborrar</string>
   <string name="pref_darkTheme_title">El tema escuru</string>
-  <string name="pref_darkTheme_summary">El tema escuru ye siempre activáu en llugar d\'usar comportamientu del sistema</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversaciones</string>
   <string name="navigation_item_contact_request">Les invitaciones</string>

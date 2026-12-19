@@ -253,7 +253,6 @@
   <string name="menu_message_reply">उत्तर</string>
   <string name="menu_delete">हटवा</string>
   <string name="pref_darkTheme_title">अंधारमय विषय</string>
-  <string name="pref_darkTheme_summary">नेहमी सिस्टम वर्तन वापरण्याऐवजी गडद थीम सक्षम करा</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">चर्चा</string>
   <string name="navigation_item_contact_request">आमंत्रणे</string>

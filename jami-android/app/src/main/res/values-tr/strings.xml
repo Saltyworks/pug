@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Yanıtlamayı iptal et</string>
   <string name="menu_delete">Sil</string>
   <string name="pref_darkTheme_title">Koyu tema</string>
-  <string name="pref_darkTheme_summary">Sistem davranışını kullanmak yerine her zaman koyu temayı etkinleştir</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Görüşmeler</string>
   <string name="navigation_item_contact_request">Davetiyeler</string>

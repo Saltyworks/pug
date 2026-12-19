@@ -391,7 +391,6 @@
   <string name="menu_message_cancel_reply">Скасувати відповідь</string>
   <string name="menu_delete">Видалити</string>
   <string name="pref_darkTheme_title">Темна тема</string>
-  <string name="pref_darkTheme_summary">Завжди використовувати темну тему замість теми за замовчуванням</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Групові чати</string>
   <string name="navigation_item_contact_request">Запрошення</string>

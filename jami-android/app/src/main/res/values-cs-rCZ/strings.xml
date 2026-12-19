@@ -391,7 +391,6 @@
   <string name="menu_message_cancel_reply">Zrušit odpověď</string>
   <string name="menu_delete">Odstranit</string>
   <string name="pref_darkTheme_title">Tmavý motiv</string>
-  <string name="pref_darkTheme_summary">Vždy povolit tmavý motiv namísto použití systémového nastavení</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konverzace</string>
   <string name="navigation_item_contact_request">Pozvání</string>

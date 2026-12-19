@@ -253,7 +253,6 @@
   <string name="menu_message_reply">જવાબ</string>
   <string name="menu_delete">કાઢી નાખો</string>
   <string name="pref_darkTheme_title">શ્યામ થીમ</string>
-  <string name="pref_darkTheme_summary">હંમેશા સિસ્ટમ વર્તન ઉપયોગ કરવાને બદલે શ્યામ થીમ સક્ષમ કરો</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">વાતચીત</string>
   <string name="navigation_item_contact_request">આમંત્રણો</string>

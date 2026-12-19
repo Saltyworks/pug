@@ -288,7 +288,6 @@
   <string name="menu_message_reply">Απάντηση</string>
   <string name="menu_delete">Διαγραφή</string>
   <string name="pref_darkTheme_title">Σκούρο θέμα</string>
-  <string name="pref_darkTheme_summary">Κράτησε πάντα ενεργοποιημένο το σκούρο θέμα αντί αυτό του συστήματος</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Συνομιλίες</string>
   <string name="navigation_item_contact_request">Προσκλήσεις</string>

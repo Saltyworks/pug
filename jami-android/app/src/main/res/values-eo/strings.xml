@@ -255,7 +255,6 @@
   <string name="menu_message_reply">Respondo</string>
   <string name="menu_delete">Forigi</string>
   <string name="pref_darkTheme_title">Malhela temo</string>
-  <string name="pref_darkTheme_summary">Ĉiam ebligi malhela temo anstataŭ uzi sistemo konduto</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konversacioj</string>
   <string name="navigation_item_contact_request">Invitoj</string>

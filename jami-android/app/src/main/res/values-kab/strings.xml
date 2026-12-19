@@ -385,7 +385,6 @@
   <string name="menu_message_cancel_reply">Sefsex tiririt</string>
   <string name="menu_delete">Kkes</string>
   <string name="pref_darkTheme_title">Asentel aberkan</string>
-  <string name="pref_darkTheme_summary">Rmed yal tikelt asentel aberkan deg umḍiq n useqdec n tikli n unagraw</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Idiwenniten</string>
   <string name="navigation_item_contact_request">Tinubga</string>

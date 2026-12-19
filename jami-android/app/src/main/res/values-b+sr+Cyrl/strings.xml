@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Откажи одговор</string>
   <string name="menu_delete">Избриши</string>
   <string name="pref_darkTheme_title">Тамна тема</string>
-  <string name="pref_darkTheme_summary">Увек омогућите тамну тему уместо да користите подешавање система</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Разговори</string>
   <string name="navigation_item_contact_request">Позивнице</string>

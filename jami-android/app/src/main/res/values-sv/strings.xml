@@ -393,7 +393,6 @@
   <string name="menu_message_cancel_reply">Avbryt svar</string>
   <string name="menu_delete">Ta bort</string>
   <string name="pref_darkTheme_title">Mörkt tema</string>
-  <string name="pref_darkTheme_summary">Använd mörkt läge istället för systemets inställningar. </string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konversationer</string>
   <string name="navigation_item_contact_request">Inbjudningar</string>

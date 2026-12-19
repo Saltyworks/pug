@@ -275,7 +275,6 @@
   <string name="menu_message_reply">Отговор</string>
   <string name="menu_delete">Изтриване</string>
   <string name="pref_darkTheme_title">Тъмна тема</string>
-  <string name="pref_darkTheme_summary">Винаги включете тъмна тема вместо да използвате поведение на системата</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Разговори</string>
   <string name="navigation_item_contact_request">Покани</string>

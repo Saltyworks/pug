@@ -253,7 +253,6 @@
   <string name="menu_message_reply">جاواب</string>
   <string name="menu_delete">حذف</string>
   <string name="pref_darkTheme_title">قارانليق موضوعو</string>
-  <string name="pref_darkTheme_summary">همیشه سیستئم رفتارینی ایستیفاده ائتمه یه عوضنده قارانلیق موضوعونو فعال ائدیر</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">دانیشیقلار</string>
   <string name="navigation_item_contact_request">دعوتلر</string>

@@ -305,7 +305,6 @@ contact@jami.net.</string>
   <string name="menu_message_cancel_reply">لغو پاسخ</string>
   <string name="menu_delete">حذف</string>
   <string name="pref_darkTheme_title">زمینه تاریک</string>
-  <string name="pref_darkTheme_summary">همیشه زمینه تاریک را به جای استفاده از حالت سیستم فعال کن</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">گفتگو‌ها</string>
   <string name="navigation_item_contact_request">دعوت ها</string>

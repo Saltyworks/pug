@@ -389,7 +389,6 @@
   <string name="menu_message_cancel_reply">Cancelar a resposta</string>
   <string name="menu_delete">Eliminar</string>
   <string name="pref_darkTheme_title">Decorado escuro</string>
-  <string name="pref_darkTheme_summary">Activar sempre o decorado escuro no lugar de utilizar preferencias do sistema</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversas</string>
   <string name="navigation_item_contact_request">Convites</string>
