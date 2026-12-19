@@ -982,6 +982,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         <item quantity="one">%d comment</item>
         <item quantity="other">%d comments</item>
     </plurals>
+    <!-- Pug home -->
+    <string name="pug_new_conversation">Start a conversation</string>
+    <string name="pug_new_message">New message</string>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>

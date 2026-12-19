@@ -57,15 +57,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/padding_small"
-                android:backgroundTint="@color/searchbar_color"
-                android:hint="@string/searchbar_hint"
+                android:backgroundTint="@android:color/transparent"
+                android:hint="@string/app_name"
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                android:textColorHint="?attr/colorOnSurface"
                 app:autoShowKeyboard="true"
                 app:navigationContentDescription="@string/searchbar_navigation_account"
                 app:navigationIcon="@android:color/transparent" />
 
             <include
                 android:id="@+id/conversation_filter_bar"
-                layout="@layout/view_conversation_filters" />
+                layout="@layout/view_conversation_filters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
 
             <!-- Donation card -->
             <include

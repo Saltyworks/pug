@@ -98,36 +98,38 @@ dismiss_dialogs()
 shot("06-home-conversations")
 
 tap(rid="new_swarm_fab")
-time.sleep(3)
-shot("07-new-conversation")
-adb("shell", "input", "keyevent", "KEYCODE_BACK")
 time.sleep(2)
-adb("shell", "input", "keyevent", "KEYCODE_BACK")
-time.sleep(2)
+shot("07-plus-menu")
+if tap(rid="new_message", wait=5):
+    shot("08-new-message-search")
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(2)
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    time.sleep(2)
 
 p = find(text="More options")
 if p:
     adb("shell", "input", "tap", str(p[0]), str(p[1]))
-    shot("08-menu")
+    shot("09-menu")
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
     time.sleep(2)
 
 # A group with only yourself opens an empty chat.
 tap(rid="new_swarm_fab")
-if tap(rid="new_swarm", wait=8):
-    shot("09-new-group")
+if tap(rid="new_group", wait=8):
+    shot("10-new-group")
     for label in ("Create", "Next", "Done"):
         if tap(text=label, wait=4):
             time.sleep(4)
-    shot("10-chat")
+    shot("11-chat")
     if tap(rid="msg_input_txt", wait=5) or tap(text="Write", wait=3):
         adb("shell", "input", "text", "Hello%sfrom%sPug")
         tap(rid="msg_send", wait=5)
         time.sleep(3)
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        shot("11-chat-message")
+        shot("12-chat-message")
 
 adb("shell", "input", "keyevent", "KEYCODE_HOME")
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 time.sleep(4)
-shot("12-home-after")
+shot("13-home-after")

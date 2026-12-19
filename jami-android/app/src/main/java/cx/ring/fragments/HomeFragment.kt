@@ -51,6 +51,8 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.AppBarLayout.Behavior.DragCallback
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
+import cx.ring.databinding.DialogNewConversationBinding
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import cx.ring.account.AccountWizardActivity
 import cx.ring.adapters.SmartListAdapter
 import cx.ring.client.AccountAdapter
@@ -227,6 +229,8 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
                 R.id.menu_about -> (activity as? HomeActivity)?.goToAbout()
 
                 R.id.menu_check_update -> PugUpdater.checkNow(requireActivity())
+
+                R.id.menu_search -> expandSearchActionView()
             }
             true
         }
@@ -300,7 +304,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         }
 
         // Setup floating button.
-        newSwarmFab.setOnClickListener { expandSearchActionView() }
+        newSwarmFab.setOnClickListener { showNewConversationSheet() }
 
         // Setup donation card
         donationCard.donationCard.visibility = View.GONE
@@ -809,6 +813,20 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         ).show(parentFragmentManager, QRCodeFragment.TAG)
 
         collapseSearchActionView()
+    }
+
+    /** The round "+" button opens a sheet listing the ways to start a conversation. */
+    private fun showNewConversationSheet() {
+        val context = context ?: return
+        val dialog = BottomSheetDialog(context)
+        val sheet = DialogNewConversationBinding.inflate(layoutInflater)
+        sheet.newMessage.setOnClickListener { dialog.dismiss(); expandSearchActionView() }
+        sheet.newGroup.setOnClickListener { dialog.dismiss(); startNewSwarm() }
+        sheet.scanQr.setOnClickListener { dialog.dismiss(); goToQRFragment() }
+        sheet.newFeed.isVisible = mBinding?.newFeed?.isVisible == true
+        sheet.newFeed.setOnClickListener { dialog.dismiss(); startNewFeed() }
+        dialog.setContentView(sheet.root)
+        dialog.show()
     }
 
     private fun startNewSwarm() {

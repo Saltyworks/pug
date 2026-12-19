@@ -71,6 +71,7 @@
                 android:drawableRight="@drawable/baseline_arrow_forward_black_18"/>
 
             <com.google.android.material.button.MaterialButton
+                android:visibility="gone"
                 android:id="@+id/account_connect_server"
                 style="@style/ButtonOutLined"
                 android:layout_width="@dimen/wizard_button_width"
@@ -83,6 +84,7 @@
                 android:drawableRight="@drawable/baseline_arrow_forward_black_18"/>
 
             <com.google.android.material.button.MaterialButton
+                android:visibility="gone"
                 android:id="@+id/sip_add_account"
                 style="@style/ButtonOutLined"
                 android:layout_width="@dimen/wizard_button_width"
