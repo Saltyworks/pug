@@ -1,0 +1,49 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag of the APK to show
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --output "$RUNNER_TEMP/pug.apk"
+
+      - name: Run Pug in an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 .github/scripts/ui_tour.py "$RUNNER_TEMP/pug.apk" "$RUNNER_TEMP/shots"
+
+      - name: Save screenshots to the ui-screenshots branch
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/shots"
+          git init -q -b ui-screenshots
+          git add .
+          git -c user.name=Saltyworks -c user.email=57820356+Saltyworks@users.noreply.github.com commit -qm "Screenshots of ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-screenshots
