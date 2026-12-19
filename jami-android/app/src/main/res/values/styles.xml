@@ -643,6 +643,13 @@
         <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
+    <style name="TextAppearance.Pug.HomeTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+
     <style name="PugSheetRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">56dp</item>
