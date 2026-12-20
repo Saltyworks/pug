@@ -205,4 +205,7 @@
     <string name="pug_folder_new">Новая папка</string>
     <string name="pug_folder_delete">Удалить папку</string>
     <string name="pug_folder_name">Название папки</string>
+    <string name="pug_link_preview_title">Превью ссылок и плеер YouTube</string>
+    <string name="pug_link_preview_summary">Показывает заголовок и картинку для ссылок и воспроизводит видео YouTube в чате по нажатию. Сайт может увидеть ваш IP-адрес.</string>
+    <string name="pug_transfer_paused">Пауза. Нажмите на файл ещё раз, чтобы продолжить.</string>
 </resources>

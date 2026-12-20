@@ -1502,7 +1502,14 @@ class ConversationAdapter(
                         viewHolder.progress?.max = (file.totalSize / 1024).toInt()
                         viewHolder.progress?.setProgress((file.bytesProgress / 1024).toInt(), true)
                         viewHolder.progress?.show()
-                        viewHolder.mFileInfoLayout?.setOnClickListener(null)
+                        // Tap to pause; tapping again later resumes the peer-to-peer download.
+                        viewHolder.mFileInfoLayout?.setOnClickListener {
+                            val conv = file.conversation as? net.jami.model.Conversation
+                            if (file.isIncoming && conv != null) {
+                                presenter.conversationFacade.cancelFileTransfer(conv.accountId, conv.uri, file.messageId, file.fileId)
+                                android.widget.Toast.makeText(context, R.string.pug_transfer_paused, android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     }
 
                     else -> {
@@ -1757,9 +1764,12 @@ class ConversationAdapter(
                         val linkPreviewLayout = viewHolder.mAnswerLayout ?: return@subscribe
                         Log.w(TAG, "got preview $data")
                         val image = viewHolder.mImage ?: return@subscribe
-                        if (data.imageUrl.isNotEmpty()) {
+                        val pugVideo = cx.ring.utils.PugYouTube.videoId(data.baseUrl) ?: cx.ring.utils.PugYouTube.videoId(message.toString())
+                        image.foreground = if (pugVideo != null) androidx.core.content.ContextCompat.getDrawable(context, R.drawable.pug_play_overlay) else null
+                        val pugImageUrl = data.imageUrl.ifEmpty { pugVideo?.let { cx.ring.utils.PugYouTube.thumbnail(it) } ?: "" }
+                        if (pugImageUrl.isNotEmpty()) {
                             Glide.with(context)
-                                .load(data.imageUrl)
+                                .load(pugImageUrl)
                                 .diskCacheStrategy(DiskCacheStrategy.AUTOMATIC)
                                 .centerCrop()
                                 .into(image)
@@ -1782,6 +1792,10 @@ class ConversationAdapter(
                         val url = data.baseUrl.toUri()
                         viewHolder.mPreviewDomain?.text = url.host
                         linkPreviewLayout.setOnClickListener {
+                            if (pugVideo != null) {
+                                cx.ring.utils.PugYouTube.play(context, data.baseUrl.ifEmpty { url.toString() })
+                                return@setOnClickListener
+                            }
                             try {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, url))
                             } catch (_: Exception) {

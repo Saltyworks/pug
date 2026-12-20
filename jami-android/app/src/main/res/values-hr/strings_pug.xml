@@ -198,4 +198,7 @@
     <string name="pug_folder_new">Nova mapa</string>
     <string name="pug_folder_delete">Izbriši mapu</string>
     <string name="pug_folder_name">Naziv mape</string>
+    <string name="pug_link_preview_title">Pregledi poveznica i YouTube reproduktor</string>
+    <string name="pug_link_preview_summary">Prikazuje naslov i sliku za poveznice i reproducira YouTube videozapise u razgovoru kad ih dodirneš. Web-stranica može vidjeti tvoju IP adresu.</string>
+    <string name="pug_transfer_paused">Pauzirano. Dodirni datoteku ponovno za nastavak.</string>
 </resources>

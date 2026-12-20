@@ -191,4 +191,7 @@
     <string name="pug_folder_new">Нова папка</string>
     <string name="pug_folder_delete">Избриши папка</string>
     <string name="pug_folder_name">Име на папката</string>
+    <string name="pug_link_preview_title">Прегледи на линкови и YouTube плеер</string>
+    <string name="pug_link_preview_summary">Прикажува наслов и слика за линковите и пушта YouTube видеа во разговорот кога ќе ги допреш. Страницата може да ја види твојата IP адреса.</string>
+    <string name="pug_transfer_paused">Паузирано. Допри ја датотеката повторно за продолжување.</string>
 </resources>

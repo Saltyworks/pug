@@ -169,10 +169,24 @@ object LinkPreview {
         }
     }
 
+    /** YouTube pages can show a consent screen instead of the video, so ask YouTube's oEmbed instead. */
+    private fun loadYouTube(url: String, id: String): Single<PreviewData> = Single.fromCallable {
+        val api = "https://www.youtube.com/oembed?format=json&url=" + java.net.URLEncoder.encode("https://www.youtube.com/watch?v=$id", "UTF-8")
+        val json = try {
+            org.json.JSONObject(Jsoup.connect(api).ignoreContentType(true).userAgent("Mozilla").execute().body())
+        } catch (e: Exception) { org.json.JSONObject() }
+        PreviewData(
+            json.optString("title").ifEmpty { "YouTube" },
+            json.optString("author_name"),
+            json.optString("thumbnail_url").ifEmpty { cx.ring.utils.PugYouTube.thumbnail(id) },
+            url)
+    }
+
     fun load(url: String): Maybe<PreviewData> {
         getCachedPreview(url)?.let { return Maybe.just(it) }
-        return loadUrl(url)
-            .map { doc -> PreviewData(getTile(doc), getDescription(doc), getImage(doc), url) }
+        val youTubeId = cx.ring.utils.PugYouTube.videoId(url)
+        return (if (youTubeId != null) loadYouTube(url, youTubeId) else loadUrl(url)
+            .map { doc -> PreviewData(getTile(doc), getDescription(doc), getImage(doc), url) })
             .filter { preview -> preview.isNotEmpty() }
             .doOnSuccess { preview ->
                 putCachedPreview(url, preview)
