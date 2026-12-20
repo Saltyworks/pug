@@ -104,8 +104,11 @@ object PugCallBar {
                 start()
             })
             setOnClickListener {
+                // Take the bar away at once, so the tap feels instant.
+                hide(app)
                 try {
-                    app.getSystemService(ActivityManager::class.java)?.moveTaskToFront(taskId, 0)
+                    app.getSystemService(ActivityManager::class.java)?.moveTaskToFront(
+                        taskId, ActivityManager.MOVE_TASK_NO_USER_ACTION)
                 } catch (e: Exception) {
                     Log.w(TAG, "Unable to return to the call", e)
                 }
