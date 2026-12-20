@@ -36,6 +36,9 @@ class WordGameTest {
 
     @Test
     fun dictionariesLoad() {
+        // Units and abbreviations without a vowel are not words; vocalic-r words are.
+        dict("hr")?.let { d -> val l = WordLanguage.CROATIAN
+            assertFalse(d.contains(l.encode("kg")!!)); assertTrue(d.contains(l.encode("krv")!!)) }
         val words = mapOf("en" to "house", "hr" to "kuća", "bs" to "hiljada", "sr" to "кућа", "ru" to "дом", "mk" to "куќа")
         for ((code, w) in words) {
             val d = dict(code) ?: continue
@@ -78,7 +81,7 @@ class WordGameTest {
         assertTrue(g.scores[1] > 0)
         if (d != null) {
             val bad = force(g, 9, 7, false, "qxz")
-            assertFalse(g.tryMove(bad))
+            assertEquals(PlayCheck.Error.UNKNOWN_WORD, g.check(WordGame.parsePlacements(bad.substring(1))!!).error)
         }
     }
 

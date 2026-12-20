@@ -31,6 +31,9 @@ data class PlayCheck(
  * The whole state of one game of Pug Words. Both phones build it from the same seed and the
  * same moves, so they always agree on the bag, the racks and the scores.
  *
+ * The screen checks words with [check] before a play is sent; [tryMove] then checks only
+ * the placing rules.
+ *
  * Move text: "p" pass, "x" + rack letters to swap ("x3.17.b", b = blank), or "w" + placements
  * "row.col.letter" joined by "," with a trailing "b" on blanks ("w7.7.4,7.8.0b").
  */
@@ -74,8 +77,11 @@ class WordGame(val language: WordLanguage, seed: Long, private val dictionary: W
 
     fun value(tile: Tile) = if (tile.blank) 0 else language.values[tile.letter]
 
-    /** Checks a play for the player to move, without changing anything. */
-    fun check(placements: List<Placement>, seat: Int = seatToMove): PlayCheck {
+    /**
+     * Checks a play for the player to move, without changing anything. [useDictionary] false
+     * skips the word list and checks only the placing rules.
+     */
+    fun check(placements: List<Placement>, seat: Int = seatToMove, useDictionary: Boolean = true): PlayCheck {
         if (placements.isEmpty()) return PlayCheck(PlayCheck.Error.NOTHING_PLACED)
         // Tiles must come from the rack.
         val rack = racks[seat].toMutableList()
@@ -153,7 +159,7 @@ class WordGame(val language: WordLanguage, seed: Long, private val dictionary: W
         var score = words.sumOf { it.second }
         if (placements.size == RACK) score += BINGO
         val names = words.map { language.decode(it.first) }
-        val bad = if (dictionary == null) emptyList() else words.filter { !dictionary.contains(it.first) }.map { language.decode(it.first) }
+        val bad = if (dictionary == null || !useDictionary) emptyList() else words.filter { !dictionary.contains(it.first) }.map { language.decode(it.first) }
         if (bad.isNotEmpty()) return PlayCheck(PlayCheck.Error.UNKNOWN_WORD, score, names, bad)
         return PlayCheck(null, score, names)
     }
@@ -189,7 +195,9 @@ class WordGame(val language: WordLanguage, seed: Long, private val dictionary: W
             }
             'w' -> {
                 val placements = parsePlacements(move.substring(1)) ?: return false
-                val result = check(placements, seat)
+                // Words were checked on the phone that played them. Replaying doesn't check them
+                // again, so a game goes on the same way after either player gets a newer word list.
+                val result = check(placements, seat, useDictionary = false)
                 if (!result.ok) return false
                 val rack = racks[seat]
                 for (p in placements) {
