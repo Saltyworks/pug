@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug Words -->
+<resources>
+    <string name="pugwords_back">Назад</string>
+    <string name="pugwords_more">Ещё</string>
+    <string name="pugwords_lang_en">английский</string>
+    <string name="pugwords_lang_hr">хорватский</string>
+    <string name="pugwords_lang_sr">сербский (кириллица)</string>
+    <string name="pugwords_lang_ru">русский</string>
+    <string name="pugwords_lang_bs">боснийский</string>
+    <string name="pugwords_lang_mk">македонский</string>
+    <string name="pugwords_shuffle">Перемешать</string>
+    <string name="pugwords_recall">Вернуть</string>
+    <string name="pugwords_swap">Обменять</string>
+    <string name="pugwords_pass">Пропустить</string>
+    <string name="pugwords_play">Сыграть</string>
+    <string name="pugwords_play_points">Сыграть · %1$d</string>
+    <string name="pugwords_loading">Загрузка игры…</string>
+    <string name="pugwords_score_line">%1$s  %2$d</string>
+    <string name="pugwords_you">Вы</string>
+    <string name="pugwords_your_turn_bag">Ваш ход · в мешке %1$d фишек</string>
+    <string name="pugwords_their_turn_bag">Ходит %1$s · в мешке %2$d фишек</string>
+    <string name="pugwords_hint_start">Перетащите фишки на поле. Первое слово должно закрыть лапку.</string>
+    <string name="pugwords_will_score">%1$s · %2$d очков</string>
+    <string name="pugwords_not_word">Нет в словаре: %1$s</string>
+    <string name="pugwords_err_line">Фишки должны стоять в одной строке или одном столбце.</string>
+    <string name="pugwords_err_gap">В слове не должно быть пропусков.</string>
+    <string name="pugwords_err_connect">Слово должно касаться фишек, которые уже на поле.</string>
+    <string name="pugwords_err_start">Первое слово должно закрыть лапку в центре.</string>
+    <string name="pugwords_err_short">В слове должно быть хотя бы две буквы.</string>
+    <string name="pugwords_last_play">%1$s: %2$s, %3$d</string>
+    <string name="pugwords_last_swap">%1$s: обмен фишек</string>
+    <string name="pugwords_last_pass">%1$s: пропуск хода</string>
+    <string name="pugwords_pass_title">Пропустить ход?</string>
+    <string name="pugwords_pass_message">Шесть ходов подряд без очков завершают игру.</string>
+    <string name="pugwords_blank">Пустышка</string>
+    <string name="pugwords_swap_title">Выберите фишки для обмена</string>
+    <string name="pugwords_blank_title">Выберите букву для пустышки</string>
+    <string name="pugwords_moves">Ходы</string>
+    <string name="pugwords_rules">Правила</string>
+    <string name="pugwords_resign">Сдаться</string>
+    <string name="pugwords_resign_title">Сдаться в этой игре?</string>
+    <string name="pugwords_no_moves">Ходов пока нет.</string>
+    <string name="pugwords_rules_text">Составляйте слова по горизонтали или вертикали, как в кроссворде. На каждой фишке указаны очки. Цветные клетки их умножают: L×2 и L×3 — букву, W×2 и W×3 — всё слово. Они действуют только в тот ход, когда на них поставили фишку. Если за ход выложить все 7 фишек, вы получите ещё %1$d очков. Пустышка может быть любой буквой и стоит 0.
+
+Фишки можно обменять, пока в мешке их 7 или больше, или пропустить ход. Игра заканчивается, когда кто-то выкладывает последнюю фишку при пустом мешке, или после шести ходов подряд без очков. Оставшиеся фишки вычитаются у владельца.
+
+Буква Ё считается как Е.</string>
+    <string name="pugwords_won">Вы выиграли %1$d : %2$d</string>
+    <string name="pugwords_lost">Вы проиграли %1$d : %2$d</string>
+    <string name="pugwords_tie">Ничья, %1$d : %2$d</string>
+    <string name="pugwords_they_resigned">%1$s сдаётся. Вы победили!</string>
+    <string name="pugwords_you_resigned">Вы сдались.</string>
+    <string name="pugwords_invite_title">Сыграть в Pug Words</string>
+    <string name="pugwords_pick_language">Язык словаря</string>
+    <string name="pugwords_msg_invite">🔤 Сыграем в Pug Words (%1$s)?</string>
+    <string name="pugwords_msg_accept">🔤 Pug Words: играем!</string>
+    <string name="pugwords_msg_decline">🔤 Pug Words: не сейчас</string>
+    <string name="pugwords_msg_play">🔤 Pug Words: %1$s, %2$d очков. Ваш ход!</string>
+    <string name="pugwords_msg_swap">🔤 Pug Words: обменял(а) фишки. Ваш ход!</string>
+    <string name="pugwords_msg_pass">🔤 Pug Words: пропускаю ход. Ваш ход!</string>
+    <string name="pugwords_msg_resign">🔤 Pug Words: сдаюсь</string>
+    <string name="pugwords_msg_end">🔤 Pug Words: игра окончена, %1$d : %2$d</string>
+    <string name="pugwords_licences">Словари</string>
+    <string name="pugwords_your_turn_notif">Ваш ход в Pug Words</string>
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug Words -->
+<resources>
+    <string name="pugwords_name" translatable="false">Pug Words</string>
+    <string name="pugwords_back">Back</string>
+    <string name="pugwords_more">More</string>
+    <string name="pugwords_lang_en">English</string>
+    <string name="pugwords_lang_hr">Croatian</string>
+    <string name="pugwords_lang_sr">Serbian (Cyrillic)</string>
+    <string name="pugwords_lang_ru">Russian</string>
+    <string name="pugwords_lang_bs">Bosnian</string>
+    <string name="pugwords_lang_mk">Macedonian</string>
+    <string name="pugwords_shuffle">Shuffle</string>
+    <string name="pugwords_recall">Recall</string>
+    <string name="pugwords_swap">Swap</string>
+    <string name="pugwords_pass">Pass</string>
+    <string name="pugwords_play">Play</string>
+    <string name="pugwords_play_points">Play · %1$d</string>
+    <string name="pugwords_loading">Loading the game…</string>
+    <string name="pugwords_score_line">%1$s  %2$d</string>
+    <string name="pugwords_you">You</string>
+    <string name="pugwords_your_turn_bag">Your turn · %1$d tiles left in the bag</string>
+    <string name="pugwords_their_turn_bag">%1$s\'s turn · %2$d tiles left in the bag</string>
+    <string name="pugwords_hint_start">Drag tiles onto the board. The first word must cover the paw.</string>
+    <string name="pugwords_will_score">%1$s · %2$d points</string>
+    <string name="pugwords_not_word">Not in the dictionary: %1$s</string>
+    <string name="pugwords_err_line">Tiles must be in one row or one column.</string>
+    <string name="pugwords_err_gap">Words can\'t have gaps.</string>
+    <string name="pugwords_err_connect">Your word must touch tiles already on the board.</string>
+    <string name="pugwords_err_start">The first word must cover the paw in the middle.</string>
+    <string name="pugwords_err_short">A word needs at least two letters.</string>
+    <string name="pugwords_last_play">%1$s played %2$s for %3$d</string>
+    <string name="pugwords_last_swap">%1$s swapped tiles</string>
+    <string name="pugwords_last_pass">%1$s passed</string>
+    <string name="pugwords_pass_title">Pass this turn?</string>
+    <string name="pugwords_pass_message">Six turns in a row without points end the game.</string>
+    <string name="pugwords_blank">Blank</string>
+    <string name="pugwords_swap_title">Pick tiles to swap</string>
+    <string name="pugwords_blank_title">Pick a letter for the blank</string>
+    <string name="pugwords_moves">Moves</string>
+    <string name="pugwords_rules">How to play</string>
+    <string name="pugwords_resign">Give up</string>
+    <string name="pugwords_resign_title">Give up this game?</string>
+    <string name="pugwords_no_moves">No moves yet.</string>
+    <string name="pugwords_rules_text">Make words across or down, like a crossword. Each tile shows its points. Coloured squares multiply them: L×2 and L×3 the letter, W×2 and W×3 the whole word. They count only on the turn a tile is put on them. Using all 7 tiles in one turn gives %1$d extra points. Blanks can be any letter and are worth 0.
+
+You can swap tiles while 7 or more are left in the bag, or pass. The game ends when someone uses their last tile and the bag is empty, or after six turns in a row without points. Tiles left on a rack count against their owner.</string>
+    <string name="pugwords_won">You won %1$d : %2$d</string>
+    <string name="pugwords_lost">You lost %1$d : %2$d</string>
+    <string name="pugwords_tie">A tie, %1$d : %2$d</string>
+    <string name="pugwords_they_resigned">%1$s gave up. You win!</string>
+    <string name="pugwords_you_resigned">You gave up.</string>
+    <string name="pugwords_invite_title">Play Pug Words</string>
+    <string name="pugwords_pick_language">Word list language</string>
+    <string name="pugwords_msg_invite">🔤 Let\'s play Pug Words (%1$s)!</string>
+    <string name="pugwords_msg_accept">🔤 Pug Words: game on!</string>
+    <string name="pugwords_msg_decline">🔤 Pug Words: not now</string>
+    <string name="pugwords_msg_play">🔤 Pug Words: played %1$s for %2$d. Your turn!</string>
+    <string name="pugwords_msg_swap">🔤 Pug Words: swapped tiles. Your turn!</string>
+    <string name="pugwords_msg_pass">🔤 Pug Words: passed. Your turn!</string>
+    <string name="pugwords_msg_resign">🔤 Pug Words: I give up</string>
+    <string name="pugwords_msg_end">🔤 Pug Words: game over, %1$d : %2$d</string>
+    <string name="pugwords_licences">Word lists</string>
+    <string name="pugwords_licences_text">Pug Words uses these free word lists, made from spell-checking dictionaries:
+
+English: SCOWL, © Kevin Atkinson and others. Free to use, copy, change and share with this notice.
+
+Croatian: hr_HR, © Denis Lacković, 2003. LGPL / SISSL.
+
+Bosnian: bs_BA from LibreOffice. GPL 2+ / LGPL 2.1+ / MPL 1.1.
+
+Serbian: dict-sr, © Goran Rakić and others. LGPL 2.1+ / MPL 1.1+ / GPL 2+ / CC BY-SA 3.0.
+
+Russian: ru_RU, © 1997–2008 Alexander I. Lebedev. BSD licence; Pug\'s copy is changed (all word forms, no names).
+
+Macedonian: hunspell-mk, © 2016 Dimitrij Mijoski. GPL 3.
+
+Full licence texts are in the app\'s source code, under licenses/pugwords.</string>
+    <string name="pugwords_your_turn_notif">Your turn in Pug Words</string>
+</resources>

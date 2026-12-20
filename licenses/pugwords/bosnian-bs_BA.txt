@@ -1,0 +1,3 @@
+Files: dictionaries/bs_BA/*
+Copyright:
+License: GPL-2+ or LGPL-2.1+ or MPL-1.1

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug Words -->
+<resources>
+    <string name="pugwords_back">Назад</string>
+    <string name="pugwords_more">Више</string>
+    <string name="pugwords_lang_en">енглески</string>
+    <string name="pugwords_lang_hr">хрватски</string>
+    <string name="pugwords_lang_sr">српски (ћирилица)</string>
+    <string name="pugwords_lang_ru">руски</string>
+    <string name="pugwords_lang_bs">босански</string>
+    <string name="pugwords_lang_mk">македонски</string>
+    <string name="pugwords_shuffle">Промешај</string>
+    <string name="pugwords_recall">Врати</string>
+    <string name="pugwords_swap">Замени</string>
+    <string name="pugwords_pass">Прескочи</string>
+    <string name="pugwords_play">Играј</string>
+    <string name="pugwords_play_points">Играј · %1$d</string>
+    <string name="pugwords_loading">Учитавање игре…</string>
+    <string name="pugwords_score_line">%1$s  %2$d</string>
+    <string name="pugwords_you">Ти</string>
+    <string name="pugwords_your_turn_bag">Твој ред · у кесици је још %1$d плочица</string>
+    <string name="pugwords_their_turn_bag">На реду је %1$s · у кесици је још %2$d плочица</string>
+    <string name="pugwords_hint_start">Превуци плочице на таблу. Прва реч мора да прекрије шапу.</string>
+    <string name="pugwords_will_score">%1$s · %2$d поена</string>
+    <string name="pugwords_not_word">Није у речнику: %1$s</string>
+    <string name="pugwords_err_line">Плочице морају бити у једном реду или колони.</string>
+    <string name="pugwords_err_gap">Речи не смеју да имају празнине.</string>
+    <string name="pugwords_err_connect">Реч мора да додирује плочице које су већ на табли.</string>
+    <string name="pugwords_err_start">Прва реч мора да прекрије шапу у средини.</string>
+    <string name="pugwords_err_short">Реч мора да има бар два слова.</string>
+    <string name="pugwords_last_play">%1$s: %2$s за %3$d</string>
+    <string name="pugwords_last_swap">%1$s: замена плочица</string>
+    <string name="pugwords_last_pass">%1$s: прескочено</string>
+    <string name="pugwords_pass_title">Прескочити овај потез?</string>
+    <string name="pugwords_pass_message">Шест потеза заредом без поена завршава игру.</string>
+    <string name="pugwords_blank">Џокер</string>
+    <string name="pugwords_swap_title">Изабери плочице за замену</string>
+    <string name="pugwords_blank_title">Изабери слово за џокера</string>
+    <string name="pugwords_moves">Потези</string>
+    <string name="pugwords_rules">Како се игра</string>
+    <string name="pugwords_resign">Предај се</string>
+    <string name="pugwords_resign_title">Предати ову игру?</string>
+    <string name="pugwords_no_moves">Још нема потеза.</string>
+    <string name="pugwords_rules_text">Слажи речи водоравно или усправно, као у укрштеници. На свакој плочици пише колико вреди. Обојена поља множе поене: L×2 и L×3 слово, W×2 и W×3 целу реч. Важе само у потезу у ком је плочица стављена на њих. Ако у једном потезу искористиш свих 7 плочица, добијаш %1$d поена више. Џокер може бити било које слово и вреди 0.
+
+Плочице можеш да замениш док их је у кесици 7 или више, или да прескочиш потез. Игра се завршава кад неко искористи последњу плочицу, а кесица је празна, или после шест потеза заредом без поена. Плочице које остану на сталку одузимају се власнику.</string>
+    <string name="pugwords_won">Победио/ла си %1$d : %2$d</string>
+    <string name="pugwords_lost">Изгубио/ла си %1$d : %2$d</string>
+    <string name="pugwords_tie">Нерешено, %1$d : %2$d</string>
+    <string name="pugwords_they_resigned">%1$s се предао/ла. Победа!</string>
+    <string name="pugwords_you_resigned">Предао/ла си се.</string>
+    <string name="pugwords_invite_title">Играј Pug Words</string>
+    <string name="pugwords_pick_language">Језик речника</string>
+    <string name="pugwords_msg_invite">🔤 Хоћемо ли да играмо Pug Words (%1$s)?</string>
+    <string name="pugwords_msg_accept">🔤 Pug Words: играмо!</string>
+    <string name="pugwords_msg_decline">🔤 Pug Words: не сада</string>
+    <string name="pugwords_msg_play">🔤 Pug Words: %1$s за %2$d. Ти си на реду!</string>
+    <string name="pugwords_msg_swap">🔤 Pug Words: заменио/ла сам плочице. Ти си на реду!</string>
+    <string name="pugwords_msg_pass">🔤 Pug Words: прескочио/ла сам. Ти си на реду!</string>
+    <string name="pugwords_msg_resign">🔤 Pug Words: предајем се</string>
+    <string name="pugwords_msg_end">🔤 Pug Words: крај игре, %1$d : %2$d</string>
+    <string name="pugwords_licences">Речници</string>
+    <string name="pugwords_your_turn_notif">Твој ред у игри Pug Words</string>
+</resources>
