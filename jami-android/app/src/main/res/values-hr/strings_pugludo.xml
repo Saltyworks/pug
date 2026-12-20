@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe -->
+<resources>
+    <string name="pugludo_name">Ne ljuti se čovječe</string>
+    <string name="pugludo_back">Natrag</string>
+    <string name="pugludo_more">Više</string>
+    <string name="pugludo_roll">Baci kocku</string>
+    <string name="pugludo_waiting_players">Čekaju se igrači: pridružilo se %1$d od %2$d</string>
+    <string name="pugludo_you_rolled">Bacio si %1$d</string>
+    <string name="pugludo_they_rolled">%1$s je bacio %2$d</string>
+    <string name="pugludo_you_won">Pobijedio si! Sve četiri figure su u kućici.</string>
+    <string name="pugludo_they_won">%1$s je pobijedio.</string>
+    <string name="pugludo_tap_piece_one">Bacio si %1$d. Dodirni figuru koja svijetli.</string>
+    <string name="pugludo_tap_piece">Bacio si %1$d. Dodirni figuru koja svijetli da je pomakneš.</string>
+    <string name="pugludo_your_turn">Ti si na potezu. Dodirni kocku za bacanje.</string>
+    <string name="pugludo_their_turn">Čeka se da %1$s odigra.</string>
+    <string name="pugludo_no_move">Nema poteza s %1$s.</string>
+    <string name="pugludo_you">Ti</string>
+    <string name="pugludo_home_count">%1$d/4 u kućici</string>
+    <string name="pugludo_left">izašao</string>
+    <string name="pugludo_rules">Pravila</string>
+    <string name="pugludo_resign">Napusti igru</string>
+    <string name="pugludo_resign_confirm">Napustiti ovu igru? Ostali nastavljaju bez tebe.</string>
+    <string name="pugludo_rules_text">Svaki igrač ima četiri figure u svom kutu. Baci 6 da izvedeš figuru na svoje startno polje, a 6 uvijek donosi još jedno bacanje.\n\nPomakni figuru naprijed za broj koji si bacio, jednom oko ploče i u svoja četiri polja kućice u sredini. Za kućicu treba točan broj, a figure se u njoj ne preskaču.\n\nStani na tuđu figuru i vrati je u njezin kut. Dvije tvoje figure ne mogu stajati na istom polju.\n\nAko nemaš figuru na ploči, imaš tri pokušaja da baciš 6. Sa 6 i slobodnim startnim poljem moraš izvesti figuru, a figura na startnom polju mora se pomaknuti dok druge čekaju.\n\nPobjeđuje prvi igrač koji dovede sve četiri figure u kućicu.</string>
+    <string name="pugludo_players_title">Koliko igrača?</string>
+    <string name="pugludo_players_n">%1$d igrača</string>
+    <string name="pugludo_move_line">🎲 %1$s: moj potez</string>
+    <string name="pugludo_join">Pridruži se</string>
+    <string name="pugludo_start_now">Počni sada</string>
+    <string name="pugludo_free_seat">Slobodno mjesto</string>
+    <string name="pugludo_resign_confirm_two">Napustiti ovu igru? Drugi igrač pobjeđuje.</string>
+    <string name="pugludo_reason_home">sve četiri figure u kućici</string>
+</resources>

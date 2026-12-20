@@ -540,6 +540,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:theme="@style/AppTheme" />
 
         <activity
+            android:name=".games.ludo.PugLudoActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <activity
             android:name=".games.GamesActivity"
             android:exported="false"
             android:theme="@style/AppTheme" />

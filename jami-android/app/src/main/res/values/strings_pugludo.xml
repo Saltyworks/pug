@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe -->
+<resources>
+    <string name="pugludo_name">Don\'t Get Mad</string>
+    <string name="pugludo_back">Back</string>
+    <string name="pugludo_more">More</string>
+    <string name="pugludo_roll">Roll the die</string>
+    <string name="pugludo_waiting_players">Waiting for players: %1$d of %2$d joined</string>
+    <string name="pugludo_you_rolled">You rolled %1$d</string>
+    <string name="pugludo_they_rolled">%1$s rolled %2$d</string>
+    <string name="pugludo_you_won">You won! All four pieces are home.</string>
+    <string name="pugludo_they_won">%1$s won the game.</string>
+    <string name="pugludo_tap_piece_one">You rolled %1$d. Tap the glowing piece.</string>
+    <string name="pugludo_tap_piece">You rolled %1$d. Tap a glowing piece to move it.</string>
+    <string name="pugludo_your_turn">Your turn. Tap the die to roll.</string>
+    <string name="pugludo_their_turn">Waiting for %1$s to play.</string>
+    <string name="pugludo_no_move">No move with %1$s.</string>
+    <string name="pugludo_you">You</string>
+    <string name="pugludo_home_count">%1$d/4 home</string>
+    <string name="pugludo_left">left</string>
+    <string name="pugludo_rules">Rules</string>
+    <string name="pugludo_resign">Leave the game</string>
+    <string name="pugludo_resign_confirm">Leave this game? The others play on without you.</string>
+    <string name="pugludo_rules_text">Each player has four pieces in their corner. Roll a 6 to bring a piece out onto your start field, and a 6 always gives you another roll.\n\nMove a piece forward by the number you roll, once round the board and into your four home fields in the middle. Home needs an exact roll, and pieces can\'t jump each other there.\n\nLand on another player\'s piece to send it back to its corner. Two of your own pieces can\'t share a field.\n\nWith no piece on the board you get three tries to roll a 6. With a 6 and a free start field you must bring a piece out, and a piece on your start field must move on while others are waiting.\n\nThe first player with all four pieces home wins.</string>
+    <string name="pugludo_players_title">How many players?</string>
+    <string name="pugludo_players_n">%1$d players</string>
+    <string name="pugludo_move_line">🎲 %1$s: my move</string>
+    <string name="pugludo_join">Join</string>
+    <string name="pugludo_start_now">Start now</string>
+    <string name="pugludo_free_seat">Free seat</string>
+    <string name="pugludo_resign_confirm_two">Leave this game? The other player wins.</string>
+    <string name="pugludo_reason_home">all four pieces home</string>
+</resources>
