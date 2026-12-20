@@ -108,7 +108,10 @@ class CallActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (!isFinishing && callFragment?.presenter?.mOnGoingCall == true) cx.ring.utils.PugCallBar.show(this)
+        if (!isFinishing && callFragment?.presenter?.mOnGoingCall == true) {
+            cx.ring.utils.PugCallBar.noteLeftCall(this)
+            cx.ring.utils.PugCallBar.show(this)
+        }
         handler?.removeCallbacks(onNoInteraction)
     }
 

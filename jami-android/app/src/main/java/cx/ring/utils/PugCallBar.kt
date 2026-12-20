@@ -32,6 +32,7 @@ object PugCallBar {
     private const val TAG = "PugCallBar"
     private const val PREFS = "pug_call_bar"
     private const val KEY_ASKED = "asked_overlay"
+    private const val KEY_WANTED = "wanted_overlay"
 
     private var bar: View? = null
     private var callStart = 0L
@@ -45,11 +46,20 @@ object PugCallBar {
         callStart = 0L
     }
 
-    /** Asks once for permission to show the bar over other apps. */
+    /** Remembers that a call was left without the bar, so the permission can be offered later. */
+    fun noteLeftCall(context: Context) {
+        if (Settings.canDrawOverlays(context)) return
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_WANTED, true).apply()
+    }
+
+    /**
+     * Asks once for permission to show the bar over other apps. Never during a call screen:
+     * leaving the call for the system settings would cut its camera and microphone.
+     */
     fun askPermissionOnce(activity: Activity) {
         if (Settings.canDrawOverlays(activity)) return
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_ASKED, false)) return
+        if (!prefs.getBoolean(KEY_WANTED, false) || prefs.getBoolean(KEY_ASKED, false)) return
         prefs.edit().putBoolean(KEY_ASKED, true).apply()
         MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.pug_call_bar_title)

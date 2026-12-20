@@ -578,6 +578,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         Log.d(TAG, "onStart")
         super.onStart()
         PugUpdater.checkInBackground(this)
+        cx.ring.utils.PugCallBar.askPermissionOnce(this)
 
         mDisposable.add(
             mAccountService.observableAccountList

@@ -929,7 +929,6 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
 
     override fun updateTime(duration: Long) {
         cx.ring.utils.PugCallBar.setDuration(duration)
-        if (duration > 0) activity?.let { cx.ring.utils.PugCallBar.askPermissionOnce(it) }
         binding?.let { binding ->
             binding.callStatusTxt.text = if (duration <= 0) null else String.format(
                 "%d:%02d:%02d",
