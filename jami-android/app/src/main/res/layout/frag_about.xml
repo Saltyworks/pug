@@ -191,6 +191,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:text="@string/copyright"
                     android:textAppearance="?android:attr/textAppearanceSmall" />
 
+                <TextView
+                    android:id="@+id/emoji_credit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/copyright"
+                    android:layout_toEndOf="@id/copyright_image"
+                    android:text="@string/pug_emoji_credit"
+                    android:textAppearance="?android:attr/textAppearanceSmall" />
+
             </RelativeLayout>
 
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pug_emoji_open">Эмодзи</string>
+    <string name="pug_emoji_tab_all">Все эмодзи</string>
+    <string name="pug_emoji_tab_pug">Pug</string>
+</resources>

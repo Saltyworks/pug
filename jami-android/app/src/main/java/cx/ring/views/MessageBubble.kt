@@ -35,6 +35,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.core.widget.TextViewCompat
 import cx.ring.R
+import cx.ring.utils.PugAnimoji
 import kotlin.math.ceil
 import kotlin.math.max
 
@@ -128,6 +129,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
      */
     fun updateStandard(message: CharSequence, time: String, messageIsEdited: Boolean) {
         messageEdited.isVisible = messageIsEdited
+        PugAnimoji.clear(messageText)
         messageText.apply {
             setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSize)
             setTypeface(null, Typeface.NORMAL)
@@ -146,6 +148,7 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
         messageTime.text = time
         messageText.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSize)
         messageText.setTypeface(null, Typeface.ITALIC)
+        PugAnimoji.clear(messageText)
         messageText.text = String.format(context.getString(R.string.conversation_message_deleted), username)
         messageText.setTextIsSelectable(false)
 
@@ -160,7 +163,8 @@ class MessageBubble(context: Context, attrs: AttributeSet?) : ViewGroup(context,
         messageEdited.isVisible = messageIsEdited
         messageText.setTextSize(TypedValue.COMPLEX_UNIT_PX, emojiOnlyTextSize)
         messageText.setTypeface(null, Typeface.NORMAL)
-        messageText.text = text
+        // Emoji from Pug's pack play animated; the rest use the phone's emoji.
+        PugAnimoji.setAnimatedText(messageText, text, (emojiOnlyTextSize * 1.25f).toInt())
         messageText.setTextIsSelectable(true)
         messageTime.text = time
         // Emoji is not in the bubble, so should be contrasted with conversation background.

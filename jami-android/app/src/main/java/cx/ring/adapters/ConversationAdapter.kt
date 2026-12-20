@@ -60,6 +60,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withC
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
+import cx.ring.client.PugEmojiSheet
 import cx.ring.adapters.MessageGrouping.isAlwaysSingleMsg
 import cx.ring.client.CollabEditorActivity
 import cx.ring.client.MediaViewerActivity
@@ -1209,15 +1210,12 @@ class ConversationAdapter(
                 popupWindow.dismiss()
             }
             convActionMore.setOnClickListener {
-                val newState = menuActions.isVisible
-                menuActions.isVisible = !newState
-                emojiPicker.isVisible = newState
-                popupWindow.let {
-                    root.measure(root.width, View.MeasureSpec.UNSPECIFIED)
-                    it.height = root.measuredHeight
-                    it.dismiss()
-                    it.showAsDropDown(view)
-                }
+                // Full picker: every phone emoji plus Pug's animated pack.
+                popupWindow.dismiss()
+                val fm = conversationFragment.childFragmentManager
+                if (fm.findFragmentByTag(PugEmojiSheet.TAG) == null)
+                    PugEmojiSheet.forReaction { presenter.sendReaction(interaction, it) }
+                        .show(fm, PugEmojiSheet.TAG)
             }
 
             // Open file

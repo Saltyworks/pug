@@ -4,4 +4,5 @@
     <item name="bubble_message_text" type="id" />
     <item name="color_chooser" type="id" />
     <item name="emoji_chooser" type="id" />
+    <item name="pug_animoji_callback" type="id" />
 </resources>

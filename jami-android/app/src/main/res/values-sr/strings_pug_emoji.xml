@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pug_emoji_open">Емоџији</string>
+    <string name="pug_emoji_tab_all">Сви емоџији</string>
+    <string name="pug_emoji_tab_pug">Pug</string>
+</resources>

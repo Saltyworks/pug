@@ -1,0 +1,5 @@
+Animated emoji in this folder come from Noto Emoji Animation by Google,
+licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Source: https://googlefonts.github.io/noto-emoji-files/
+Changes: resized to 128 x 128 pixels, every second frame kept, re-encoded as WebP.

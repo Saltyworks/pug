@@ -56,6 +56,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import cx.ring.R
 import cx.ring.adapters.ConversationAdapter
+import cx.ring.client.PugEmojiSheet
 import cx.ring.client.CallActivity
 import cx.ring.client.CollabDocuments
 import cx.ring.client.ConversationDetailsActivity
@@ -109,7 +110,7 @@ import javax.inject.Named
 
 @AndroidEntryPoint
 class ConversationFragment : BaseSupportFragment<ConversationPresenter, ConversationView>(),
-    ConversationView, SearchView.OnQueryTextListener {
+    ConversationView, SearchView.OnQueryTextListener, PugEmojiSheet.Listener {
     @Inject lateinit var shareIntentHandler: ShareIntentHandler
     private var locationServiceConnection: ServiceConnection? = null
     private var binding: FragConversationBinding? = null
@@ -422,6 +423,8 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         binding.emojiSend.isVisible = canText && binding.msgInputTxt.text.isNullOrEmpty()
         binding.msgSend.isEnabled = canCompose && canText
         binding.emojiSend.isEnabled = canCompose && canText
+        binding.btnEmoji.isVisible = canText
+        binding.btnEmoji.isEnabled = canCompose && canText
         binding.btnMenu.isEnabled = canCompose && (canText || canFile)
         binding.btnTakePicture.isVisible = canFile
         binding.btnAudioRecord.isVisible = canFile
@@ -831,6 +834,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             msgSend.setOnClickListener { sendMessageText() }
             setupInlineAudioRecorder(this)
             emojiSend.setOnClickListener { sendEmoji() }
+            btnEmoji.setOnClickListener { openEmojiPicker() }
             btnMenu.setOnClickListener { expandMenu(it) }
             btnTakePicture.setOnClickListener {
                 attachmentReplyTarget = outgoingReplyTarget()
@@ -1007,6 +1011,20 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             binding!!.emojiSend.text.toString(), replyingTo ?: currentThreadRoot()
         )
         clearReply()
+    }
+
+    /** Opens the emoji picker (all phone emoji plus Pug's animated pack) and types the pick. */
+    private fun openEmojiPicker() {
+        if (childFragmentManager.findFragmentByTag(PugEmojiSheet.TAG) != null) return
+        PugEmojiSheet().show(childFragmentManager, PugEmojiSheet.TAG)
+    }
+
+    override fun onPugEmojiPicked(emoji: String) {
+        val input = binding?.msgInputTxt ?: return
+        val text = input.text ?: return
+        val start = input.selectionStart.coerceAtLeast(0)
+        val end = input.selectionEnd.coerceAtLeast(0)
+        text.replace(minOf(start, end), maxOf(start, end), emoji)
     }
 
     private fun expandMenu(v: View) {

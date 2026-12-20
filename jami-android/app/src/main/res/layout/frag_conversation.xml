@@ -533,6 +533,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                             android:visibility="gone"
                             tools:listitem="@layout/item_number_selected" />
 
+                        <ImageButton
+                            android:id="@+id/btn_emoji"
+                            android:layout_width="36dp"
+                            android:layout_height="match_parent"
+                            android:background="?selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/pug_emoji_open"
+                            android:padding="6dp"
+                            app:srcCompat="@drawable/baseline_mood_24" />
+
                         <EditText
                             android:id="@+id/msg_input_txt"
                             android:saveEnabled="false"

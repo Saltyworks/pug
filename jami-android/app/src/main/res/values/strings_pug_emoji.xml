@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pug_emoji_open">Emoji</string>
+    <string name="pug_emoji_tab_all">All emoji</string>
+    <string name="pug_emoji_tab_pug">Pug</string>
+    <string name="pug_emoji_credit" translatable="false">Animated emoji: Noto Emoji Animation by Google, CC BY 4.0</string>
+</resources>
