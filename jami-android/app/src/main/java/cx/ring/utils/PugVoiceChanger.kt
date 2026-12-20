@@ -37,6 +37,9 @@ object PugVoiceChanger {
         "cave" to R.string.pug_voice_cave,
         "radio" to R.string.pug_voice_radio,
         "monster" to R.string.pug_voice_monster,
+        "oldman" to R.string.pug_voice_oldman,
+        "oldwoman" to R.string.pug_voice_oldwoman,
+        "darkmask" to R.string.pug_voice_darkmask,
     )
 
     private fun file(context: Context) = File(context.filesDir, FILE_NAME)

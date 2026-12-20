@@ -1434,10 +1434,21 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         }
         mAdapter?.setTypingAnimationsActive(true)
         threadAdapter?.setTypingAnimationsActive(true)
+        if (screenCaptureWatcher == null && !mIsBubble) {
+            screenCaptureWatcher = cx.ring.utils.PugScreenCaptureWatcher(requireActivity()) { recording ->
+                // Everyone in the conversation sees who captured it.
+                presenter.sendTextMessage(getString(
+                    if (recording) R.string.pug_screen_recording_alert else R.string.pug_screenshot_alert))
+            }
+        }
+        screenCaptureWatcher?.start()
     }
+
+    private var screenCaptureWatcher: cx.ring.utils.PugScreenCaptureWatcher? = null
 
     override fun onStop() {
         super.onStop()
+        screenCaptureWatcher?.stop()
         accountPreferences?.unregisterOnSharedPreferenceChangeListener(threadPreferenceListener)
         mAdapter?.setTypingAnimationsActive(false)
         threadAdapter?.setTypingAnimationsActive(false)

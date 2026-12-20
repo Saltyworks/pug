@@ -999,6 +999,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_voice_cave">Cave echo</string>
     <string name="pug_voice_radio">Walkie-talkie</string>
     <string name="pug_voice_monster">Monster</string>
+    <string name="pug_voice_oldman">Old man</string>
+    <string name="pug_voice_oldwoman">Old woman</string>
+    <string name="pug_voice_darkmask">Dark mask</string>
+    <!-- Pug screenshot alerts, sent as a message from the person who captured the chat -->
+    <string name="pug_screenshot_alert">📸 took a screenshot of this chat</string>
+    <string name="pug_screen_recording_alert">🎥 is recording the screen in this chat</string>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>

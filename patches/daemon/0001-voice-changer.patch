@@ -50,10 +50,10 @@ index e1cc49d..e1d9bf3 100644
      void createAudioProcessor();
 diff --git a/src/media/audio/voice_effect.cpp b/src/media/audio/voice_effect.cpp
 new file mode 100644
-index 0000000..9ed1c03
+index 0000000..299f668
 --- /dev/null
 +++ b/src/media/audio/voice_effect.cpp
-@@ -0,0 +1,430 @@
+@@ -0,0 +1,487 @@
 +/*
 + *  Pug voice changer.
 + *
@@ -103,6 +103,9 @@ index 0000000..9ed1c03
 +    {"cave", VoiceEffect::Voice::Cave},
 +    {"radio", VoiceEffect::Voice::Radio},
 +    {"monster", VoiceEffect::Voice::Monster},
++    {"oldman", VoiceEffect::Voice::OldMan},
++    {"oldwoman", VoiceEffect::Voice::OldWoman},
++    {"darkmask", VoiceEffect::Voice::DarkMask},
 +};
 +} // namespace
 +
@@ -253,16 +256,18 @@ index 0000000..9ed1c03
 +    switch (voice) {
 +    case Voice::Bass:
 +        // A big man with a heavy bass voice: lower, chesty and a little muffled.
-+        filters_[0].lowshelf(220, 7, sr);
-+        filters_[1].peak(110, 1.0f, 4, sr);
++        filters_[0].lowshelf(220, 6, sr);
++        filters_[1].peak(110, 1.0f, 3, sr);
 +        filters_[2].peak(2800, 1.0f, -4, sr);
 +        filters_[3].lowpass(5200, 0.7f, sr);
 +        break;
 +    case Voice::Cartoon:
 +        // A high, nasal, bouncy cartoon voice.
-+        filters_[0].highpass(300, 0.7f, sr);
-+        filters_[1].peak(1300, 4.0f, 9, sr);
-+        filters_[2].peak(500, 1.0f, -4, sr);
++        // Only a little higher than normal, but very nasal and bouncy.
++        filters_[0].highpass(380, 0.8f, sr);
++        filters_[1].peak(1700, 5.0f, 12, sr);
++        filters_[2].peak(700, 1.0f, -6, sr);
++        filters_[3].peak(3200, 3.0f, 6, sr);
 +        break;
 +    case Voice::Helium:
 +        // Squeaky and thin, as after a breath from a party balloon.
@@ -302,6 +307,27 @@ index 0000000..9ed1c03
 +        filters_[0].lowshelf(150, 6, sr);
 +        filters_[1].lowpass(4500, 0.7f, sr);
 +        break;
++    case Voice::OldMan:
++        filters_[0].highpass(110, 0.7f, sr);
++        filters_[1].peak(1200, 0.8f, -3, sr);
++        filters_[2].lowpass(5500, 0.7f, sr);
++        filters_[3].highpass(2500, 0.7f, sr); // shapes the breath noise
++        break;
++    case Voice::OldWoman:
++        filters_[0].highpass(220, 0.7f, sr);
++        filters_[1].peak(2300, 2.0f, 4, sr);
++        filters_[2].lowpass(6500, 0.7f, sr);
++        filters_[3].highpass(3000, 0.7f, sr); // shapes the breath noise
++        break;
++    case Voice::DarkMask:
++        // Deep voice through a mask and a speaker: narrow resonances and a
++        // short metallic reflection.
++        delay_.reset(ms(3.2));
++        filters_[0].highpass(90, 0.7f, sr);
++        filters_[1].peak(550, 4.0f, 8, sr);
++        filters_[2].peak(1900, 5.0f, 6, sr);
++        filters_[3].lowpass(4200, 0.8f, sr);
++        break;
 +    case Voice::Off:
 +        break;
 +    }
@@ -321,19 +347,21 @@ index 0000000..9ed1c03
 +        float y = x;
 +        switch (voice) {
 +        case Voice::Bass:
-+            y = pitch_.process(x, 0.72);
++            y = pitch_.process(x, 0.74);
 +            for (int k = 0; k < 4; ++k)
 +                y = filters_[k].process(y);
 +            y = softClip(y * 0.6f);
 +            break;
 +        case Voice::Cartoon:
 +        {
-+            lfo_ += 6.5 * dt;
++            lfo_ += 8.0 * dt;
 +            lfo_ -= std::floor(lfo_);
-+            double ratio = 1.45 + 0.06 * std::sin(2 * PI * lfo_);
++            // A quick, wide wobble gives the goofy bounce.
++            double ratio = 1.18 + 0.09 * std::sin(2 * PI * lfo_);
 +            y = pitch_.process(x, ratio);
-+            y = filters_[2].process(filters_[1].process(filters_[0].process(y)));
-+            y = softClip(y * 1.2f);
++            for (int k = 0; k < 4; ++k)
++                y = filters_[k].process(y);
++            y = softClip(y * 1.5f) * 0.9f;
 +        }
 +            break;
 +        case Voice::Helium:
@@ -398,6 +426,35 @@ index 0000000..9ed1c03
 +            float growl = a * (0.75f + 0.25f * static_cast<float>(std::sin(2 * PI * 32 * t_)));
 +            y = filters_[1].process(filters_[0].process(growl));
 +            y = softClip(y * 1.6f) * 0.6f;
++            break;
++        }
++        case Voice::OldMan:
++        case Voice::OldWoman: {
++            const bool man = voice == Voice::OldMan;
++            // A shaky, slightly unsteady voice with some breath in it.
++            lfo_ += (man ? 5.2 : 6.0) * dt;
++            lfo_ -= std::floor(lfo_);
++            lfo2_ += 0.7 * dt;
++            lfo2_ -= std::floor(lfo2_);
++            double shake = std::sin(2 * PI * lfo_) * (0.8 + 0.2 * std::sin(2 * PI * lfo2_));
++            double ratio = (man ? 0.90 : 1.16) + 0.035 * shake;
++            float p = pitch_.process(x, ratio);
++            env_ = std::max(std::fabs(x), env_ * 0.999f);
++            rng_ = rng_ * 1664525u + 1013904223u;
++            float noise = (static_cast<float>(rng_ >> 8) / 8388608.f - 1.f);
++            float breath = filters_[3].process(noise) * env_ * env_ * (man ? 0.035f : 0.03f);
++            p *= static_cast<float>(1.0 - 0.12 * (0.5 + 0.5 * shake));
++            y = (filters_[2].process(filters_[1].process(filters_[0].process(p))) + breath) * 1.3f;
++            break;
++        }
++        case Voice::DarkMask: {
++            float p = pitch_.process(x, 0.68);
++            float d = delay_.read();
++            float m = p + d * 0.45f;
++            delay_.write(m);
++            for (int k = 0; k < 4; ++k)
++                m = filters_[k].process(m);
++            y = softClip(m * 1.4f) * 0.7f;
 +            break;
 +        }
 +        case Voice::Off:
@@ -486,10 +543,10 @@ index 0000000..9ed1c03
 +} // namespace jami
 diff --git a/src/media/audio/voice_effect.h b/src/media/audio/voice_effect.h
 new file mode 100644
-index 0000000..6c65528
+index 0000000..e77631c
 --- /dev/null
 +++ b/src/media/audio/voice_effect.h
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,113 @@
 +/*
 + *  Pug voice changer.
 + *
@@ -523,7 +580,7 @@ index 0000000..6c65528
 +class VoiceEffect
 +{
 +public:
-+    enum class Voice { Off, Bass, Cartoon, Helium, Villain, Robot, Alien, Cave, Radio, Monster };
++    enum class Voice { Off, Bass, Cartoon, Helium, Villain, Robot, Alien, Cave, Radio, Monster, OldMan, OldWoman, DarkMask };
 +
 +    /** Process a captured frame in place (interleaved s16 or float). */
 +    void process(AudioFrame& frame);
@@ -586,6 +643,9 @@ index 0000000..6c65528
 +    unsigned sampleRate_ {0};
 +    double t_ {0.0};
 +    double lfo_ {0.0};
++    double lfo2_ {0.0};
++    float env_ {0.f};
++    uint32_t rng_ {22222};
 +
 +    PitchShifter pitch_;
 +    PitchShifter pitch2_;
