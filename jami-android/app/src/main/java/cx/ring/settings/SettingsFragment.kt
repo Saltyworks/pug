@@ -151,6 +151,8 @@ class SettingsFragment :
                         requireContext(), cx.ring.utils.PugChatBackground.current(requireContext()))
                 }
             }
+            settingsCheckUpdate.setOnClickListener { cx.ring.utils.PugUpdater.checkNow(requireActivity()) }
+            settingsCheckUpdateSummary.text = getString(R.string.app_name) + " " + BuildConfig.VERSION_NAME
             settingsBackup.setOnClickListener {
                 startActivity(android.content.Intent(requireContext(), cx.ring.backup.PugBackupActivity::class.java))
             }
@@ -630,6 +632,11 @@ class SettingsFragment :
         binding.settingsAppLockSummary.text = PugAppLockSettings.summary(context)
         binding.settingsVoiceChangerSummary.text = PugVoiceChanger.currentLabel(context)
         binding.settingsVideoFiltersSummary.text = cx.ring.filters.PugFilters.callSummary(context)
+        binding.settingsAppLockSwitch.isChecked = cx.ring.applock.PugAppLock.isEnabled(context)
+        binding.settingsBlurFacesSwitch.isChecked = cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context)
+        binding.settingsPrivateNotifSwitch.isChecked = cx.ring.utils.PugPrivacy.hideNotificationText(context)
+        binding.settingsPrivateKeyboardSwitch.isChecked = cx.ring.utils.PugPrivacy.privateKeyboard(context)
+        binding.settingsShowOnlineSwitch.isChecked = cx.ring.utils.PugPrivacy.showOnline(context)
         binding.settingsBlurFacesSummary.setText(
             if (cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context)) R.string.pug_blur_on else R.string.pug_blur_off)
         binding.settingsPrivateNotifSummary.setText(if (cx.ring.utils.PugPrivacy.hideNotificationText(context))

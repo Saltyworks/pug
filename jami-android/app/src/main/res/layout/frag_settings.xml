@@ -232,6 +232,43 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/settings_check_update"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_check_update_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_refresh_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_check_update_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_update_check"
+                    android:layout_toEndOf="@id/settings_check_update_image" />
+
+                <TextView
+                    android:id="@+id/settings_check_update_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/settings_check_update_image"
+                    android:layout_below="@id/settings_check_update_title" />
+
+            </RelativeLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -265,7 +302,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:lines="1"
                     android:text="@string/pug_lock_title"
-                    android:layout_toEndOf="@id/settings_app_lock_image" />
+                    android:layout_toEndOf="@id/settings_app_lock_image"
+                    android:layout_toStartOf="@+id/settings_app_lock_switch" />
 
                 <TextView
                     android:id="@+id/settings_app_lock_summary"
@@ -274,7 +312,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:text="@string/pug_lock_off"
                     android:layout_toEndOf="@id/settings_app_lock_image"
+                    android:layout_toStartOf="@+id/settings_app_lock_switch"
                     android:layout_below="@id/settings_app_lock_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_app_lock_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
 
             </RelativeLayout>
 
@@ -380,7 +430,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:lines="1"
                     android:text="@string/pug_blur_title"
-                    android:layout_toEndOf="@id/settings_blur_faces_image" />
+                    android:layout_toEndOf="@id/settings_blur_faces_image"
+                    android:layout_toStartOf="@+id/settings_blur_faces_switch" />
 
                 <TextView
                     android:id="@+id/settings_blur_faces_summary"
@@ -389,7 +440,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:text="@string/pug_blur_off"
                     android:layout_toEndOf="@id/settings_blur_faces_image"
+                    android:layout_toStartOf="@+id/settings_blur_faces_switch"
                     android:layout_below="@id/settings_blur_faces_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_blur_faces_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
 
             </RelativeLayout>
 
@@ -456,7 +519,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:lines="1"
                     android:text="@string/pug_private_notifications_title"
-                    android:layout_toEndOf="@id/settings_private_notif_image" />
+                    android:layout_toEndOf="@id/settings_private_notif_image"
+                    android:layout_toStartOf="@+id/settings_private_notif_switch" />
 
                 <TextView
                     android:id="@+id/settings_private_notif_summary"
@@ -465,7 +529,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:text="@string/pug_private_notifications_on"
                     android:layout_toEndOf="@id/settings_private_notif_image"
+                    android:layout_toStartOf="@+id/settings_private_notif_switch"
                     android:layout_below="@id/settings_private_notif_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_private_notif_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
 
             </RelativeLayout>
 
@@ -494,7 +570,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:lines="1"
                     android:text="@string/pug_private_keyboard_title"
-                    android:layout_toEndOf="@id/settings_private_keyboard_image" />
+                    android:layout_toEndOf="@id/settings_private_keyboard_image"
+                    android:layout_toStartOf="@+id/settings_private_keyboard_switch" />
 
                 <TextView
                     android:id="@+id/settings_private_keyboard_summary"
@@ -503,7 +580,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:text="@string/pug_private_keyboard_on"
                     android:layout_toEndOf="@id/settings_private_keyboard_image"
+                    android:layout_toStartOf="@+id/settings_private_keyboard_switch"
                     android:layout_below="@id/settings_private_keyboard_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_private_keyboard_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
 
             </RelativeLayout>
 
@@ -532,7 +621,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:lines="1"
                     android:text="@string/pug_online_title"
-                    android:layout_toEndOf="@id/settings_show_online_image" />
+                    android:layout_toEndOf="@id/settings_show_online_image"
+                    android:layout_toStartOf="@+id/settings_show_online_switch" />
 
                 <TextView
                     android:id="@+id/settings_show_online_summary"
@@ -541,7 +631,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:text="@string/pug_online_on"
                     android:layout_toEndOf="@id/settings_show_online_image"
+                    android:layout_toStartOf="@+id/settings_show_online_switch"
                     android:layout_below="@id/settings_show_online_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_show_online_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no" />
 
             </RelativeLayout>
 

@@ -72,7 +72,7 @@ class GeneralAccountFragment : BasePreferenceFragment<GeneralAccountPresenter>()
         pm.sharedPreferencesMode = Context.MODE_PRIVATE
         pm.sharedPreferencesName = SharedPreferencesServiceImpl.PREFS_ACCOUNT + account.accountId
         setPreferenceDetails(account.config)
-        val pref = findPreference<SwitchPreference>("Account.status")
+        val pref = findPreference<SwitchPreferenceCompat>("Account.status")
         if (account.isSip && pref != null) {
             pref.title = account.alias
             val status: String = getString(if (account.isEnabled) {

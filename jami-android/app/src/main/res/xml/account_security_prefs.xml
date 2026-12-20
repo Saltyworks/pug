@@ -29,12 +29,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:key="TLS.category"
         android:title="@string/account_preferences_security_tab">
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="SRTP.keyExchange"
             android:persistent="false"
             android:title="@string/account_srtp_switch_label" />
 
-        <SwitchPreference
+        <SwitchPreferenceCompat
             android:key="TLS.enable"
             android:persistent="false"
             android:title="@string/account_tls_transport_switch_label" />
@@ -95,19 +95,19 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:persistent="false"
             android:title="@string/account_tls_negotiation_timeout_sec" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:dependency="TLS.enable"
             android:key="TLS.verifyServer"
             android:persistent="false"
             android:title="@string/account_tls_verify_server_label" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:dependency="TLS.enable"
             android:key="TLS.verifyClient"
             android:persistent="false"
             android:title="@string/account_tls_verify_client_label" />
 
-        <CheckBoxPreference
+        <SwitchPreferenceCompat
             android:dependency="TLS.enable"
             android:key="TLS.requireClientCertificate"
             android:persistent="false"

@@ -135,8 +135,8 @@ class ExtensionSettingsFragment : PreferenceFragmentCompat() {
         return preference
     }
 
-    private fun createCheckBoxPreference(preferenceModel: Map<String, String>): CheckBoxPreference {
-        val preference = CheckBoxPreference(requireContext())
+    private fun createCheckBoxPreference(preferenceModel: Map<String, String>): SwitchPreferenceCompat {
+        val preference = SwitchPreferenceCompat(requireContext())
         setPreferenceAttributes(preference, preferenceModel)
         setTwoStatePreferenceAttributes(preference, preferenceModel)
         ppds!!.addToPreferenceTypes(preferenceModel)
@@ -186,8 +186,8 @@ class ExtensionSettingsFragment : PreferenceFragmentCompat() {
         return preference
     }
 
-    private fun createSwitchPreference(preferenceModel: Map<String, String>): SwitchPreference {
-        val preference = SwitchPreference(requireContext())
+    private fun createSwitchPreference(preferenceModel: Map<String, String>): SwitchPreferenceCompat {
+        val preference = SwitchPreferenceCompat(requireContext())
         setPreferenceAttributes(preference, preferenceModel)
         setTwoStatePreferenceAttributes(preference, preferenceModel)
         return preference
