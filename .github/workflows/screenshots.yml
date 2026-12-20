@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
       tour:
-        description: Which tour to run (ui_tour, chess_tour or ludo_tour)
+        description: Which tour to run (ui_tour, chess_tour, ludo_tour or sounds_tour)
         required: false
         default: ui_tour
 
