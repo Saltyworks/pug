@@ -1,0 +1,435 @@
+--------- beginning of main
+12-20 16:16:53.345  5607  5618 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-20 16:16:53.346  5607  5618 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-20 16:16:53.346  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Trusting organization CA 46972e71b5d2db29fbdcd47fa2ee2a5a43551c60b664dce5eb995efcfe3ca6f1
+12-20 16:16:53.346  5607  5618 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-20 16:16:53.346  5607  5618 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil:  query= size=15
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nebraska volleyball 2027 roster,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=nebraska volleyball 2027 roster searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 1ee92fe3-3813-4809-bf41-ef0abcad3252
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=kate middleton christmas card,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=kate middleton christmas card searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 3a8b27cf-baf6-4354-88b7-ca3c8fccdda5
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=serbian factory explosions,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=serbian factory explosions searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 35647ba9-4129-4554-b06f-654aee9c16b0
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=csg cyber attack,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=csg cyber attack searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 5c52c560-a433-409b-9a24-b3c2b64ad13f
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=justin timberlake documentary,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=justin timberlake documentary searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: db30e54e-8a8b-4b7b-a716-4ba8487d7309
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=israel protests netanyahu,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=israel protests netanyahu searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 7fa9fb3b-a97c-4fa4-ac9a-afed07647799
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ff7 remake series director interview,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=ff7 remake series director interview searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 37e344d6-624d-4450-bc37-e78d816a414e
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-20 16:16:53.361  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 nissan skyline gtr,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=2027 nissan skyline gtr searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d103efcd-d14b-4004-8cf2-12e6ab252677
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_trun
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cyberweapon,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=cyberweapon searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: e177eca5-3be8-492e-a05a-e2978f0c1d19
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=anna archive,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=anna archive searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: b2a9a752-7ce7-4a94-b762-87480f08ef8a
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=christmas storm forecast,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=christmas storm forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: d50b88ae-de0a-4cdf-9a57-b6b659fffe09
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ac dc guitarist hospitalized,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=ac dc guitarist hospitalized searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: 30656a3b-fe92-4694-8813-bf98b867d4a5
+12-20 16:16:53.362  1075  1075 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nba trade rumors,group_id=web103219,response_id=ce204fc2-59bf-4565-a15c-6ca3ede62775,support_query_builder=false,} searchAction=nba trade rumors searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=false,suggestion_action_rpc=2,}ParentID: null targetID: c811ba73-ceeb-4340-aa45-e772607463b6
+12-20 16:16:53.367  5607  5984 I FontLog : Pulling font file for id = 3, cache size = 3 [CONTEXT service_id=132 ]
+12-20 16:16:53.369  3391  3391 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10132; state: DISABLED
+12-20 16:16:53.369  3391  3391 D CompatibilityChangeReporter: Compat change id reported: 37756858; UID 10132; state: ENABLED
+12-20 16:16:53.371  6788  6826 D conversation_module.cpp: [Account 203c8e5e3bb92dcd] Conversations loaded!
+12-20 16:16:53.371  6788  6826 I ringbuffer.cpp: Create new RingBuffer urgentRingBuffer_id
+12-20 16:16:53.372  6788  6826 I audiolayer.cpp: [audiolayer] AGC: 1, noiseReduce: auto, VAD: 1, echoCancel: audioProcessor, audioProcessor: webrtc
+12-20 16:16:53.372  6788  6826 I audiolayer.cpp: [audiolayer] setHasNativeAEC: true
+12-20 16:16:53.372  6788  6826 I audiolayer.cpp: [audiolayer] setHasNativeNS: true
+12-20 16:16:53.374  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Starting account…
+12-20 16:16:53.374  6788  6826 W jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Connecting…
+12-20 16:16:53.376  6788  6826 D jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Starting account…
+12-20 16:16:53.376  3391  3609 I A       : GMSCore Auth returned 0 accounts.
+12-20 16:16:53.376  3391  3609 I A       : GoogleOwnersProvider returned 0 accounts.
+12-20 16:16:53.382  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Using proxy server dhtproxy.jami.net:85
+12-20 16:16:53.388  6788  6806 I h71     : DaemonService started
+12-20 16:16:53.388  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Bootstrap node: bootstrap.jami.net
+12-20 16:16:53.390  3391  3391 W View    : requestLayout() improperly called by android.widget.FrameLayout{c6ad742 V.E...... ......ID 0,0-1080,525 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-20 16:16:53.393  6788  6806 D hw2     : bootstrapDaemon: At least one camera available. Initializing video...
+12-20 16:16:53.394  6788  6826 D turn_cache.cpp: [Account 203c8e5e3bb92dcd] Refresh cache for TURN server resolution
+12-20 16:16:53.395  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] DHT status: IPv4 connecting; IPv6 connecting
+12-20 16:16:53.395  6788  6864 I CameraManagerGlobal: Connecting to camera service
+12-20 16:16:53.395  6788  6806 D h30     : Unmuting. ringtone.
+--------- beginning of system
+12-20 16:16:53.396   520  2083 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10192; state: ENABLED
+12-20 16:16:53.398  6788  6788 D h30     : Unmuting. ringtone.
+12-20 16:16:53.402  6788  6814 W b7      : 203c8e5e3bb92dcd loading devices
+12-20 16:16:53.403  6788  6814 W b7      : 203c8e5e3bb92dcd loading contacts
+12-20 16:16:53.403  6788  6806 I b7      : setAccountsActive() running… true
+12-20 16:16:53.403  6788  6806 I AndroidSharedServicesService: syncAllAccounts: syncing 1 account(s)
+12-20 16:16:53.407  5607  5618 I FontLog : Received query Google Sans Text:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-20 16:16:53.407   336  6867 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.408  5607  5618 I FontLog : Query [Google Sans Text:500] resolved to {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-20 16:16:53.408   336  6866 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.408   336  6868 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.410  3391  3391 I A       : Successfully updated last shown time for signed out error.
+12-20 16:16:53.411   336  6870 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.411   336  6870 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12510
+12-20 16:16:53.411   336  6870 I resolv  : doQuery: rcode=0, ancount=1, return value=68
+12-20 16:16:53.413   336  6869 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.414  6788  6788 I rg2     : connectivityChange() true
+12-20 16:16:53.416   336  6869 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc14f10
+12-20 16:16:53.416   336  6869 I resolv  : doQuery: rcode=0, ancount=1, return value=80
+12-20 16:16:53.417  5607  5618 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-20 16:16:53.417  5607  5618 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-20 16:16:53.418  5607  5618 I FontLog : Pulling font file for id = 4, cache size = 4 [CONTEXT service_id=132 ]
+12-20 16:16:53.420   520  2083 D ConnectivityService: requestNetwork for uid/pid:10192/6788 activeRequest: null callbackRequest: 163 [NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.saltyworks.pug UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-20 16:16:53.422   520   759 D ConnectivityService: NetReassign [164 : null → 100] [c 0] [a 1] [i 0]
+12-20 16:16:53.422   520   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.saltyworks.pug UnderlyingNetworks: Null] ]
+12-20 16:16:53.422   520   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.saltyworks.pug UnderlyingNetworks: Null] ]
+12-20 16:16:53.422   520   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.saltyworks.pug UnderlyingNetworks: Null] ]
+12-20 16:16:53.422   520   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=164, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.saltyworks.pug UnderlyingNetworks: Null] ]
+12-20 16:16:53.422  6788  6788 I DaemonNetworkMonitor: Default network changed to 100
+12-20 16:16:53.422  6788  6788 I rg2     : connectivityChange() true
+12-20 16:16:53.422  6788  6788 I rg2     : networkInterfaceChanged()
+12-20 16:16:53.422  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] DHT status: IPv4 connecting; IPv6 disconnected
+12-20 16:16:53.423  6788  6806 W hw2     : JobScheduler: scheduling job
+12-20 16:16:53.424  6788  6864 D CompatibilityChangeReporter: Compat change id reported: 250678880; UID 10192; state: ENABLED
+12-20 16:16:53.424  6788  6806 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10192; state: ENABLED
+12-20 16:16:53.424  6788  6806 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10192; state: ENABLED
+12-20 16:16:53.425   520  2083 D CompatibilityChangeReporter: Compat change id reported: 271850009; UID 10192; state: ENABLED
+12-20 16:16:53.425   520  2083 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10192; state: ENABLED
+12-20 16:16:53.425   520  2083 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10192; state: ENABLED
+12-20 16:16:53.426  6788  6806 D hw2     : bootstrapDaemon: START
+12-20 16:16:53.426  6788  6806 D hw2     : bootstrapDaemon: START
+12-20 16:16:53.426  6788  6806 D b7      : registrationStateChanged: 203c8e5e3bb92dcd, TRYING, 0, 
+12-20 16:16:53.426  6788  6814 W b7      : 203c8e5e3bb92dcd loading 0 conversations: 
+12-20 16:16:53.426  6788  6814 W b7      : 203c8e5e3bb92dcd loading conversation requests
+12-20 16:16:53.427  6788  6806 I b7      : setAccountsActive() running… true
+12-20 16:16:53.427  6788  6826 W configurationmanager.cpp: received connectivity changed - attempting to re-connect enabled accounts
+12-20 16:16:53.427  6788  6826 W jamiaccount.cpp: [203c8e5e3bb92dcd] connectivityChanged
+12-20 16:16:53.427  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] DHT status: IPv4 connecting; IPv6 connecting
+12-20 16:16:53.429  6788  6806 I b7      : setAccountsActive() running… true
+12-20 16:16:53.429  6788  6826 W configurationmanager.cpp: received connectivity changed - attempting to re-connect enabled accounts
+12-20 16:16:53.430  6788  6826 W jamiaccount.cpp: [203c8e5e3bb92dcd] connectivityChanged
+12-20 16:16:53.431   336  6872 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.431   336  6874 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.431   336  6874 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12510
+12-20 16:16:53.431   336  6874 I resolv  : doQuery: rcode=0, ancount=1, return value=68
+12-20 16:16:53.432   336  6873 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.432   336  6873 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc14f10
+12-20 16:16:53.432   336  6873 I resolv  : doQuery: rcode=0, ancount=1, return value=80
+12-20 16:16:53.433   336  6875 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.434   336  6877 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.434   336  6877 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12510
+12-20 16:16:53.434   336  6877 I resolv  : doQuery: rcode=0, ancount=1, return value=68
+12-20 16:16:53.434   336  6876 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.434   336  6876 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc14f10
+12-20 16:16:53.434   336  6876 I resolv  : doQuery: rcode=0, ancount=1, return value=80
+12-20 16:16:53.437  6788  6864 W qb0     : Loading video devices: found 1
+12-20 16:16:53.437  6788  6864 W qb0     : JamiServiceJNI.addVideoDevice init 1
+12-20 16:16:53.439  6788  6864 D qb0     : getCameraInfo: 1 min size: 720x480
+12-20 16:16:53.440  3391  3391 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-20 16:16:53.442  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] DHT status: IPv4 connecting; IPv6 disconnected
+12-20 16:16:53.446  6788  6826 E video_device_impl.cpp: AndroidVideo: Unable to find a known format to use
+12-20 16:16:53.447  6788  6864 D wg2     : setParameters: 1, 17, 640, 480, 30
+12-20 16:16:53.447  6788  6864 W qb0     : setParameters() 1 17 640 480 30 0
+12-20 16:16:53.451  6788  6864 D qb0     : getCameraInfo: desktop min size: 720x480
+12-20 16:16:53.451  6788  6864 D qb0     : fillCameraInfo >> Screen sharing resolution set to: 352x720
+12-20 16:16:53.451  6788  6826 E video_device_impl.cpp: AndroidVideo: Unable to find a known format to use
+12-20 16:16:53.451  6788  6864 D wg2     : setParameters: desktop, 17, 352, 720, 0
+12-20 16:16:53.451  6788  6864 W qb0     : setParameters() desktop 17 352 720 0 0
+12-20 16:16:53.452  6788  6826 I videomanager.cpp: Setting default device to 1
+12-20 16:16:53.452  6788  6864 W qb0     : Found max resolution: 640x480
+12-20 16:16:53.452  6788  6864 W qb0     : onCameraAvailable 1
+12-20 16:16:53.474  3391  4422 W LocationOracle: getBestLocation(): no location is available
+12-20 16:16:53.475  3391  3752 I NetworkRecognitionRnr: Using pair HTTP connection
+12-20 16:16:53.476  3391  4420 I A       : [Upload] Connected
+12-20 16:16:53.478  3391  3590 W LocationOracle: No location returned by GMS core getLastLocation()
+12-20 16:16:53.479  3391  4420 I NetworkRecognitionRnr: Using pair HTTP connection
+12-20 16:16:53.479  3391  4422 I A       : [Upload] Connected
+12-20 16:16:53.480  6788  6826 D upnp_context.cpp: Connectivity change check: Host address 10.0.2.16
+12-20 16:16:53.480  6788  6826 D upnp_context.cpp: Connectivity changed. Clear the IGDs and restart
+12-20 16:16:53.480  6788  6826 D upnp_context.cpp: Stopping UPnP context
+12-20 16:16:53.480  6788  6826 D upnp_context.cpp: Starting UPnP context
+12-20 16:16:53.481  6788  6826 D pupnp.cpp: PUPnP: Successfully unregistered client
+12-20 16:16:53.481  6788  6826 D pupnp.cpp: PUPnP: Start search for IGD. Attempt 1
+12-20 16:16:53.481  6788  6826 D pupnp.cpp: PUPnP: Successfully registered client
+12-20 16:16:53.481  6788  6826 D pupnp.cpp: PUPnP: Send IGD search request
+12-20 16:16:53.483  6788  6826 D upnp_context.cpp: IGD Discovery started
+12-20 16:16:53.494  3391  3391 E A       : onError
+12-20 16:16:53.494  3391  3391 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-20 16:16:53.494  3391  3391 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-20 16:16:53.494  3391  3391 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-20 16:16:53.494  3391  3391 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-20 16:16:53.494  3391  3391 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-20 16:16:53.494  3391  3391 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-20 16:16:53.494  3391  3391 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-20 16:16:53.494  3391  3391 E A       : 	... 15 more
+12-20 16:16:53.494  3391  3391 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-20 16:16:53.494  3391  3391 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-20 16:16:53.494  3391  3391 E A       : 	... 12 more
+12-20 16:16:53.494  3391  3391 W A       : Failed to sync device settings.
+12-20 16:16:53.494  3391  3391 I A       : Retrying to sync device settings.
+12-20 16:16:53.497   520  1502 W JobScheduler: Job didn't exist in JobStore: ff369c5 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-20 16:16:53.502  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:53.503  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:53.525   336  6868 I resolv  : res_nsend: used send_dg 89 terrno: 0
+12-20 16:16:53.525   336  6868 I resolv  : doQuery: rcode=0, ancount=2, return value=89
+12-20 16:16:53.525   336  6879 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.525   336  6879 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12eb0
+12-20 16:16:53.525   336  6879 I resolv  : doQuery: rcode=0, ancount=2, return value=89
+12-20 16:16:53.528   336  6880 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.529   336  6881 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.555   520   609 D ActivityManager: freezing 3082 com.google.android.gms.unstable
+12-20 16:16:53.640   336  6881 I resolv  : res_nsend: used send_dg 113 terrno: 0
+12-20 16:16:53.640   336  6881 I resolv  : doQuery: rcode=0, ancount=2, return value=113
+12-20 16:16:53.640   336  6882 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.640   336  6882 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc15730
+12-20 16:16:53.641   336  6882 I resolv  : doQuery: rcode=0, ancount=2, return value=113
+12-20 16:16:53.644  6788  6826 D turn_cache.cpp: [Account 203c8e5e3bb92dcd] Cache refreshed for TURN resolution
+12-20 16:16:53.655  6788  6826 E turn_cache.cpp: Connection to 2607:5300:60:1fb3::1 failed - reset
+12-20 16:16:53.655  6788  6826 W turn_cache.cpp: [Account 203c8e5e3bb92dcd] Cache for TURN resolution failed.
+12-20 16:16:53.747  6788  6826 I jamiaccount.cpp: [Account 203c8e5e3bb92dcd] DHT status: IPv4 connected; IPv6 disconnected
+12-20 16:16:53.747  6788  6826 W jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Connected
+12-20 16:16:53.747  6788  6826 D turn_cache.cpp: [Account 203c8e5e3bb92dcd] Refresh cache for TURN server resolution
+12-20 16:16:53.748   336  6885 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.748   336  6886 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.748   336  6886 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12eb0
+12-20 16:16:53.748   336  6886 I resolv  : doQuery: rcode=0, ancount=2, return value=89
+12-20 16:16:53.748   336  6887 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:53.748   336  6887 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7308afc12eb0
+12-20 16:16:53.748   336  6887 I resolv  : doQuery: rcode=0, ancount=2, return value=89
+12-20 16:16:53.749   336  6888 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-20 16:16:53.749   336  6889 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.749   336  6889 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc15730
+12-20 16:16:53.749   336  6889 I resolv  : doQuery: rcode=0, ancount=2, return value=113
+12-20 16:16:53.749   336  6890 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:53.749   336  6890 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc15730
+12-20 16:16:53.749   336  6890 I resolv  : doQuery: rcode=0, ancount=2, return value=113
+12-20 16:16:53.765  6788  6826 W namedirectory.cpp: [NameDirectory] No HTTP response from https://ns.jami.net; resolving the host again
+12-20 16:16:53.765  6788  6826 E namedirectory.cpp: Address lookup for c2b19456b66b4ea57af039d7a22f66d5e9286e95 on https://ns.jami.net failed with code=0
+12-20 16:16:53.923  6788  6826 D turn_cache.cpp: [Account 203c8e5e3bb92dcd] Cache refreshed for TURN resolution
+12-20 16:16:53.923  6788  6826 E turn_cache.cpp: Connection to 192.99.0.8 failed - reset
+12-20 16:16:53.923  6788  6826 W turn_cache.cpp: [Account 203c8e5e3bb92dcd] Cache for TURN resolution failed.
+12-20 16:16:53.924  6788  6826 D upnp_context.cpp: Setting the known public address to 20.112.69.144
+12-20 16:16:53.943  6788  6806 D b7      : registrationStateChanged: 203c8e5e3bb92dcd, REGISTERED, 0, 
+12-20 16:16:53.943  6788  6826 E turn_cache.cpp: Connection to 2607:5300:60:1fb3::1 failed - reset
+12-20 16:16:53.943  6788  6826 W turn_cache.cpp: [Account 203c8e5e3bb92dcd] Cache for TURN resolution failed.
+12-20 16:16:53.947   520  3689 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-20 16:16:53.983  6788  6826 D upnp_context.cpp: IGD Discovery ended
+12-20 16:16:54.054  6788  6826 W jamiaccount.cpp: [Account 203c8e5e3bb92dcd] Identity announcement succeeded
+12-20 16:16:54.056  6788  6826 I archive_account_manager.cpp: [Account 203c8e5e3bb92dcd] Building device sync from 909ff271f5f76353122738c92f02e3b6857b8f96f2e372965b90ce351ebc2fc6
+12-20 16:16:54.057  6788  6826 W sync_module.cpp: [Account 203c8e5e3bb92dcd] [device 0000000000000000000000000000000000000000000000000000000000000000] no sync connection.
+12-20 16:16:54.373  6788  6826 D account_manager.cpp: [Account 203c8e5e3bb92dcd] device announced at c2b19456b66b4ea57af039d7a22f66d5e9286e95
+12-20 16:16:55.506   520  2082 D ConnectivityService: requestNetwork for uid/pid:10132/3391 activeRequest: null callbackRequest: 165 [NetworkRequest [ REQUEST id=165, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-20 16:16:55.509   336   374 I netd    : networkSetPermissionForNetwork(101, 0) <1.06ms>
+12-20 16:16:55.513   520   759 D ConnectivityService: NetReassign [165 : null → 101] [c 1] [a 2] [i 3]
+12-20 16:16:55.513   520   759 D ConnectivityService: reportNetworkConnectivity(100, false) by 10132
+12-20 16:16:55.513   988  2652 D NetworkMonitor/100: Forcing reevaluation for UID 10132. Dns signal count: 0
+12-20 16:16:55.515   988  6895 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.515   988  6894 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.516   988  6895 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.516   988  6894 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.516   336  6896 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-20 16:16:55.516   336  6896 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc13f90
+12-20 16:16:55.517   336  6897 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-20 16:16:55.517   336  6897 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73081fc1dc30
+12-20 16:16:55.519   336  6898 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-20 16:16:55.519   336  6899 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-20 16:16:55.519   336  6899 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73079fc1ad90
+12-20 16:16:55.523   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.524   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.524   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.524   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.525   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.525   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.525   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.526   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.526   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.526   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.527   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.527   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.527   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.527   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.528   336  6898 I resolv  : res_nsend: used send_dg 92 terrno: 0
+12-20 16:16:55.529   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.529   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.529   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.530   988  6894 D NetworkMonitor/100: PROBE_DNS www.google.com 14ms OK 142.251.156.119,142.251.151.119,142.251.152.119,142.251.157.119,142.251.154.119,142.251.155.119,142.251.153.119,142.251.150.119,2001:4860:4826:7700::,2001:4860:4829:7700::,2001:4860:4827:7700::,2001:4860:4828:7700::,2001:4860:482d:7700::,2001:4860:482b:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::
+12-20 16:16:55.530   988   988 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 16:16:55.531   988  6895 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 15ms OK 142.251.150.120,2001:4860:4826:7800::
+12-20 16:16:55.531   336  6900 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-20 16:16:55.531   336  6901 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:55.531   336  6902 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-20 16:16:55.531   336  6901 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73081fc1dc30
+12-20 16:16:55.531   336  6903 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:55.532   336  6905 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-20 16:16:55.532   336  6903 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73079fc1ad90
+12-20 16:16:55.532   336  6903 I resolv  : doQuery: rcode=0, ancount=8, return value=272
+12-20 16:16:55.532   336  6901 I resolv  : doQuery: rcode=0, ancount=8, return value=368
+12-20 16:16:55.532   336  6905 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc14650
+12-20 16:16:55.532   336  6905 I resolv  : doQuery: rcode=0, ancount=1, return value=92
+12-20 16:16:55.532   336  6904 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-20 16:16:55.532   336  6904 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x73072fc13f90
+12-20 16:16:55.532   336  6904 I resolv  : doQuery: rcode=0, ancount=1, return value=104
+12-20 16:16:55.532   988  6894 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.533   988  6895 D TrafficStats: tagSocket(109) with statsTag=0xffffff81, statsUid=-1
+12-20 16:16:55.553   988  6895 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=23ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 20 Dec 2026 16:16:55 GMT], X-Android-Received-Millis=[1797783415553], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797783415540]}
+12-20 16:16:55.564   988  6894 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=33ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Sun, 20 Dec 2026 16:16:55 GMT], X-Android-Received-Millis=[1797783415563], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797783415554]}
+12-20 16:16:55.565   988  6893 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=50ms
+12-20 16:16:55.565   520   759 D ConnectivityService: [100 WIFI] validation passed
+--------- beginning of kernel
+12-20 16:16:56.707     0     0 I logd    : logdr: UID=0 GID=0 PID=6906 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-20 16:16:56.719     0     0 I logd    : logdr: UID=0 GID=0 PID=6909 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-20 16:16:57.159  3391  4421 W A       : [Download] response code: 400
+12-20 16:16:57.654   520  2082 D OomAdjuster: Not killing cached processes
+12-20 16:16:58.016  6788  6912 D ProfileInstaller: Skipping profile installation for com.saltyworks.pug
+12-20 16:16:58.621  6913  6913 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-20 16:16:58.625  6913  6913 I AndroidRuntime: Using default boot image
+12-20 16:16:58.625  6913  6913 I AndroidRuntime: Leaving lock profiling enabled
+12-20 16:16:58.627  6913  6913 I app_process: Core platform API reporting enabled, enforcing=false
+12-20 16:16:58.628  6913  6913 I app_process: Using CollectorTypeCC GC.
+12-20 16:16:58.680  6913  6913 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-20 16:16:58.687  6913  6913 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-20 16:16:58.687  6913  6913 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-20 16:16:58.691  6913  6913 W app_process: Unexpected CPU variant for x86: x86_64.
+12-20 16:16:58.691  6913  6913 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-20 16:16:58.693  6913  6913 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-20 16:16:58.693  6913  6913 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-20 16:16:58.703  6913  6913 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-20 16:16:58.705  6913  6913 D UiAutomationConnection: Created on user UserHandle{0}
+12-20 16:16:58.705  6913  6913 I UiAutomation: Initialized for user 0 on display 0
+12-20 16:16:58.705  6913  6913 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-20 16:16:58.706   520   591 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-20 16:16:58.706   520   591 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-20 16:16:58.708   520   591 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 16:16:58.708  6913  6927 V UiAutomation: Init UiAutomation@85cae21[id=26, displayId=0, flags=0]
+12-20 16:16:58.709  1672  6779 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-20 16:16:58.709  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:58.710  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 16:16:58.710  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-20 16:16:58.711   829   829 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-20 16:16:58.713  3391  3601 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-20 16:16:58.713  3391  3601 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-20 16:16:58.714  1677  6709 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-20 16:16:58.715  1677  2195 I A       : Unsubscribed to apa or classic variant change.
+12-20 16:16:58.715  1677  6709 I A       : [Memory] eligibility: StashEligibility{4}
+12-20 16:16:58.718   520   520 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-20 16:16:58.719   520  2083 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 16:16:58.719  1672  6779 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:58.720  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 16:16:58.721  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-20 16:16:58.721   829   829 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-20 16:16:59.723   520   591 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10161; state: DISABLED
+12-20 16:16:59.728  6913  6913 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@45bea; boundsInParent: Rect(0, 0 - 0, 49); boundsInScreen: Rect(99, 378 - 99, 427); boundsInWindow: Rect(99, 378 - 99, 427); packageName: com.google.android.apps.nexuslauncher; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.nexuslauncher:id/subtitle_text; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-20 16:16:59.732  6913  6913 W AccessibilityNodeInfoDumper: Fetch time: 10ms
+12-20 16:16:59.734   520  2082 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-20 16:16:59.734   520  2082 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-20 16:16:59.734  1672  6779 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:16:59.735  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-20 16:16:59.735  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-20 16:16:59.736   829   829 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-20 16:16:59.737  6913  6913 D AndroidRuntime: Shutting down VM
+12-20 16:16:59.748  3391  3590 I A       : NGA enabled in interactor.
+12-20 16:16:59.748  3391  3590 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-20 16:16:59.750  1677  6307 I A       : Initializing all components
+12-20 16:16:59.756  1677  6307 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-20 16:16:59.756  1677  6307 I A       : [Memory] eligibility: StashEligibility{6}
+12-20 16:16:59.756  1677  2197 I A       : onIsEnabledChanged, isEnabled: false
+12-20 16:16:59.756  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.756  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 I A       : onOpaVisibilityChanged: false
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.760  1677  2197 I A       : Setting session to type: NO_SESSION
+12-20 16:16:59.760  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.761  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.761  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.761  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.761  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.761  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-20 16:16:59.764  1677  2197 I A       : onDisabled. Registered: false
+12-20 16:16:59.766   520   520 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-20 16:16:59.766  1677  2197 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-20 16:16:59.766  1677  2197 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-20 16:16:59.766  1677  2197 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-20 16:16:59.767  1677  2197 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-20 16:16:59.767  1677  2197 I NgaEntryPointEventSendr: setupConnection
+12-20 16:16:59.768  1677  2195 I A       : Initialize
+12-20 16:16:59.768  1677  2195 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-20 16:16:59.769  1677  2195 I A       : on opa visibility changed false
+12-20 16:16:59.770  1677  2197 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-20 16:16:59.773  1677  2195 I A       : on opa visibility changed false
+12-20 16:16:59.774  3391  3391 I A       : Creating pss binder().
+12-20 16:16:59.777  1677  2195 I NgaEntryPointEventSendr: onServiceConnected
+12-20 16:16:59.777  3391  5214 I A       : Calling beginBinderSession().
+12-20 16:16:59.784  1677  2197 I A       : Successfully initialized all components
+12-20 16:16:59.786  3391  5214 I A       : beginBinderSession(): calling binder
+12-20 16:16:59.786  1677  2195 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-20 16:16:59.789   520  1955 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-20 16:16:59.808  1677  2195 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-20 16:16:59.808  3391  4421 I PBSessionCacheImpl: Deleted sessionId[14915573502451768] from persistence.
+12-20 16:16:59.809  3391  3594 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-20 16:16:59.811  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:59.811  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:59.811  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:59.811  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:16:59.812  3391  3594 W SearchServiceCore: Abort, client detached.
+12-20 16:17:00.027  1672  2104 I AiAiEcho: Predicting[0]: 
+12-20 16:17:00.027  1672  2104 I AiAiEcho: EchoTargets: 
+12-20 16:17:00.027  1672  2104 I AiAiEcho: Filtered by AiAi flag check: 
+12-20 16:17:00.027  1672  2104 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-20 16:17:00.027  1672  2104 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-20 16:17:00.029   829   904 D EGL_emulation: app_time_stats: avg=6965.43ms min=6965.43ms max=6965.43ms count=1
+12-20 16:17:00.039   829   829 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-20 16:17:00.629   520   609 D ActivityManager: freezing 1653 android.process.acore
+12-20 16:17:00.629   520   609 D ActivityManager: freezing 4620 com.google.android.apps.messaging
+12-20 16:17:00.630   520   609 D ActivityManager: freezing 1544 com.google.android.apps.wellbeing
+12-20 16:17:00.630   520   609 D ActivityManager: freezing 2134 android.process.media
+12-20 16:17:00.630   520   609 D ActivityManager: freezing 4036 com.google.android.configupdater
+12-20 16:17:00.656  6933  6933 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-20 16:17:00.656  6933  6933 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-20 16:17:00.669   137   137 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-20 16:17:00.834     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-20 16:17:00.672  6933  6934 I Gralloc4: mapper 4.x is not supported
+12-20 16:17:01.277   829   829 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
