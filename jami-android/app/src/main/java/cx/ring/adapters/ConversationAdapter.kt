@@ -1123,6 +1123,8 @@ class ConversationAdapter(
             convActionFileSave.isVisible = isFileMenu
             convActionFileDelete.isVisible = isFileMenu
             convActionCopyText.isVisible = !isDeleted && interaction !is DataTransfer
+            convActionTranslate.isVisible = !isDeleted && interaction !is DataTransfer
+                && !interaction.body.isNullOrBlank() && cx.ring.utils.PugTranslate.isAvailable(view.context)
             updateActions()
             convActionHistory.isVisible = !isDeleted && history.size > 1
             root.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
@@ -1232,6 +1234,11 @@ class ConversationAdapter(
             convActionCopyText.setOnClickListener {
                 conversationFragment.requireContext()
                     .let { copyAndShow(it, it.getString(R.string.clip_message), interaction.body) }
+                popupWindow.dismiss()
+            }
+
+            convActionTranslate.setOnClickListener { v ->
+                interaction.body?.let { body -> cx.ring.utils.PugTranslate.translate(v.context, body) }
                 popupWindow.dismiss()
             }
 

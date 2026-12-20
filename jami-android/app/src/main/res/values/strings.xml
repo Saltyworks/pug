@@ -1007,6 +1007,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_screen_recording_alert">🎥 is recording the screen in this chat</string>
     <!-- Pug app lock -->
     <string name="pug_privacy">Privacy</string>
+    <string name="pug_translate">Translate</string>
+    <string name="pug_language_title">Language</string>
+    <string name="pug_language_system">Phone language</string>
     <string name="pug_lock_title">App lock</string>
     <string name="pug_lock_off">Off. Lock Pug with a PIN, password or pattern.</string>
     <string name="pug_lock_on">On, with a %1$s</string>

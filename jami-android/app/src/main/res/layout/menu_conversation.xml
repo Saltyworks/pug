@@ -118,6 +118,21 @@
             app:drawableStartCompat="@drawable/baseline_content_copy_16" />
 
         <TextView
+            android:id="@+id/conv_action_translate"
+            style="@style/TextAppearance.Material3.LabelMedium"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/conversation_menu_item_height"
+            android:background="?selectableItemBackground"
+            android:clickable="true"
+            android:drawablePadding="16dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:text="@string/pug_translate"
+            android:textColor="@color/text_color"
+            app:drawableStartCompat="@drawable/baseline_translate_16" />
+
+        <TextView
             android:id="@+id/conv_action_share"
             style="@style/TextAppearance.Material3.LabelMedium"
             android:layout_width="match_parent"

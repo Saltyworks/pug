@@ -97,6 +97,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:name="android.hardware.type.pc"
         android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TRANSLATE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+    </queries>
+
     <application
         android:appCategory="social"
         android:allowBackup="@bool/system_backup_enabled"
@@ -571,6 +581,15 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <activity android:name=".linkdevice.view.LinkDeviceImportSideActivity"
             android:theme="@style/AppThemeBase"
             android:exported="false"/>
+
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
 
     </application>
 

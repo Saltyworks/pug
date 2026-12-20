@@ -17,25 +17,25 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <resources>
     <!-- Call error -->
-    <string name="call_error">Došlo je do greške pri pokretanju poziva.</string>
-    <string name="call_error_no_microphone">Poziv je otkazan. Nije otkriven mikrofon.</string>
-    <string name="call_error_no_camera_no_microphone">Poziv je otkazan. Nije otkrivena kamera ili mikrofon.</string>
-    <string name="screen_sharing_error">Desila se greška prilikom pokretanja deljenja ekrana.</string>
+    <string name="call_error">Дошло је до грешке при покретању позива.</string>
+    <string name="call_error_no_microphone">Позив је отказан. Није откривен микрофон.</string>
+    <string name="call_error_no_camera_no_microphone">Позив је отказан. Није откривена камера или микрофон.</string>
+    <string name="screen_sharing_error">Дошло је до грешке при покретању дељења екрана.</string>
 
     <!-- SipCalls -->
-    <string name="call_human_state_searching">Traži</string>
-    <string name="call_human_state_incoming">Dolazni</string>
-    <string name="call_human_state_connecting">Povezivanje</string>
-    <string name="call_human_state_ringing">Zvoni</string>
-    <string name="call_human_state_current">Priča</string>
-    <string name="call_human_state_hungup">Završeno</string>
-    <string name="call_human_state_busy">Zauzeto</string>
-    <string name="call_human_state_failure">Neuspešno</string>
-    <string name="call_human_state_hold">Pauziraj</string>
-    <string name="call_human_state_over">Završeno</string>
+    <string name="call_human_state_searching">Претрага</string>
+    <string name="call_human_state_incoming">Долазни</string>
+    <string name="call_human_state_connecting">Повезивање</string>
+    <string name="call_human_state_ringing">Звони</string>
+    <string name="call_human_state_current">Прича</string>
+    <string name="call_human_state_hungup">Готово</string>
+    <string name="call_human_state_busy">Заузето</string>
+    <string name="call_human_state_failure">Неуспешно</string>
+    <string name="call_human_state_hold">На чекању</string>
+    <string name="call_human_state_over">Готово</string>
     <!-- Conferences -->
-    <string name="call_moderator">Moderator</string>
-    <string name="call_muted">Isključen zvuk</string>
-    <string name="call_handRaised">Podignuta ruka</string>
+    <string name="call_moderator">Модератор</string>
+    <string name="call_muted">Искључен звук</string>
+    <string name="call_handRaised">Подигнута рука</string>
 
 </resources>

@@ -24,6 +24,10 @@ android {
     compileSdk = 37
     buildToolsVersion = "37.0.0"
     ndkVersion = "30.0.16248370"
+    androidResources {
+        // Pug ships only these languages: English, Croatian, Serbian (Cyrillic), Russian, Bosnian, Macedonian
+        localeFilters += listOf("en", "hr", "sr", "ru", "bs", "mk")
+    }
     defaultConfig {
         applicationId = pugAppId
         minSdk = 26

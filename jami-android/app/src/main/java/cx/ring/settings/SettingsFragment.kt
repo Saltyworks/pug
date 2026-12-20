@@ -141,6 +141,9 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsLanguage.setOnClickListener {
+                cx.ring.utils.PugLanguage.showPicker(requireContext()) { updatePugRows() }
+            }
             settingsPrivateNotif.setOnClickListener {
                 val c = requireContext()
                 cx.ring.utils.PugPrivacy.setHideNotificationText(c, !cx.ring.utils.PugPrivacy.hideNotificationText(c))
@@ -611,6 +614,7 @@ class SettingsFragment :
         binding.settingsShowOnlineSummary.setText(if (cx.ring.utils.PugPrivacy.showOnline(context))
             R.string.pug_online_on else R.string.pug_online_off)
         binding.settingsAutoWipeSummary.text = cx.ring.utils.PugAutoWipe.summary(context)
+        binding.settingsLanguageSummary.text = cx.ring.utils.PugLanguage.currentLabel(context)
     }
 
     override fun onResume() {
