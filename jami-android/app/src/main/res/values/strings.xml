@@ -1010,4 +1010,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_update_later">Later</string>
     <string name="pug_update_skip">Skip this version</string>
     <string name="pug_update_downloading">Downloading the update…</string>
+    <string name="pug_tab_messages">Messages</string>
+    <string name="pug_tab_contacts">Contacts</string>
+    <string name="pug_tab_account">Account</string>
+    <string name="pug_tab_settings">Settings</string>
 </resources>

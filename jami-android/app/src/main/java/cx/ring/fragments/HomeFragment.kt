@@ -291,6 +291,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
             if (newState === TransitionState.HIDDEN) { // Hidden
                 // Hide floating button to avoid weird animation
                 newSwarmFab.isVisible = true
+                bottomNav.isVisible = true
                 pendingSearchQuery = null
 
                 searchDisposable?.dispose()
@@ -302,12 +303,24 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
                     requireContext(), R.drawable.baseline_arrow_back_24
                 )
                 newSwarmFab.isVisible = false
+                bottomNav.isVisible = false
                 startSearch()
             }
         }
 
         // Setup floating button.
         newSwarmFab.setOnClickListener { showNewConversationSheet() }
+
+        // Tab bar: Messages is the home list, the other tabs open their screens.
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.tab_messages -> true
+                R.id.tab_contacts -> { expandSearchActionView(); false }
+                R.id.tab_account -> { (activity as? HomeActivity)?.goToAccountSettings(); false }
+                R.id.tab_settings -> { (activity as? HomeActivity)?.goToAdvancedSettings(); false }
+                else -> false
+            }
+        }
 
         // Setup donation card
         donationCard.donationCard.visibility = View.GONE
@@ -461,6 +474,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         binding.invitationCard.invitationSummary.isVisible = false
         binding.fragmentContainer.isVisible = false
         binding.newSwarmFab.isVisible = false
+        binding.bottomNav.isVisible = false
         binding.conversationFilterBar.filterAll.isVisible = !pendingFeeds
         binding.conversationFilterBar.filterContacts.isVisible = !pendingFeeds
         binding.conversationFilterBar.filterGroups.isVisible = !pendingFeeds
@@ -518,6 +532,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         binding.searchBar.isVisible = true
         binding.invitationCard.invitationSummary.isVisible = true
         binding.newSwarmFab.isVisible = true
+        binding.bottomNav.isVisible = true
         binding.fragmentContainer.isVisible = true
         binding.conversationFilterBar.filterAll.isVisible = true
         binding.conversationFilterBar.filterContacts.isVisible = true
