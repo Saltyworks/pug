@@ -26,6 +26,12 @@ def shot(name):
             break
         adb("shell", "input", "tap", str(p[0]), str(p[1]))
         time.sleep(3)
+    # The backup reminder covers the home screen; choose "Later".
+    if find(text="Back up your account?"):
+        p = find(text="Later")
+        if p:
+            adb("shell", "input", "tap", str(p[0]), str(p[1]))
+            time.sleep(2)
     os.makedirs(os.path.join(OUT, MODE), exist_ok=True)
     with open(os.path.join(OUT, MODE, name + ".png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
