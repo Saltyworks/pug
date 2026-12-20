@@ -36,6 +36,9 @@ import androidx.fragment.app.FragmentTransaction
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.BuildConfig
 import cx.ring.R
+import cx.ring.applock.PugAppLockSettings
+import cx.ring.utils.PugVoiceChanger
+import androidx.activity.result.contract.ActivityResultContracts
 import cx.ring.application.JamiApplication
 import cx.ring.client.LogsActivity
 import cx.ring.client.PushNotificationLogsActivity
@@ -130,6 +133,12 @@ class SettingsFragment :
                 if (JamiService.getPluginsEnabled()) {
                     goToExtensionsListSettings()
                 }
+            }
+            settingsAppLock.setOnClickListener {
+                PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
+            }
+            settingsVoiceChanger.setOnClickListener {
+                PugVoiceChanger.showPicker(requireContext()) { updatePugRows() }
             }
             settingsDarkTheme.setOnCheckedChangeListener { _, isChecked: Boolean ->
                 presenter.darkMode = isChecked
@@ -539,6 +548,23 @@ class SettingsFragment :
         binding?.toolbar?.title = title
     }
     //=============== AppBar management end ===================
+
+    private val appLockSetup = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK)
+            PugAppLockSettings.onSetupDone(requireContext(), ::updatePugRows)
+    }
+
+    private fun updatePugRows() {
+        val binding = binding ?: return
+        val context = context ?: return
+        binding.settingsAppLockSummary.text = PugAppLockSettings.summary(context)
+        binding.settingsVoiceChangerSummary.text = PugVoiceChanger.currentLabel(context)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updatePugRows()
+    }
 
     companion object {
         val TAG = SettingsFragment::class.simpleName!!

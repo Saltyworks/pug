@@ -70,7 +70,12 @@ object PugVoiceChanger {
     }
 
     /** Shows the list of voices. The choice applies to calls and voice messages at once. */
-    fun showPicker(context: Context) {
+    fun currentLabel(context: Context): String {
+        val name = current(context)
+        return context.getString(voices.first { it.first == name }.second)
+    }
+
+    fun showPicker(context: Context, onChanged: () -> Unit = {}) {
         val selected = voices.indexOfFirst { it.first == current(context) }.coerceAtLeast(0)
         MaterialAlertDialogBuilder(context)
             .setTitle(R.string.pug_voice_title)
@@ -78,6 +83,7 @@ object PugVoiceChanger {
                 set(context, voices[which].first)
                 Toast.makeText(context, context.getString(R.string.pug_voice_set, context.getString(voices[which].second)), Toast.LENGTH_SHORT).show()
                 dialog.dismiss()
+                onChanged()
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()

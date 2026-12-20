@@ -1005,6 +1005,36 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Pug screenshot alerts, sent as a message from the person who captured the chat -->
     <string name="pug_screenshot_alert">📸 took a screenshot of this chat</string>
     <string name="pug_screen_recording_alert">🎥 is recording the screen in this chat</string>
+    <!-- Pug app lock -->
+    <string name="pug_privacy">Privacy</string>
+    <string name="pug_lock_title">App lock</string>
+    <string name="pug_lock_off">Off. Lock Pug with a PIN, password or pattern.</string>
+    <string name="pug_lock_on">On, with a %1$s</string>
+    <string name="pug_lock_on_biometric">On, with a %1$s or fingerprint and face</string>
+    <string name="pug_lock_type_pin">PIN</string>
+    <string name="pug_lock_type_password">Password</string>
+    <string name="pug_lock_type_pattern">Pattern</string>
+    <string name="pug_lock_choose_type">Lock Pug with</string>
+    <string name="pug_lock_change">Change PIN, password or pattern</string>
+    <string name="pug_lock_turn_off">Turn off app lock</string>
+    <string name="pug_lock_biometric_turn_on">Also unlock with fingerprint or face</string>
+    <string name="pug_lock_biometric_turn_off">Stop using fingerprint or face</string>
+    <string name="pug_lock_biometric_offer_title">Use fingerprint or face?</string>
+    <string name="pug_lock_biometric_offer">Unlock Pug with your fingerprint or face, and keep your PIN, password or pattern as a backup.</string>
+    <string name="pug_lock_biometric_yes">Use it</string>
+    <string name="pug_lock_biometric_no">Not now</string>
+    <string name="pug_lock_biometric_subtitle">Use your fingerprint or face to open Pug</string>
+    <string name="pug_lock_use_biometric">Use fingerprint or face</string>
+    <string name="pug_lock_locked">Pug is locked</string>
+    <string name="pug_lock_enter">Enter your %1$s</string>
+    <string name="pug_lock_choose">Choose a %1$s</string>
+    <string name="pug_lock_confirm">Confirm your %1$s</string>
+    <string name="pug_lock_length_hint">Use at least 4 characters.</string>
+    <string name="pug_lock_pattern_hint">Connect at least 4 dots.</string>
+    <string name="pug_lock_mismatch">They didn’t match. Try again.</string>
+    <string name="pug_lock_wrong">Wrong, try again.</string>
+    <string name="pug_lock_next">Next</string>
+    <string name="pug_lock_unlock">Unlock</string>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>

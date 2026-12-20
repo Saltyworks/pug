@@ -499,6 +499,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:exported="false"
             android:theme="@style/LeanbackPreferences" />
 
+        <activity
+            android:name=".applock.PugLockActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.file_provider"
