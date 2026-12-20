@@ -9,7 +9,9 @@
 package cx.ring.utils
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
 import java.util.Calendar
@@ -59,6 +61,44 @@ object PugHoliday {
         else -> Calendar.getInstance().let { onDate(it.get(Calendar.MONTH) + 1, it.get(Calendar.DAY_OF_MONTH)) }
     }
 
+    private val launchers = mapOf(
+        Holiday.NONE to "cx.ring.client.LauncherDefault",
+        Holiday.CHRISTMAS to "cx.ring.client.LauncherSanta",
+        Holiday.HALLOWEEN to "cx.ring.client.LauncherWitch",
+        Holiday.NEW_YEAR to "cx.ring.client.LauncherNewYear",
+    )
+
+    /**
+     * Shows the app icon that fits today: the pug in a Santa hat, a witch hat or a top hat on
+     * holidays, the plain pug otherwise. Android only lets a running app do this, so it happens
+     * when Pug is opened.
+     */
+    fun syncIcon(context: Context) {
+        val wanted = current(context)
+        val pm = context.packageManager
+        try {
+            // Switch the wanted icon on first, so there is never a moment without one.
+            for (holiday in listOf(wanted) + launchers.keys.filter { it != wanted }) {
+                val component = ComponentName(context.packageName, launchers.getValue(holiday))
+                val on = holiday == wanted
+                val state = pm.getComponentEnabledSetting(component)
+                val isOn = when (state) {
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                    PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> holiday == Holiday.NONE
+                    else -> false
+                }
+                if (isOn != on) pm.setComponentEnabledSetting(
+                    component,
+                    if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                    PackageManager.DONT_KILL_APP
+                )
+            }
+        } catch (e: Exception) {
+            android.util.Log.w("PugHoliday", "Could not change the app icon", e)
+        }
+    }
+
     private fun label(context: Context, mode: String): String = context.getString(
         when (mode) {
             OFF -> R.string.pug_holiday_off
@@ -80,6 +120,7 @@ object PugHoliday {
                 dialog.dismiss()
                 if (which != selected) {
                     prefs(activity).edit().putString(KEY, modes[which]).apply()
+                    syncIcon(activity.applicationContext)
                     activity.recreate()
                 }
             }
