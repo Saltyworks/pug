@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug stories -->
+<resources>
+    <string name="story_my_story">Моја прича</string>
+    <string name="story_you">Ти</string>
+    <string name="story_add_title">Додај у своју причу</string>
+    <string name="story_add_camera">Усликај фотографију</string>
+    <string name="story_add_video">Сними видео</string>
+    <string name="story_add_gallery">Изабери из галерије</string>
+    <string name="story_add_text">Напиши текстуалну причу</string>
+    <string name="story_privacy_title">Приватност прича</string>
+    <string name="story_row_description">Приче</string>
+    <string name="story_caption_hint">Додај опис…</string>
+    <string name="story_text_hint">Напиши нешто</string>
+    <string name="story_change_background">Промени позадину</string>
+    <string name="story_discard">Одбаци</string>
+    <string name="story_share">Подели</string>
+    <string name="story_posted">Прича је подељена</string>
+    <string name="story_media_error">Није могуће користити ову фотографију или видео</string>
+    <string name="story_privacy_heading">Ко може да види твоје приче</string>
+    <string name="story_privacy_summary">Твоје приче иду директно овим контактима, шифроване с краја на крај, и нестају после 24 сата.</string>
+    <string name="story_privacy_all">Моји контакти</string>
+    <string name="story_privacy_except">Моји контакти осим…</string>
+    <string name="story_privacy_only">Подели само са…</string>
+    <string name="story_privacy_footer">Промене важе и за приче које су сада објављене: контакти које уклониш одмах их губе.</string>
+    <string name="story_no_contacts">Још немаш контаката.</string>
+    <string name="story_view_receipts">Потврде о прегледу</string>
+    <string name="story_view_receipts_summary">Нека други знају када си видео/видела њихову причу и види ко је видео твоју.</string>
+    <string name="story_back">Назад</string>
+    <string name="story_close">Затвори</string>
+    <string name="story_delete">Обриши</string>
+    <string name="story_delete_title">Обрисати ову причу?</string>
+    <string name="story_delete_message">Биће обрисана и са телефона твојих контаката.</string>
+    <string name="story_seen_by_count">Прегледа: %d</string>
+    <string name="story_no_viewers">Ову причу још нико није видео.</string>
+    <string name="story_receipts_off">Потврде о прегледу су искључене, па не можеш да видиш ко је погледао ову причу.</string>
+    <string name="story_tap_hint">Додирни десну страну за следећу причу, леву за повратак, држи за паузу</string>
+    <string name="story_reply_hint">Одговори…</string>
+    <string name="story_send_reply">Пошаљи одговор</string>
+    <string name="story_react">Реагуј са %s</string>
+    <string name="story_reply_quote">Одговор на твоју причу %s:</string>
+    <string name="story_reply_sent">Одговор је послат</string>
+    <string name="story_reply_failed">Није могуће послати одговор</string>
+    <string name="story_kind_photo">(фотографија)</string>
+    <string name="story_kind_video">(видео)</string>
+    <string name="story_just_now">Управо сада</string>
+    <string name="story_minutes_ago">пре %d мин</string>
+    <string name="story_hours_ago">пре %d ч</string>
+    <plurals name="story_audience_except">
+        <item quantity="one">Моји контакти осим %d</item>
+        <item quantity="few">Моји контакти осим %d</item>
+        <item quantity="other">Моји контакти осим %d</item>
+    </plurals>
+    <plurals name="story_audience_only">
+        <item quantity="one">Само %d контакт</item>
+        <item quantity="few">Само %d контакта</item>
+        <item quantity="other">Само %d контаката</item>
+    </plurals>
+    <plurals name="story_privacy_hidden_from">
+        <item quantity="one">Скривено од %d контакта · Промени</item>
+        <item quantity="few">Скривено од %d контакта · Промени</item>
+        <item quantity="other">Скривено од %d контаката · Промени</item>
+    </plurals>
+    <plurals name="story_privacy_shared_with">
+        <item quantity="one">Подељено са %d контактом · Промени</item>
+        <item quantity="few">Подељено са %d контакта · Промени</item>
+        <item quantity="other">Подељено са %d контаката · Промени</item>
+    </plurals>
+</resources>

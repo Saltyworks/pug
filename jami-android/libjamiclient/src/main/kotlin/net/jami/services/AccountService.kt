@@ -173,6 +173,10 @@ class AccountService(
 
     private val incomingMessageSubject: Subject<Message> = PublishSubject.create()
     private val incomingSwarmMessageSubject: Subject<Interaction> = PublishSubject.create()
+
+    /** Every message that arrives outside a conversation, such as stories. */
+    val incomingAccountMessages: Observable<Message>
+        get() = incomingMessageSubject
     val incomingMessages: Observable<Pair<Account, TextMessage>> = incomingMessageSubject
         .concatMapMaybe { msg -> getAccountSingle(msg.accountId)
           .flatMapMaybe { a: Account ->
@@ -1320,7 +1324,7 @@ class AccountService(
     }
 
     fun incomingAccountMessage(accountId: String, messageId: String?, callId: String?, from: String, messages: Map<String, String>) {
-        Log.d(TAG, "incomingAccountMessage ---> accountId: $accountId , messageId: $messageId, from: $from, messages.size: ${messages.size} messages: $messages")
+        Log.d(TAG, "incomingAccountMessage ---> accountId: $accountId , messageId: $messageId, from: $from, types: ${messages.keys}")
         incomingMessageSubject.onNext(Message(accountId, messageId, callId, from, messages))
     }
 

@@ -76,6 +76,126 @@ def dismiss_dialogs():
             time.sleep(1)
 
 
+def sample_photo(path):
+    """A warm sunset picture, written with the standard library only."""
+    import struct
+    import zlib
+    w, h = 540, 960
+    rows = []
+    for y in range(h):
+        t = y / h
+        row = bytearray(b"\0")
+        for x in range(w):
+            dx, dy = x - w * 0.5, y - h * 0.55
+            if dx * dx + dy * dy < 110 * 110:
+                r, g, b = 255, 214, 140
+            elif y > h * 0.62:
+                r, g, b = int(40 + 30 * t), int(30 + 10 * t), int(28 + 8 * t)
+            else:
+                r, g, b = int(245 - 60 * t), int(170 - 110 * t), int(90 - 40 * t)
+            row += bytes((r, g, b))
+        rows.append(bytes(row))
+    def chunk(kind, data):
+        c = struct.pack(">I", len(data)) + kind + data
+        return c + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(b"".join(rows), 6)) + chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)
+
+
+def hold_and_shot(name, x=540, y=1100):
+    """Holds a finger on a story, which pauses it, while the screenshot is taken."""
+    p = subprocess.Popen(["adb", "shell", "input", "swipe", str(x), str(y), str(x), str(y), "9000"])
+    time.sleep(1)
+    shot(name)
+    p.wait()
+
+
+def stories():
+    """Posts a text story, shows the story screens, then adds sample stories
+    from two contacts (the emulator cannot add real ones) to show the rings."""
+    shot("14-story-row")
+    if not tap(text="My story", wait=8):
+        return
+    shot("15-story-add-sheet")
+    if tap(text="Write a text story", wait=5):
+        time.sleep(2)
+        adb("shell", "input", "text", "Good%smorning%sfrom%sPug")
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        tap(text="Change background", wait=3)
+        shot("16-story-text")
+        if tap(text="My contacts", wait=4):
+            shot("17-story-privacy")
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+            time.sleep(2)
+        tap(text="Share", wait=5)
+        time.sleep(3)
+    shot("18-story-row-mine")
+    if tap(text="My story", wait=5):
+        time.sleep(1)
+        hold_and_shot("19-story-viewer-mine")
+        if tap(text="Seen by", wait=3):
+            shot("20-story-seen-by")
+            adb("shell", "input", "keyevent", "KEYCODE_BACK")
+            time.sleep(1)
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+
+    # Sample stories from two contacts, written straight into Pug's story store.
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+    base = f"/data/data/{PKG}/files/pug_stories"
+    accounts = adb("shell", f"ls {base}").split()
+    if not accounts:
+        print("no story store")
+        return
+    acc = accounts[0]
+    now = int(adb("shell", "date", "+%s").strip() or time.time()) * 1000
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(2)
+    import json
+    index = json.loads(adb("shell", f"cat {base}/{acc}/index.json") or "[]")
+    photo = os.path.join(OUT, "sample.png")
+    sample_photo(photo)
+    size = os.path.getsize(photo)
+    lena = "a5e1" + "0" * 36
+    marko = "b7c2" + "1" * 36
+    index += [
+        {"id": "sample1", "owner": lena, "kind": "PHOTO", "created": now - 3 * 3600_000,
+         "expires": now + 21 * 3600_000, "caption": "Sunset at the lake", "text": "", "bg": 0,
+         "parts": 1, "size": size, "complete": True, "seen": False, "viewers": [], "sentTo": []},
+        {"id": "sample2", "owner": lena, "kind": "TEXT", "created": now - 40 * 60_000,
+         "expires": now + 23 * 3600_000, "caption": "", "text": "Coffee later? ☕", "bg": 3,
+         "parts": 0, "size": 0, "complete": True, "seen": False, "viewers": [], "sentTo": []},
+        {"id": "sample3", "owner": marko, "kind": "TEXT", "created": now - 5 * 3600_000,
+         "expires": now + 19 * 3600_000, "caption": "", "text": "New week, new goals", "bg": 5,
+         "parts": 0, "size": 0, "complete": True, "seen": True, "viewers": [], "sentTo": []},
+    ]
+    local = os.path.join(OUT, "index.json")
+    with open(local, "w") as f:
+        json.dump(index, f)
+    adb("push", local, f"{base}/{acc}/index.json")
+    adb("push", photo, f"{base}/{acc}/{lena}_sample1")
+    adb("shell", f"chown -R $(stat -c %u:%g /data/data/{PKG}) {base} && restorecon -R {base}")
+    os.remove(local)
+    os.remove(photo)
+    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(15)
+    dismiss_dialogs()
+    shot("21-story-row-contacts")
+    if tap(text="a5e1", wait=5):
+        time.sleep(1)
+        hold_and_shot("22-story-viewer-photo")
+        adb("shell", "input", "tap", "900", "1100")
+        time.sleep(1)
+        hold_and_shot("23-story-viewer-text")
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+    shot("24-story-row-watched")
+
+
 adb("install", "-r", "-g", APK, check=True)
 
 
@@ -192,6 +312,13 @@ def tour():
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     time.sleep(4)
     shot("13-home-after")
+
+    for _ in range(3):
+        if find(rid="new_swarm_fab"):
+            break
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(2)
+    stories()
 
 
 for MODE in ("dark", "light"):

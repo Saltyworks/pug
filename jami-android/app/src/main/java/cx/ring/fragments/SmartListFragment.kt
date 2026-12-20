@@ -16,6 +16,11 @@
  */
 package cx.ring.fragments
 
+import androidx.recyclerview.widget.ConcatAdapter
+import cx.ring.stories.StoriesBarAdapter
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import io.reactivex.rxjava3.disposables.Disposable
+
 import android.app.Activity
 import android.content.DialogInterface
 import android.content.Intent
@@ -55,6 +60,8 @@ import androidx.core.net.toUri
 class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>(),
     SmartListListeners, ConversationActionCallback, SmartListView {
     private var mSmartListAdapter: SmartListAdapter? = null
+    private var storiesBar: StoriesBarAdapter? = null
+    private var accountDisposable: Disposable? = null
     private var binding: FragSmartlistBinding? = null
     private var detailsTargetPath: ConversationPath? = null
 
@@ -94,6 +101,9 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
 
     override fun onDestroyView() {
         super.onDestroyView()
+        accountDisposable?.dispose()
+        storiesBar?.dispose()
+        storiesBar = null
         binding = null
     }
 
@@ -201,9 +211,15 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
         val conversations = pugArrange(rawConversations)
         binding?.apply {
             if (confsList.adapter == null) {
-                confsList.adapter = SmartListAdapter(
+                val list = SmartListAdapter(
                         conversations, this@SmartListFragment, conversationFacade, parentDisposable
                 ).apply { mSmartListAdapter = this }
+                // Story rings sit above the conversations.
+                val bar = StoriesBarAdapter(requireContext()).also { storiesBar = it }
+                accountDisposable = conversationFacade.currentAccountSubject
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe({ bar.setAccount(it) }) {}
+                confsList.adapter = ConcatAdapter(ConcatAdapter.Config.Builder().setIsolateViewTypes(true).build(), bar, list)
 
                 confsList.setHasFixedSize(true)
             } else {

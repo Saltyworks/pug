@@ -277,6 +277,7 @@ abstract class JamiApplication : Application() {
         cx.ring.backup.PugBackup.schedule(this)
         cx.ring.utils.PugScheduled.schedule(this)
         Thread { cx.ring.utils.PugScheduled.sendDue(this) }.start()
+        cx.ring.stories.PugStories.install(this)
         if (!JamiBackupAgent.isActive && ::mPreferencesService.isInitialized) {
             mPreferencesService.loadDarkMode()
         }

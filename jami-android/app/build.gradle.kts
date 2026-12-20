@@ -230,6 +230,11 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.intents)
     androidTestImplementation(libs.androidx.test.core)
 
+    // Story videos
+    implementation(libs.media3.transformer)
+    implementation(libs.media3.effect)
+    implementation(libs.media3.common)
+
     // Glide
     implementation(libs.glide)
     ksp(libs.glide.ksp)

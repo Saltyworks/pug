@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug stories -->
+<resources>
+    <string name="story_my_story">My story</string>
+    <string name="story_you">You</string>
+    <string name="story_add_title">Add to your story</string>
+    <string name="story_add_camera">Take a photo</string>
+    <string name="story_add_video">Record a video</string>
+    <string name="story_add_gallery">Choose from gallery</string>
+    <string name="story_add_text">Write a text story</string>
+    <string name="story_privacy_title">Story privacy</string>
+    <string name="story_row_description">Stories</string>
+    <string name="story_caption_hint">Add a caption…</string>
+    <string name="story_text_hint">Type something</string>
+    <string name="story_change_background">Change background</string>
+    <string name="story_discard">Discard</string>
+    <string name="story_share">Share</string>
+    <string name="story_posted">Story shared</string>
+    <string name="story_media_error">Unable to use this photo or video</string>
+    <string name="story_privacy_heading">Who can see your stories</string>
+    <string name="story_privacy_summary">Your stories go straight to these contacts, end-to-end encrypted, and disappear after 24 hours.</string>
+    <string name="story_privacy_all">My contacts</string>
+    <string name="story_privacy_except">My contacts except…</string>
+    <string name="story_privacy_only">Only share with…</string>
+    <string name="story_privacy_footer">Changes also apply to the stories you have up now: contacts you take off lose them right away.</string>
+    <string name="story_no_contacts">You have no contacts yet.</string>
+    <string name="story_view_receipts">View receipts</string>
+    <string name="story_view_receipts_summary">Let people know when you have seen their story, and see who saw yours.</string>
+    <string name="story_back">Back</string>
+    <string name="story_close">Close</string>
+    <string name="story_delete">Delete</string>
+    <string name="story_delete_title">Delete this story?</string>
+    <string name="story_delete_message">It will also be deleted from your contacts’ phones.</string>
+    <string name="story_seen_by_count">Seen by %d</string>
+    <string name="story_no_viewers">No one has seen this story yet.</string>
+    <string name="story_receipts_off">View receipts are off, so you can’t see who viewed this story.</string>
+    <string name="story_tap_hint">Tap the right side for the next story, the left side to go back, hold to pause</string>
+    <string name="story_reply_hint">Reply…</string>
+    <string name="story_send_reply">Send reply</string>
+    <string name="story_react">React with %s</string>
+    <string name="story_reply_quote">Replied to your story %s:</string>
+    <string name="story_reply_sent">Reply sent</string>
+    <string name="story_reply_failed">Unable to send the reply</string>
+    <string name="story_kind_photo">(photo)</string>
+    <string name="story_kind_video">(video)</string>
+    <string name="story_just_now">Just now</string>
+    <string name="story_minutes_ago">%d min ago</string>
+    <string name="story_hours_ago">%d h ago</string>
+    <plurals name="story_audience_except">
+        <item quantity="one">My contacts except %d</item>
+        <item quantity="other">My contacts except %d</item>
+    </plurals>
+    <plurals name="story_audience_only">
+        <item quantity="one">Only %d contact</item>
+        <item quantity="other">Only %d contacts</item>
+    </plurals>
+    <plurals name="story_privacy_hidden_from">
+        <item quantity="one">Hidden from %d contact · Change</item>
+        <item quantity="other">Hidden from %d contacts · Change</item>
+    </plurals>
+    <plurals name="story_privacy_shared_with">
+        <item quantity="one">Shared with %d contact · Change</item>
+        <item quantity="other">Shared with %d contacts · Change</item>
+    </plurals>
+</resources>

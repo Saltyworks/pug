@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug stories -->
+<resources>
+    <string name="story_my_story">Моя история</string>
+    <string name="story_you">Вы</string>
+    <string name="story_add_title">Добавить в историю</string>
+    <string name="story_add_camera">Сделать фото</string>
+    <string name="story_add_video">Снять видео</string>
+    <string name="story_add_gallery">Выбрать из галереи</string>
+    <string name="story_add_text">Написать текстовую историю</string>
+    <string name="story_privacy_title">Конфиденциальность историй</string>
+    <string name="story_row_description">Истории</string>
+    <string name="story_caption_hint">Добавьте подпись…</string>
+    <string name="story_text_hint">Напишите что-нибудь</string>
+    <string name="story_change_background">Сменить фон</string>
+    <string name="story_discard">Отменить</string>
+    <string name="story_share">Поделиться</string>
+    <string name="story_posted">История опубликована</string>
+    <string name="story_media_error">Не удалось использовать это фото или видео</string>
+    <string name="story_privacy_heading">Кто может видеть ваши истории</string>
+    <string name="story_privacy_summary">Ваши истории отправляются напрямую этим контактам со сквозным шифрованием и исчезают через 24 часа.</string>
+    <string name="story_privacy_all">Мои контакты</string>
+    <string name="story_privacy_except">Мои контакты, кроме…</string>
+    <string name="story_privacy_only">Только для…</string>
+    <string name="story_privacy_footer">Изменения касаются и уже опубликованных историй: убранные контакты сразу теряют к ним доступ.</string>
+    <string name="story_no_contacts">У вас пока нет контактов.</string>
+    <string name="story_view_receipts">Отчёты о просмотре</string>
+    <string name="story_view_receipts_summary">Сообщать, что вы посмотрели историю, и видеть, кто посмотрел вашу.</string>
+    <string name="story_back">Назад</string>
+    <string name="story_close">Закрыть</string>
+    <string name="story_delete">Удалить</string>
+    <string name="story_delete_title">Удалить эту историю?</string>
+    <string name="story_delete_message">Она также будет удалена с телефонов ваших контактов.</string>
+    <string name="story_seen_by_count">Просмотры: %d</string>
+    <string name="story_no_viewers">Эту историю ещё никто не посмотрел.</string>
+    <string name="story_receipts_off">Отчёты о просмотре выключены, поэтому вы не видите, кто посмотрел эту историю.</string>
+    <string name="story_tap_hint">Нажмите справа для следующей истории, слева для предыдущей, удерживайте для паузы</string>
+    <string name="story_reply_hint">Ответить…</string>
+    <string name="story_send_reply">Отправить ответ</string>
+    <string name="story_react">Реакция %s</string>
+    <string name="story_reply_quote">Ответ на вашу историю %s:</string>
+    <string name="story_reply_sent">Ответ отправлен</string>
+    <string name="story_reply_failed">Не удалось отправить ответ</string>
+    <string name="story_kind_photo">(фото)</string>
+    <string name="story_kind_video">(видео)</string>
+    <string name="story_just_now">Только что</string>
+    <string name="story_minutes_ago">%d мин назад</string>
+    <string name="story_hours_ago">%d ч назад</string>
+    <plurals name="story_audience_except">
+        <item quantity="one">Мои контакты, кроме %d</item>
+        <item quantity="few">Мои контакты, кроме %d</item>
+        <item quantity="many">Мои контакты, кроме %d</item>
+        <item quantity="other">Мои контакты, кроме %d</item>
+    </plurals>
+    <plurals name="story_audience_only">
+        <item quantity="one">Только %d контакт</item>
+        <item quantity="few">Только %d контакта</item>
+        <item quantity="many">Только %d контактов</item>
+        <item quantity="other">Только %d контакта</item>
+    </plurals>
+    <plurals name="story_privacy_hidden_from">
+        <item quantity="one">Скрыто от %d контакта · Изменить</item>
+        <item quantity="few">Скрыто от %d контактов · Изменить</item>
+        <item quantity="many">Скрыто от %d контактов · Изменить</item>
+        <item quantity="other">Скрыто от %d контакта · Изменить</item>
+    </plurals>
+    <plurals name="story_privacy_shared_with">
+        <item quantity="one">Доступно %d контакту · Изменить</item>
+        <item quantity="few">Доступно %d контактам · Изменить</item>
+        <item quantity="many">Доступно %d контактам · Изменить</item>
+        <item quantity="other">Доступно %d контакта · Изменить</item>
+    </plurals>
+</resources>

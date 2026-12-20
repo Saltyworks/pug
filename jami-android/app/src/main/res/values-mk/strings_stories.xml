@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug stories -->
+<resources>
+    <string name="story_my_story">Моја приказна</string>
+    <string name="story_you">Ти</string>
+    <string name="story_add_title">Додај во твојата приказна</string>
+    <string name="story_add_camera">Фотографирај</string>
+    <string name="story_add_video">Сними видео</string>
+    <string name="story_add_gallery">Избери од галерија</string>
+    <string name="story_add_text">Напиши текстуална приказна</string>
+    <string name="story_privacy_title">Приватност на приказните</string>
+    <string name="story_row_description">Приказни</string>
+    <string name="story_caption_hint">Додај опис…</string>
+    <string name="story_text_hint">Напиши нешто</string>
+    <string name="story_change_background">Смени ја позадината</string>
+    <string name="story_discard">Отфрли</string>
+    <string name="story_share">Сподели</string>
+    <string name="story_posted">Приказната е споделена</string>
+    <string name="story_media_error">Не може да се користи оваа фотографија или видео</string>
+    <string name="story_privacy_heading">Кој може да ги гледа твоите приказни</string>
+    <string name="story_privacy_summary">Твоите приказни одат директно до овие контакти, шифрирани од крај до крај, и исчезнуваат по 24 часа.</string>
+    <string name="story_privacy_all">Моите контакти</string>
+    <string name="story_privacy_except">Моите контакти освен…</string>
+    <string name="story_privacy_only">Сподели само со…</string>
+    <string name="story_privacy_footer">Промените важат и за приказните што се сега објавени: контактите што ќе ги отстраниш веднаш ги губат.</string>
+    <string name="story_no_contacts">Сè уште немаш контакти.</string>
+    <string name="story_view_receipts">Потврди за прегледување</string>
+    <string name="story_view_receipts_summary">Нека другите знаат кога си ја видел/видела нивната приказна и види кој ја видел твојата.</string>
+    <string name="story_back">Назад</string>
+    <string name="story_close">Затвори</string>
+    <string name="story_delete">Избриши</string>
+    <string name="story_delete_title">Да се избрише оваа приказна?</string>
+    <string name="story_delete_message">Ќе биде избришана и од телефоните на твоите контакти.</string>
+    <string name="story_seen_by_count">Прегледи: %d</string>
+    <string name="story_no_viewers">Сè уште никој не ја видел оваа приказна.</string>
+    <string name="story_receipts_off">Потврдите за прегледување се исклучени, па не можеш да видиш кој ја погледнал оваа приказна.</string>
+    <string name="story_tap_hint">Допри ја десната страна за следната приказна, левата за назад, држи за пауза</string>
+    <string name="story_reply_hint">Одговори…</string>
+    <string name="story_send_reply">Испрати одговор</string>
+    <string name="story_react">Реагирај со %s</string>
+    <string name="story_reply_quote">Одговор на твојата приказна %s:</string>
+    <string name="story_reply_sent">Одговорот е испратен</string>
+    <string name="story_reply_failed">Не може да се испрати одговорот</string>
+    <string name="story_kind_photo">(фотографија)</string>
+    <string name="story_kind_video">(видео)</string>
+    <string name="story_just_now">Токму сега</string>
+    <string name="story_minutes_ago">пред %d мин</string>
+    <string name="story_hours_ago">пред %d ч</string>
+    <plurals name="story_audience_except">
+        <item quantity="one">Моите контакти освен %d</item>
+        <item quantity="other">Моите контакти освен %d</item>
+    </plurals>
+    <plurals name="story_audience_only">
+        <item quantity="one">Само %d контакт</item>
+        <item quantity="other">Само %d контакти</item>
+    </plurals>
+    <plurals name="story_privacy_hidden_from">
+        <item quantity="one">Скриено од %d контакт · Промени</item>
+        <item quantity="other">Скриено од %d контакти · Промени</item>
+    </plurals>
+    <plurals name="story_privacy_shared_with">
+        <item quantity="one">Споделено со %d контакт · Промени</item>
+        <item quantity="other">Споделено со %d контакти · Промени</item>
+    </plurals>
+</resources>
