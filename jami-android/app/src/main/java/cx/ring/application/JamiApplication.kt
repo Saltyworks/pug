@@ -266,6 +266,7 @@ abstract class JamiApplication : Application() {
         instance = this
         cx.ring.utils.PugVoiceChanger.init(this)
         cx.ring.applock.PugAppLock.install(this)
+        cx.ring.utils.PugPhotoScrubber.install(this)
         if (!JamiBackupAgent.isActive && ::mPreferencesService.isInitialized) {
             mPreferencesService.loadDarkMode()
         }

@@ -197,6 +197,12 @@ class ConversationFacade(
             destPath.delete()
             throw e
         }
+        // Lets the app clean the file (for example, remove photo location) before it leaves.
+        try {
+            outgoingFileFilter?.invoke(destPath)
+        } catch (e: Exception) {
+            Log.w(TAG, "Outgoing file filter failed", e)
+        }
         mAccountService.sendFile(conversation, destPath, replyTo)
     }
 
@@ -777,6 +783,10 @@ class ConversationFacade(
 
     companion object {
         private val TAG = ConversationFacade::class.simpleName!!
+
+        /** Runs on every file just before it is sent. Set by the app. */
+        @Volatile
+        var outgoingFileFilter: ((java.io.File) -> Unit)? = null
     }
 
     init {

@@ -137,6 +137,11 @@ class SettingsFragment :
             settingsAppLock.setOnClickListener {
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
+            settingsBlurFaces.setOnClickListener {
+                val context = requireContext()
+                cx.ring.utils.PugPhotoScrubber.setBlurFacesEnabled(context, !cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context))
+                updatePugRows()
+            }
             settingsVoiceChanger.setOnClickListener {
                 PugVoiceChanger.showPicker(requireContext()) { updatePugRows() }
             }
@@ -559,6 +564,8 @@ class SettingsFragment :
         val context = context ?: return
         binding.settingsAppLockSummary.text = PugAppLockSettings.summary(context)
         binding.settingsVoiceChangerSummary.text = PugVoiceChanger.currentLabel(context)
+        binding.settingsBlurFacesSummary.setText(
+            if (cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context)) R.string.pug_blur_on else R.string.pug_blur_off)
     }
 
     override fun onResume() {

@@ -161,6 +161,44 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/settings_blur_faces"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_blur_faces_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_block_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_blur_faces_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_blur_title"
+                    android:layout_toEndOf="@id/settings_blur_faces_image" />
+
+                <TextView
+                    android:id="@+id/settings_blur_faces_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_blur_off"
+                    android:layout_toEndOf="@id/settings_blur_faces_image"
+                    android:layout_below="@id/settings_blur_faces_title" />
+
+            </RelativeLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
