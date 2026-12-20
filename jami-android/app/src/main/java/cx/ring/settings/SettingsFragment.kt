@@ -141,6 +141,14 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsChatBackgroundValue.text =
+                cx.ring.utils.PugChatBackground.label(requireContext(), cx.ring.utils.PugChatBackground.current(requireContext()))
+            settingsChatBackground.setOnClickListener {
+                cx.ring.utils.PugChatBackground.showPicker(requireContext()) {
+                    settingsChatBackgroundValue.text = cx.ring.utils.PugChatBackground.label(
+                        requireContext(), cx.ring.utils.PugChatBackground.current(requireContext()))
+                }
+            }
             settingsBackup.setOnClickListener {
                 startActivity(android.content.Intent(requireContext(), cx.ring.backup.PugBackupActivity::class.java))
             }

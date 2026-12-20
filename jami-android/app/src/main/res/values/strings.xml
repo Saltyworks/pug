@@ -1181,4 +1181,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_tab_account">Account</string>
     <string name="pug_tab_settings">Settings</string>
     <string name="pug_pinned">Pinned</string>
+    <string name="pug_chat_bg_title">Chat background</string>
+    <string name="pug_chat_bg_summary">Pick the picture behind your messages</string>
+    <string name="pug_chat_bg_ember">Ember</string>
+    <string name="pug_chat_bg_paws">Paws</string>
+    <string name="pug_chat_bg_dunes">Dunes</string>
+    <string name="pug_chat_bg_dots">Dots</string>
+    <string name="pug_chat_bg_plain">Plain</string>
 </resources>

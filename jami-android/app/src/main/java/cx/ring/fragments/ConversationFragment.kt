@@ -852,6 +852,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding?.mainContainer?.background = cx.ring.utils.PugChatBackground.drawable(requireContext())
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, threadBack)
         // Listen for the audio recorder's result here so it survives the dialog being recreated
         // (e.g. on a theme or orientation change).
