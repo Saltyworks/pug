@@ -120,9 +120,16 @@ def tour():
         xml = "<map><boolean name='darkMode' value='false' /></map>"
         as_root(f'mkdir -p {prefs} && echo "{xml}" > {prefs}/{PKG}_preferences.xml'
                 f' && chown -R $(stat -c %u:%g /data/data/{PKG}) {prefs} && restorecon -R {prefs}')
-    adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-    time.sleep(15)
-    dismiss_dialogs()
+    adb("shell", "input", "keyevent", "KEYCODE_HOME")
+    # The first launch after clearing the app sometimes shows nothing; launch again until the welcome screen is up.
+    for _ in range(4):
+        adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
+        time.sleep(15)
+        dismiss_dialogs()
+        if bounds(rid="ring_create_btn"):
+            break
+        shot("debug-launch")
+        adb("shell", "am", "force-stop", PKG)
     tap(rid="ring_create_btn")
     tap(rid="skip", wait=5) or tap(rid="create_account_username", wait=5)
     tap(rid="create_account_password")
