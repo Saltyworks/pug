@@ -38,7 +38,7 @@ object ChessKind : GameKindWithScreen {
         return if (session.inviterIsMe) inviterWhite else !inviterWhite
     }
 
-    override fun chooseOptions(activity: Activity, invite: (String) -> Unit) {
+    override fun chooseOptions(activity: Activity, group: Boolean, invite: (String) -> Unit) {
         val labels = arrayOf(
             activity.getString(R.string.pug_chess_play_white),
             activity.getString(R.string.pug_chess_play_black),

@@ -37,8 +37,8 @@ interface GameKind : GameRules {
     /** True if the game can be played in group chats. */
     val groups: Boolean get() = false
 
-    /** Asks for the game's options, if any, then calls [invite] with the invite's arg. */
-    fun chooseOptions(activity: Activity, invite: (String) -> Unit)
+    /** Asks for the game's options, if any, then calls [invite] with the invite's arg. [group] is true in group chats. */
+    fun chooseOptions(activity: Activity, group: Boolean, invite: (String) -> Unit)
 
     /** The arg of an accept, such as the accepter's half of a shuffle seed. */
     fun acceptArg(): String = ""
@@ -154,7 +154,7 @@ object PugGames {
                 kind.open(activity, running.first)
                 return
             }
-            kind.chooseOptions(activity) { arg ->
+            kind.chooseOptions(activity, conversation?.isSwarmGroup() == true) { arg ->
                 val ref = GameStore.GameRef(accountId, conversationUri, GameWire.newId())
                 send(activity, ref, kind, GameWire.INVITE, 0, arg,
                     activity.getString(R.string.pug_game_msg_invite, activity.getString(kind.nameRes)))
