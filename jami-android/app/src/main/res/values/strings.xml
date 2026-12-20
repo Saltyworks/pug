@@ -1039,6 +1039,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_blur_title">Blur faces in photos I send</string>
     <string name="pug_blur_off">Off. Location and camera details are always removed.</string>
     <string name="pug_blur_on">On. Faces are pixelated, and location and camera details are removed.</string>
+    <string name="pug_blocked_title">Blocked contacts</string>
+    <string name="pug_blocked_summary">See and unblock the people you blocked</string>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>

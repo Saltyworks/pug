@@ -81,6 +81,9 @@ class SettingsFragment :
     @Inject
     lateinit var mPreferencesService: PreferencesService
 
+    @Inject
+    lateinit var pugAccountService: net.jami.services.AccountService
+
     private val backPressedCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() { popBackStack() }
     }
@@ -137,6 +140,7 @@ class SettingsFragment :
             settingsAppLock.setOnClickListener {
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
+            settingsBlockList.setOnClickListener { goToBlockList() }
             settingsBlurFaces.setOnClickListener {
                 val context = requireContext()
                 cx.ring.utils.PugPhotoScrubber.setBlurFacesEnabled(context, !cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context))
@@ -374,6 +378,22 @@ class SettingsFragment :
             .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
             .replace(R.id.fragment_container, content, VIDEO_SETTINGS_TAG)
             .addToBackStack(VIDEO_SETTINGS_TAG).commit()
+        binding.fragmentContainer.isVisible = true
+        binding.donateButton.isVisible = false
+        backPressedCallback.isEnabled = true
+    }
+
+    private fun goToBlockList() {
+        val binding = binding ?: return
+        val accountId = pugAccountService.currentAccount?.accountId ?: return
+        val content = cx.ring.fragments.BlockListFragment().apply {
+            arguments = Bundle().apply { putString(cx.ring.account.AccountEditionFragment.ACCOUNT_ID_KEY, accountId) }
+        }
+        childFragmentManager
+            .beginTransaction()
+            .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_FADE)
+            .replace(R.id.fragment_container, content, cx.ring.fragments.BlockListFragment.TAG)
+            .addToBackStack(cx.ring.fragments.BlockListFragment.TAG).commit()
         binding.fragmentContainer.isVisible = true
         binding.donateButton.isVisible = false
         backPressedCallback.isEnabled = true
