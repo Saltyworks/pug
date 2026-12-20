@@ -79,4 +79,7 @@
     <string name="pug_game_status_joined">Придружило се %1$d од %2$d</string>
     <string name="pug_game_result_over">Игра је готова</string>
     <string name="pug_chess_board">Шаховска табла</string>
+    <string name="pug_game_flip">Окрени</string>
+    <string name="pug_chess_subtitle">Дан %1$d · потез %2$d</string>
+    <string name="pug_game_moved_ago">%1$s · потез %2$s</string>
 </resources>

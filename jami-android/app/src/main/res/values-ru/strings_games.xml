@@ -79,4 +79,7 @@
     <string name="pug_game_status_joined">Присоединились %1$d из %2$d</string>
     <string name="pug_game_result_over">Игра окончена</string>
     <string name="pug_chess_board">Шахматная доска</string>
+    <string name="pug_game_flip">Перевернуть</string>
+    <string name="pug_chess_subtitle">День %1$d · ход %2$d</string>
+    <string name="pug_game_moved_ago">%1$s · ход %2$s</string>
 </resources>

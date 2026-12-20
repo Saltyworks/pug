@@ -1,4 +1,4 @@
-Chess pieces (app/src/main/res/drawable/pug_chess_*.xml, from the "cburnett" set)
+Chess game icon (app/src/main/res/drawable/pug_chess_game_icon.xml, knight from the "cburnett" set)
 
 Author: Colin M.L. Burnett
 Licence: GNU General Public License, version 2 or (at your option) any later version.

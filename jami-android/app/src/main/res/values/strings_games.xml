@@ -79,4 +79,7 @@
     <string name="pug_game_status_joined">%1$d of %2$d joined</string>
     <string name="pug_game_result_over">Game over</string>
     <string name="pug_chess_board">Chess board</string>
+    <string name="pug_game_flip">Flip</string>
+    <string name="pug_chess_subtitle">Day %1$d · move %2$d</string>
+    <string name="pug_game_moved_ago">%1$s · moved %2$s</string>
 </resources>

@@ -11,7 +11,9 @@ package cx.ring.games.chess
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.format.DateUtils
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -25,6 +27,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -53,23 +56,24 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
     private var session: GameSession? = null
     private var shownPly = -1
     private var opponentName: String = ""
+    private var userFlipped = false
 
     private lateinit var board: ChessBoardView
     private lateinit var title: TextView
-    private lateinit var status: TextView
-    private lateinit var opponentLabel: TextView
-    private lateinit var myLabel: TextView
-    private lateinit var opponentCaptured: LinearLayout
-    private lateinit var myCaptured: LinearLayout
-    private lateinit var moves: TextView
-    private lateinit var movesScroll: HorizontalScrollView
+    private lateinit var subtitle: TextView
+    private lateinit var opponentCard: PlayerCard
+    private lateinit var myCard: PlayerCard
+    private lateinit var chips: LinearLayout
+    private lateinit var chipsScroll: HorizontalScrollView
     private lateinit var banner: LinearLayout
     private lateinit var bannerText: TextView
     private lateinit var bannerYes: MaterialButton
     private lateinit var bannerNo: MaterialButton
-    private lateinit var drawButton: MaterialButton
-    private lateinit var resignButton: MaterialButton
-    private lateinit var rematchButton: MaterialButton
+    private lateinit var drawButton: LinearLayout
+    private lateinit var resignButton: LinearLayout
+    private lateinit var rematchButton: LinearLayout
+    private var accent = 0
+    private var onAccent = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -110,8 +114,90 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
             .subscribe({ vm -> opponentName = vm.title; refresh() }) {})
     }
 
+    private fun rounded(fill: Int, radius: Int) = GradientDrawable().apply {
+        setColor(fill)
+        cornerRadius = dp(radius).toFloat()
+    }
+
+    /** A player's card: initial in a circle, name, details, captured pieces and a turn pill. */
+    private inner class PlayerCard {
+        val root = LinearLayout(this@ChessActivity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+        }
+        val avatar = TextView(this@ChessActivity).apply {
+            gravity = Gravity.CENTER
+            textSize = 17f
+            typeface = ResourcesCompat.getFont(context, R.font.manrope_extrabold)
+        }
+        val name = TextView(this@ChessActivity).apply {
+            textSize = 15f
+            typeface = ResourcesCompat.getFont(context, R.font.manrope_extrabold)
+            setTextColor(color(R.color.text_primary))
+            maxLines = 1
+        }
+        val detail = TextView(this@ChessActivity).apply {
+            textSize = 12f
+            setTextColor(color(R.color.text_secondary))
+            maxLines = 1
+        }
+        val captured = LinearLayout(this@ChessActivity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val pill = TextView(this@ChessActivity).apply {
+            textSize = 12f
+            typeface = ResourcesCompat.getFont(context, R.font.manrope_extrabold)
+            setPadding(dp(12), dp(6), dp(12), dp(6))
+        }
+
+        init {
+            root.addView(avatar, LinearLayout.LayoutParams(dp(40), dp(40)))
+            val texts = LinearLayout(this@ChessActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), 0, dp(8), 0) }
+            texts.addView(name)
+            texts.addView(detail)
+            root.addView(texts, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            root.addView(captured)
+            root.addView(pill, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(8) })
+        }
+
+        fun bind(label: String, initialColor: Int, onInitial: Int, details: String, turn: Boolean, pillText: String?) {
+            name.text = label
+            avatar.text = label.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+            avatar.background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(initialColor) }
+            avatar.setTextColor(onInitial)
+            detail.text = details
+            root.background = rounded(color(R.color.surface_container), 18).apply {
+                if (turn) setStroke(dp(2), accent)
+            }
+            pill.isVisible = pillText != null
+            pill.text = pillText
+            pill.background = rounded(accent, 14)
+            pill.setTextColor(onAccent)
+        }
+    }
+
+    private fun actionButton(icon: Int, label: Int, onClick: () -> Unit) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        setPadding(0, dp(12), 0, dp(10))
+        background = rounded(color(R.color.surface_container), 18)
+        foreground = obtainStyledAttributes(intArrayOf(android.R.attr.selectableItemBackground)).let { a -> a.getDrawable(0).also { a.recycle() } }
+        isClickable = true
+        setOnClickListener { onClick() }
+        addView(ImageView(context).apply {
+            setImageResource(icon)
+            imageTintList = ColorStateList.valueOf(color(R.color.text_primary))
+        }, LinearLayout.LayoutParams(dp(22), dp(22)))
+        addView(TextView(context).apply {
+            text = getString(label)
+            textSize = 12f
+            setTextColor(color(R.color.text_secondary))
+            setPadding(0, dp(4), 0, 0)
+        })
+    }
+
     private fun buildUi() {
-        val accent = PugAccent.color(this, R.attr.pugAccent)
+        accent = PugAccent.color(this, R.attr.pugAccent)
+        onAccent = PugAccent.color(this, R.attr.pugOnAccent)
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(color(R.color.background))
@@ -130,20 +216,20 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         }
         bar.addView(iconButton(R.drawable.baseline_arrow_back_24, R.string.pug_game_back) { finish() },
             LinearLayout.LayoutParams(dp(48), dp(48)))
-        val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8), 0, 0, 0) }
+        val titles = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(4), 0, 0, 0) }
         title = TextView(this).apply {
             textSize = 19f
-            setTypeface(typeface, Typeface.BOLD)
+            typeface = ResourcesCompat.getFont(context, R.font.manrope_extrabold)
             setTextColor(color(R.color.text_primary))
             maxLines = 1
         }
-        status = TextView(this).apply {
-            textSize = 14f
-            setTextColor(accent)
+        subtitle = TextView(this).apply {
+            textSize = 13f
+            setTextColor(color(R.color.text_secondary))
             maxLines = 1
         }
         titles.addView(title)
-        titles.addView(status)
+        titles.addView(subtitle)
         bar.addView(titles, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         bar.addView(iconButton(R.drawable.baseline_forum_24, R.string.pug_game_open_chat) { openChat() },
             LinearLayout.LayoutParams(dp(48), dp(48)))
@@ -152,29 +238,35 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         val scroll = ScrollView(this).apply { isFillViewport = true }
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), dp(4), dp(12), dp(16))
+            setPadding(0, dp(4), 0, dp(12))
         }
+        val cardLp = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            marginStart = dp(16); marginEnd = dp(16); topMargin = dp(6); bottomMargin = dp(6) } }
 
-        val (oppRow, oppLabel, oppCap) = playerRow()
-        opponentLabel = oppLabel; opponentCaptured = oppCap
-        body.addView(oppRow)
+        opponentCard = PlayerCard()
+        body.addView(opponentCard.root, cardLp())
 
         board = ChessBoardView(this).apply {
             listener = this@ChessActivity
             contentDescription = getString(R.string.pug_chess_board)
+            elevation = dp(10).toFloat()
         }
-        body.addView(FrameLayout(this).apply { addView(board, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER)) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6); bottomMargin = dp(6) })
+        body.addView(FrameLayout(this).apply {
+            clipChildren = false
+            clipToPadding = false
+            setPadding(0, dp(4), 0, dp(10))
+            addView(board, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            marginStart = dp(12); marginEnd = dp(12) })
 
-        val (meRow, meLabel, meCap) = playerRow()
-        myLabel = meLabel; myCaptured = meCap
-        body.addView(meRow)
+        myCard = PlayerCard()
+        body.addView(myCard.root, cardLp())
 
         // Invite and draw-offer questions.
         banner = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(8))
-            background = ContextCompat.getDrawable(context, R.drawable.pug_game_banner_bg)
+            background = rounded(color(R.color.surface_container_high), 18)
             isVisible = false
         }
         bannerText = TextView(this).apply { textSize = 15f; setTextColor(color(R.color.text_primary)) }
@@ -185,40 +277,34 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         bannerButtons.addView(bannerNo)
         bannerButtons.addView(bannerYes, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(8) })
         banner.addView(bannerButtons)
-        body.addView(banner, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        body.addView(banner, cardLp())
 
-        // Moves played so far.
-        movesScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
-        moves = TextView(this).apply {
-            textSize = 14f
-            setTextColor(color(R.color.text_secondary))
-            setPadding(dp(4), dp(12), dp(4), dp(8))
-            typeface = Typeface.create(typeface, Typeface.NORMAL)
-        }
-        movesScroll.addView(moves)
-        body.addView(movesScroll)
+        // Moves as chips; the latest is highlighted.
+        chipsScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; clipToPadding = false; setPadding(dp(16), 0, dp(16), 0) }
+        chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        chipsScroll.addView(chips)
+        body.addView(chipsScroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
 
-        val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        drawButton = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = getString(R.string.pug_game_offer_draw)
-            setOnClickListener { offerDraw() }
+        scroll.addView(body)
+        root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+
+        val actions = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(12), dp(6), dp(12), dp(12))
         }
-        resignButton = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = getString(R.string.pug_game_resign)
-            setOnClickListener { confirmResign() }
-        }
-        rematchButton = MaterialButton(this).apply {
-            text = getString(R.string.pug_game_rematch)
-            setOnClickListener { rematch() }
+        drawButton = actionButton(R.drawable.pug_game_draw_24, R.string.pug_game_offer_draw) { offerDraw() }
+        resignButton = actionButton(R.drawable.pug_game_flag_24, R.string.pug_game_resign) { confirmResign() }
+        rematchButton = actionButton(R.drawable.baseline_refresh_24, R.string.pug_game_rematch) { rematch() }
+        val flipButton = actionButton(R.drawable.pug_game_flip_24, R.string.pug_game_flip) {
+            userFlipped = !userFlipped
+            refresh()
         }
         val lp = { LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(4); marginEnd = dp(4) } }
         actions.addView(drawButton, lp())
         actions.addView(resignButton, lp())
         actions.addView(rematchButton, lp())
-        body.addView(actions, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) })
-
-        scroll.addView(body)
-        root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        actions.addView(flipButton, lp())
+        root.addView(actions)
         setContentView(root)
     }
 
@@ -232,22 +318,10 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         setOnClickListener { onClick() }
     }
 
-    private fun playerRow(): Triple<LinearLayout, TextView, LinearLayout> {
-        val row = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(4), dp(6), dp(4), dp(6))
-        }
-        val label = TextView(this).apply {
-            textSize = 15f
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(color(R.color.text_primary))
-            maxLines = 1
-        }
-        val captured = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END or Gravity.CENTER_VERTICAL }
-        row.addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        row.addView(captured)
-        return Triple(row, label, captured)
+    /** When the opponent last moved, as "2 hours ago". */
+    private fun lastMoveAgo(s: GameSession): String? {
+        val last = GameStore.events(ref).filter { !it.fromMe && it.type == GameWire.MOVE }.maxOfOrNull { it.timestamp } ?: return null
+        return DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString()
     }
 
     private fun refresh() {
@@ -255,35 +329,74 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         session = s
         if (s == null) {
             title.text = getString(R.string.pug_chess_name)
-            status.text = getString(R.string.pug_game_loading)
+            subtitle.text = getString(R.string.pug_game_loading)
             board.interactive = false
             return
         }
         val game = (s.engineOrNull as? ChessEngine)?.game ?: Chess.Game()
         title.text = if (opponentName.isNotEmpty()) getString(R.string.pug_chess_title_with, opponentName) else getString(R.string.pug_chess_name)
-        status.text = PugGames.statusText(this, s)
+        val days = ((System.currentTimeMillis() - s.startedAt) / DateUtils.DAY_IN_MILLIS).toInt() + 1
+        subtitle.text = if (s.status == GameSession.Status.ACTIVE)
+            getString(R.string.pug_chess_subtitle, days, game.ply / 2 + 1) + " · " + PugGames.statusText(this, s)
+        else PugGames.statusText(this, s)
         val iAmWhite = ChessKind.iAmWhite(s)
-        board.flipped = !iAmWhite
+        board.flipped = !iAmWhite xor userFlipped
         if (game.ply != shownPly) {
             val animate = shownPly >= 0 && game.ply == shownPly + 1
             board.setPosition(game.position, game.moves.lastOrNull(), if (animate) game.positionAt(game.ply - 1) else null)
             shownPly = game.ply
         }
         board.interactive = s.isMyTurn
-        opponentLabel.text = (opponentName.ifEmpty { getString(R.string.pug_game_opponent) }) + "  " +
-            getString(if (iAmWhite) R.string.pug_chess_black else R.string.pug_chess_white)
-        myLabel.text = getString(R.string.pug_game_you) + "  " + getString(if (iAmWhite) R.string.pug_chess_white else R.string.pug_chess_black)
-        showCaptured(game, iAmWhite)
-        moves.text = moveListText(game)
-        movesScroll.post { movesScroll.fullScroll(View.FOCUS_RIGHT) }
 
         val active = s.status == GameSession.Status.ACTIVE
+        val theirColour = getString(if (iAmWhite) R.string.pug_chess_black else R.string.pug_chess_white)
+        val myColour = getString(if (iAmWhite) R.string.pug_chess_white else R.string.pug_chess_black)
+        val theirTurn = active && !s.isMyTurn
+        val ago = lastMoveAgo(s)
+        opponentCard.bind(opponentName.ifEmpty { getString(R.string.pug_game_opponent) }, 0xFF5B6CF0.toInt(), 0xFFFFFFFF.toInt(),
+            if (ago != null) getString(R.string.pug_game_moved_ago, theirColour, ago) else theirColour,
+            theirTurn, if (theirTurn) getString(R.string.pug_game_status_their_turn) else null)
+        myCard.bind(getString(R.string.pug_game_you), accent, onAccent, myColour,
+            s.isMyTurn, if (s.isMyTurn) getString(R.string.pug_game_status_your_turn) else null)
+        showCaptured(game, iAmWhite)
+        showMoves(game)
+
         drawButton.isVisible = active
         drawButton.isEnabled = s.drawOfferedByMe == null
-        drawButton.text = getString(if (s.drawOfferedByMe == true) R.string.pug_game_draw_offered_by_me else R.string.pug_game_offer_draw)
+        drawButton.alpha = if (s.drawOfferedByMe == null) 1f else 0.5f
         resignButton.isVisible = active
         rematchButton.isVisible = s.isOver
         showBanner(s)
+    }
+
+    private fun showMoves(game: Chess.Game) {
+        chips.removeAllViews()
+        if (game.sans.isEmpty()) {
+            chips.addView(TextView(this).apply {
+                text = getString(R.string.pug_chess_no_moves)
+                textSize = 13f
+                setTextColor(color(R.color.text_secondary))
+            })
+            return
+        }
+        game.sans.forEachIndexed { i, san ->
+            if (i % 2 == 0) chips.addView(TextView(this).apply {
+                text = "${i / 2 + 1}."
+                textSize = 12f
+                setTextColor(color(R.color.text_secondary))
+                setPadding(if (i == 0) 0 else dp(6), 0, dp(4), 0)
+            })
+            val latest = i == game.sans.size - 1
+            chips.addView(TextView(this).apply {
+                text = san
+                textSize = 13f
+                typeface = ResourcesCompat.getFont(context, if (latest) R.font.manrope_extrabold else R.font.manrope_semibold)
+                setTextColor(if (latest) onAccent else color(R.color.text_primary))
+                background = rounded(if (latest) accent else color(R.color.surface_container_high), 12)
+                setPadding(dp(10), dp(5), dp(10), dp(5))
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(4) })
+        }
+        chipsScroll.post { chipsScroll.fullScroll(View.FOCUS_RIGHT) }
     }
 
     private fun showBanner(s: GameSession) {
@@ -331,31 +444,16 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
             for (p in onBoard) counts[p]?.let { counts[p] = it - 1 }
             return "QRBNP".map { if (white) it else it.lowercaseChar() }.flatMap { c -> List((counts[c] ?: 0).coerceAtLeast(0)) { c } }
         }
-        fill(myCaptured, missing(!iAmWhite))
-        fill(opponentCaptured, missing(iAmWhite))
+        fill(myCard.captured, missing(!iAmWhite))
+        fill(opponentCard.captured, missing(iAmWhite))
     }
 
     private fun fill(row: LinearLayout, pieces: List<Char>) {
         row.removeAllViews()
-        for (p in pieces) {
-            val id = when (p) {
-                'P' -> R.drawable.pug_chess_wp; 'N' -> R.drawable.pug_chess_wn; 'B' -> R.drawable.pug_chess_wb
-                'R' -> R.drawable.pug_chess_wr; 'Q' -> R.drawable.pug_chess_wq
-                'p' -> R.drawable.pug_chess_bp; 'n' -> R.drawable.pug_chess_bn; 'b' -> R.drawable.pug_chess_bb
-                'r' -> R.drawable.pug_chess_br; else -> R.drawable.pug_chess_bq
-            }
-            row.addView(ImageView(this).apply { setImageResource(id) }, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = -dp(3) })
+        for (p in pieces.take(10)) {
+            row.addView(ImageView(this).apply { setImageResource(ChessPieces.drawable(p)) },
+                LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = -dp(4) })
         }
-    }
-
-    private fun moveListText(game: Chess.Game): String {
-        if (game.sans.isEmpty()) return getString(R.string.pug_chess_no_moves)
-        val sb = StringBuilder()
-        game.sans.forEachIndexed { i, san ->
-            if (i % 2 == 0) sb.append(i / 2 + 1).append(". ")
-            sb.append(san).append(if (i % 2 == 0) " " else "   ")
-        }
-        return sb.toString().trim()
     }
 
     override fun onMove(move: Chess.Move) {

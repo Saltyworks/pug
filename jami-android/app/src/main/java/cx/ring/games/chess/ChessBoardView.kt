@@ -78,40 +78,43 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.DEFAULT_BOLD }
     private val rect = RectF()
     private val pieces = HashMap<Char, Drawable>()
+    private val shadows = HashMap<Char, Drawable>()
 
     private var lightColor = 0
     private var darkColor = 0
     private var accent = 0
-    private var frameColor = 0
 
     init {
         loadColors()
+        // Rounded corners, and a soft shadow under the board when it has elevation.
+        outlineProvider = object : android.view.ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: android.graphics.Outline) {
+                outline.setRoundRect(0, 0, view.width, view.height, view.width * if (preview) 0.035f else 0.045f)
+            }
+        }
+        clipToOutline = true
     }
 
     private fun loadColors() {
         accent = PugAccent.color(context, R.attr.pugAccent)
-        val night = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
-            android.content.res.Configuration.UI_MODE_NIGHT_YES
-        val surface = ContextCompat.getColor(context, R.color.surface_container)
-        if (night) {
-            lightColor = ColorUtils.blendARGB(0xFFE9E1D6.toInt(), accent, 0.12f)
-            darkColor = ColorUtils.blendARGB(ColorUtils.blendARGB(accent, 0xFF2E2B28.toInt(), 0.35f), Color.BLACK, 0.18f)
-        } else {
-            lightColor = ColorUtils.blendARGB(0xFFFBF6EE.toInt(), accent, 0.10f)
-            darkColor = ColorUtils.blendARGB(accent, 0xFF6B5B4B.toInt(), 0.30f)
-        }
-        frameColor = ColorUtils.blendARGB(surface, accent, 0.25f)
+        // Night: dark walnut squares with a faint touch of the chosen accent.
+        lightColor = ColorUtils.blendARGB(0xFF6B5A48.toInt(), accent, 0.06f)
+        darkColor = ColorUtils.blendARGB(0xFF43382D.toInt(), accent, 0.04f)
     }
 
-    private fun drawableFor(p: Char): Drawable? = pieces.getOrPut(p) {
-        val id = when (p) {
-            'P' -> R.drawable.pug_chess_wp; 'N' -> R.drawable.pug_chess_wn; 'B' -> R.drawable.pug_chess_wb
-            'R' -> R.drawable.pug_chess_wr; 'Q' -> R.drawable.pug_chess_wq; 'K' -> R.drawable.pug_chess_wk
-            'p' -> R.drawable.pug_chess_bp; 'n' -> R.drawable.pug_chess_bn; 'b' -> R.drawable.pug_chess_bb
-            'r' -> R.drawable.pug_chess_br; 'q' -> R.drawable.pug_chess_bq; 'k' -> R.drawable.pug_chess_bk
-            else -> return null
+    private fun drawableFor(p: Char): Drawable? {
+        if (p == Chess.EMPTY) return null
+        return pieces.getOrPut(p) { ContextCompat.getDrawable(context, ChessPieces.drawable(p))!!.mutate() }
+    }
+
+    /** The same piece as a soft dark shape, drawn a little lower as its shadow. */
+    private fun shadowFor(p: Char): Drawable? {
+        if (p == Chess.EMPTY) return null
+        return shadows.getOrPut(p) {
+            ContextCompat.getDrawable(context, ChessPieces.drawable(p))!!.constantState!!.newDrawable().mutate().apply {
+                colorFilter = android.graphics.PorterDuffColorFilter(Color.BLACK, android.graphics.PorterDuff.Mode.SRC_IN)
+            }
         }
-        ContextCompat.getDrawable(context, id)!!.mutate()
     }
 
     /**
@@ -189,7 +192,7 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
         setMeasuredDimension(size, size)
     }
 
-    private val inset: Float get() = if (preview) width * 0.02f else width * 0.015f
+    private val inset: Float get() = 0f
     private val cell: Float get() = (width - 2 * inset) / 8f
 
     private fun col(sq: Int) = if (flipped) 7 - Chess.file(sq) else Chess.file(sq)
@@ -208,11 +211,7 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
 
     override fun onDraw(canvas: Canvas) {
         val c = cell
-        // Frame
         paint.style = Paint.Style.FILL
-        paint.color = frameColor
-        rect.set(0f, 0f, width.toFloat(), height.toFloat())
-        canvas.drawRoundRect(rect, inset * 2.2f, inset * 2.2f, paint)
 
         val movingTo = slides.map { it.to }.toSet()
         for (sq in 0 until 64) {
@@ -264,7 +263,7 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
         if (from >= 0) {
             for (m in targets.distinctBy { it.to }) {
                 val cx = left(m.to) + c / 2; val cy = top(m.to) + c / 2
-                paint.color = ColorUtils.setAlphaComponent(Color.BLACK, 70)
+                paint.color = ColorUtils.setAlphaComponent(0xFFF5E9D8.toInt(), 95)
                 if (position.isCapture(m)) {
                     paint.style = Paint.Style.STROKE
                     paint.strokeWidth = c * 0.09f
@@ -300,19 +299,25 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
             // Files along the bottom row.
             val f = if (flipped) 7 - i else i
             val bottom = (if (flipped) 7 else 0) * 8 + f
-            labelPaint.color = if ((Chess.file(bottom) + Chess.rank(bottom)) % 2 == 1) darkColor else lightColor
+            labelPaint.color = LABEL_COLOR
             canvas.drawText(('a' + f).toString(), left(bottom) + c * 0.80f, top(bottom) + c * 0.93f, labelPaint)
             // Ranks along the left column.
             val rk = if (flipped) i else 7 - i
             val side = rk * 8 + (if (flipped) 7 else 0)
-            labelPaint.color = if ((Chess.file(side) + Chess.rank(side)) % 2 == 1) darkColor else lightColor
+            labelPaint.color = LABEL_COLOR
             canvas.drawText(('1' + rk).toString(), left(side) + c * 0.06f, top(side) + c * 0.22f, labelPaint)
         }
     }
 
     private fun drawPiece(canvas: Canvas, p: Char, x: Float, y: Float, size: Float, alpha: Int) {
         val d = drawableFor(p) ?: return
-        val pad = size * 0.04f
+        val pad = size * 0.05f
+        if (!preview) shadowFor(p)?.let { sh ->
+            val dy = size * 0.035f
+            sh.setBounds((x + pad).toInt(), (y + pad + dy).toInt(), (x + size - pad).toInt(), (y + size - pad + dy).toInt())
+            sh.alpha = (alpha * 0.22f).toInt().coerceIn(0, 255)
+            sh.draw(canvas)
+        }
         d.setBounds((x + pad).toInt(), (y + pad).toInt(), (x + size - pad).toInt(), (y + size - pad).toInt())
         d.alpha = alpha.coerceIn(0, 255)
         d.draw(canvas)
@@ -382,4 +387,9 @@ class ChessBoardView @JvmOverloads constructor(context: Context, attrs: Attribut
     }
 
     override fun performClick(): Boolean = super.performClick()
+
+    private companion object {
+        /** Soft cream, readable on both walnut squares. */
+        const val LABEL_COLOR = 0x8CF5E9D8.toInt()
+    }
 }
