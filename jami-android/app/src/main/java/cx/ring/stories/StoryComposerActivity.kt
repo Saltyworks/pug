@@ -237,6 +237,11 @@ class StoryComposerActivity : AppCompatActivity() {
             insets
         }
         setContentView(root)
+        // Light icons over the dark story, in light mode too.
+        androidx.core.view.WindowInsetsControllerCompat(window, root).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
     }
 
     private fun roundButton(icon: Int, description: Int, onClick: () -> Unit) = ImageButton(this).apply {

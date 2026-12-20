@@ -133,12 +133,12 @@ def stories():
         time.sleep(3)
     shot("18-story-row-mine")
     if tap(text="My story", wait=5):
-        time.sleep(1)
-        hold_and_shot("19-story-viewer-mine")
+        # The viewers sheet pauses the story; then hold it for the viewer shot.
         if tap(text="Seen by", wait=3):
             shot("20-story-seen-by")
             adb("shell", "input", "keyevent", "KEYCODE_BACK")
             time.sleep(1)
+        hold_and_shot("19-story-viewer-mine")
         adb("shell", "input", "keyevent", "KEYCODE_BACK")
         time.sleep(2)
 
