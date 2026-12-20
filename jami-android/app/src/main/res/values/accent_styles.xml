@@ -145,4 +145,59 @@
         <item name="android:textColorLink">@color/accent_slate</item>
     </style>
 
+    <!-- Holiday themes, laid over the chosen accent while a holiday lasts -->
+    <style name="ThemeOverlay.Pug.Accent.Christmas" parent="">
+        <item name="pugAccent">@color/accent_christmas</item>
+        <item name="pugOnAccent">@color/on_accent_christmas</item>
+        <item name="pugAccentContainer">@color/accent_christmas_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_christmas_container</item>
+        <item name="pugBubble">@color/bubble_christmas</item>
+        <item name="colorPrimary">@color/accent_christmas</item>
+        <item name="colorOnPrimary">@color/on_accent_christmas</item>
+        <item name="colorPrimaryContainer">@color/accent_christmas</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_christmas</item>
+        <item name="colorSecondaryContainer">@color/accent_christmas_container</item>
+        <item name="colorTertiary">@color/accent_christmas</item>
+        <item name="colorOnTertiary">@color/on_accent_christmas</item>
+        <item name="colorTertiaryContainer">@color/accent_christmas_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_christmas_container</item>
+        <item name="android:textColorLink">@color/accent_christmas</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.NewYear" parent="">
+        <item name="pugAccent">@color/accent_new_year</item>
+        <item name="pugOnAccent">@color/on_accent_new_year</item>
+        <item name="pugAccentContainer">@color/accent_new_year_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_new_year_container</item>
+        <item name="pugBubble">@color/bubble_new_year</item>
+        <item name="colorPrimary">@color/accent_new_year</item>
+        <item name="colorOnPrimary">@color/on_accent_new_year</item>
+        <item name="colorPrimaryContainer">@color/accent_new_year</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_new_year</item>
+        <item name="colorSecondaryContainer">@color/accent_new_year_container</item>
+        <item name="colorTertiary">@color/accent_new_year</item>
+        <item name="colorOnTertiary">@color/on_accent_new_year</item>
+        <item name="colorTertiaryContainer">@color/accent_new_year_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_new_year_container</item>
+        <item name="android:textColorLink">@color/accent_new_year</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Halloween" parent="">
+        <item name="pugAccent">@color/accent_halloween</item>
+        <item name="pugOnAccent">@color/on_accent_halloween</item>
+        <item name="pugAccentContainer">@color/accent_halloween_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_halloween_container</item>
+        <item name="pugBubble">@color/bubble_halloween</item>
+        <item name="colorPrimary">@color/accent_halloween</item>
+        <item name="colorOnPrimary">@color/on_accent_halloween</item>
+        <item name="colorPrimaryContainer">@color/accent_halloween</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_halloween</item>
+        <item name="colorSecondaryContainer">@color/accent_halloween_container</item>
+        <item name="colorTertiary">@color/accent_halloween</item>
+        <item name="colorOnTertiary">@color/on_accent_halloween</item>
+        <item name="colorTertiaryContainer">@color/accent_halloween_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_halloween_container</item>
+        <item name="android:textColorLink">@color/accent_halloween</item>
+    </style>
+
 </resources>

@@ -49,4 +49,20 @@
     <color name="on_accent_slate_container">#1E262D</color>
     <!-- Outgoing bubble: always dark enough for white text -->
     <color name="bubble_slate">#4A5560</color>
+    <!-- Holiday themes -->
+    <color name="accent_christmas">#B3261E</color>
+    <color name="on_accent_christmas">#FFFFFF</color>
+    <color name="accent_christmas_container">#D6EFD7</color>
+    <color name="on_accent_christmas_container">#103A13</color>
+    <color name="bubble_christmas">#A3211A</color>
+    <color name="accent_new_year">#8A6200</color>
+    <color name="on_accent_new_year">#FFFFFF</color>
+    <color name="accent_new_year_container">#FBEFC4</color>
+    <color name="on_accent_new_year_container">#3D2E00</color>
+    <color name="bubble_new_year">#8A6200</color>
+    <color name="accent_halloween">#C2410C</color>
+    <color name="on_accent_halloween">#FFFFFF</color>
+    <color name="accent_halloween_container">#E9DDF7</color>
+    <color name="on_accent_halloween_container">#2C1463</color>
+    <color name="bubble_halloween">#5B2DA6</color>
 </resources>

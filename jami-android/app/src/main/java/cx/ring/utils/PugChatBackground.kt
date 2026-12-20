@@ -34,6 +34,11 @@ object PugChatBackground {
     const val DOTS = "dots"
     const val PLAIN = "plain"
 
+    // Holiday backgrounds are not in the picker; PugHoliday turns them on.
+    private const val HOLIDAY_CHRISTMAS = "holiday_christmas"
+    private const val HOLIDAY_NEW_YEAR = "holiday_new_year"
+    private const val HOLIDAY_HALLOWEEN = "holiday_halloween"
+
     val all = listOf(EMBER, PAWS, DUNES, DOTS, PLAIN)
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -59,7 +64,14 @@ object PugChatBackground {
     fun drawable(context: Context): Drawable {
         val night = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
                 Configuration.UI_MODE_NIGHT_YES
-        return BackgroundDrawable(current(context), night, context.resources.displayMetrics.density)
+        // A holiday brings its own background while it lasts.
+        val id = when (PugHoliday.current(context)) {
+            PugHoliday.Holiday.CHRISTMAS -> HOLIDAY_CHRISTMAS
+            PugHoliday.Holiday.NEW_YEAR -> HOLIDAY_NEW_YEAR
+            PugHoliday.Holiday.HALLOWEEN -> HOLIDAY_HALLOWEEN
+            PugHoliday.Holiday.NONE -> current(context)
+        }
+        return BackgroundDrawable(id, night, context.resources.displayMetrics.density)
     }
 
     /** Lets the user pick a background; [onPicked] runs after a new one is saved. */
@@ -100,6 +112,9 @@ object PugChatBackground {
                 PAWS -> drawPaws(canvas, w, h)
                 DUNES -> drawDunes(canvas, w, h)
                 DOTS -> drawDots(canvas, w, h)
+                HOLIDAY_CHRISTMAS -> drawChristmas(canvas, w, h)
+                HOLIDAY_NEW_YEAR -> drawNewYear(canvas, w, h)
+                HOLIDAY_HALLOWEEN -> drawHalloween(canvas, w, h)
             }
             paint.shader = null
             canvas.restore()
@@ -192,6 +207,125 @@ object PugChatBackground {
                     x += step
                 }
                 y += step
+            }
+        }
+
+        /** Calls [draw] at staggered spots that stay the same every time, with a steady pseudo-random number. */
+        private inline fun scatter(w: Float, h: Float, stepDp: Float, draw: (x: Float, y: Float, n: Int) -> Unit) {
+            val step = stepDp * density
+            var row = 0
+            var y = step * 0.4f
+            while (y < h + step) {
+                var col = 0
+                var x = step * 0.3f + if (row % 2 == 1) step / 2 else 0f
+                while (x < w + step) {
+                    val n = (row * 73 + col * 151 + row * col * 7) % 97
+                    draw(x + (n % 13 - 6) * density * 2f, y + (n % 11 - 5) * density * 2f, n)
+                    x += step
+                    col++
+                }
+                y += step
+                row++
+            }
+        }
+
+        private fun shade(canvas: Canvas, w: Float, h: Float, top: String, bottom: String) {
+            paint.shader = LinearGradient(0f, 0f, 0f, h, Color.parseColor(top), Color.parseColor(bottom), Shader.TileMode.CLAMP)
+            canvas.drawRect(0f, 0f, w, h, paint)
+            paint.shader = null
+        }
+
+        /** Snowflakes over a deep green that warms to red at the bottom. */
+        private fun drawChristmas(canvas: Canvas, w: Float, h: Float) {
+            if (night) shade(canvas, w, h, "#0D1A12", "#1F0F0E") else shade(canvas, w, h, "#F2FAF3", "#FCEFED")
+            paint.style = Paint.Style.STROKE
+            paint.strokeCap = Paint.Cap.ROUND
+            scatter(w, h, 76f) { x, y, n ->
+                val r = (5f + n % 5) * density
+                paint.strokeWidth = 1.3f * density
+                paint.color = if (night) Color.argb(30 + n % 22, 255, 255, 255)
+                else if (n % 2 == 0) Color.argb(46, 179, 38, 30) else Color.argb(46, 46, 125, 50)
+                canvas.save()
+                canvas.translate(x, y)
+                canvas.rotate((n * 11 % 60).toFloat())
+                for (arm in 0 until 3) {
+                    canvas.drawLine(-r, 0f, r, 0f, paint)
+                    canvas.drawLine(r * 0.55f, 0f, r * 0.8f, r * 0.25f, paint)
+                    canvas.drawLine(r * 0.55f, 0f, r * 0.8f, -r * 0.25f, paint)
+                    canvas.drawLine(-r * 0.55f, 0f, -r * 0.8f, r * 0.25f, paint)
+                    canvas.drawLine(-r * 0.55f, 0f, -r * 0.8f, -r * 0.25f, paint)
+                    canvas.rotate(60f)
+                }
+                canvas.restore()
+            }
+            paint.style = Paint.Style.FILL
+        }
+
+        /** Gold sparks and confetti on a midnight sky. */
+        private fun drawNewYear(canvas: Canvas, w: Float, h: Float) {
+            if (night) shade(canvas, w, h, "#0B0D1C", "#1A1326") else shade(canvas, w, h, "#F7F6FF", "#FFF5DC")
+            paint.style = Paint.Style.FILL
+            scatter(w, h, 58f) { x, y, n ->
+                val gold = n % 3 != 0
+                paint.color = if (night) {
+                    if (gold) Color.argb(60 + n % 40, 255, 212, 94) else Color.argb(40 + n % 30, 255, 255, 255)
+                } else {
+                    if (gold) Color.argb(70 + n % 30, 196, 140, 0) else Color.argb(50, 109, 63, 192)
+                }
+                if (n % 4 == 0) {
+                    // a four-point spark
+                    val r = (4f + n % 4) * density
+                    path.reset()
+                    path.moveTo(x, y - r)
+                    path.quadTo(x, y, x + r, y)
+                    path.quadTo(x, y, x, y + r)
+                    path.quadTo(x, y, x - r, y)
+                    path.quadTo(x, y, x, y - r)
+                    path.close()
+                    canvas.drawPath(path, paint)
+                } else if (n % 4 == 1) {
+                    // a strip of confetti
+                    canvas.save()
+                    canvas.rotate((n * 17 % 180).toFloat(), x, y)
+                    canvas.drawRect(x - 3f * density, y - 1.2f * density, x + 3f * density, y + 1.2f * density, paint)
+                    canvas.restore()
+                } else {
+                    canvas.drawCircle(x, y, (1f + n % 2) * density, paint)
+                }
+            }
+        }
+
+        /** A moon, bats and stars on a purple night. */
+        private fun drawHalloween(canvas: Canvas, w: Float, h: Float) {
+            if (night) shade(canvas, w, h, "#150E22", "#0E0A12") else shade(canvas, w, h, "#F6F0FC", "#FFF1E4")
+            paint.style = Paint.Style.FILL
+            // moon
+            paint.color = if (night) Color.argb(46, 255, 190, 110) else Color.argb(60, 255, 150, 60)
+            canvas.drawCircle(w * 0.8f, h * 0.16f, 46f * density, paint)
+            scatter(w, h, 92f) { x, y, n ->
+                if (n % 3 == 0) {
+                    // a bat: two scalloped wings and a small body
+                    val s = (0.8f + (n % 4) * 0.12f) * density
+                    paint.color = if (night) Color.argb(34, 185, 162, 255) else Color.argb(40, 91, 45, 166)
+                    path.reset()
+                    path.moveTo(x, y - 2f * s)
+                    path.lineTo(x + 2f * s, y - 5f * s)
+                    path.lineTo(x + 3f * s, y - 2f * s)
+                    path.quadTo(x + 9f * s, y - 7f * s, x + 16f * s, y - 1f * s)
+                    path.quadTo(x + 12f * s, y - 1f * s, x + 11f * s, y + 3f * s)
+                    path.quadTo(x + 8f * s, y, x + 6f * s, y + 4f * s)
+                    path.quadTo(x + 3f * s, y + 1f * s, x, y + 6f * s)
+                    path.quadTo(x - 3f * s, y + 1f * s, x - 6f * s, y + 4f * s)
+                    path.quadTo(x - 8f * s, y, x - 11f * s, y + 3f * s)
+                    path.quadTo(x - 12f * s, y - 1f * s, x - 16f * s, y - 1f * s)
+                    path.quadTo(x - 9f * s, y - 7f * s, x - 3f * s, y - 2f * s)
+                    path.lineTo(x - 2f * s, y - 5f * s)
+                    path.close()
+                    canvas.drawPath(path, paint)
+                } else {
+                    paint.color = if (night) Color.argb(40 + n % 30, 255, 138, 61) else Color.argb(60, 194, 65, 12)
+                    canvas.drawCircle(x, y, (1f + n % 2) * density, paint)
+                }
             }
         }
 

@@ -1200,4 +1200,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_accent_teal">Teal</string>
     <string name="pug_accent_green">Green</string>
     <string name="pug_accent_slate">Slate</string>
+    <string name="pug_holiday_title">Holiday themes</string>
+    <string name="pug_holiday_auto">Automatic (on the day)</string>
+    <string name="pug_holiday_off">Off</string>
+    <string name="pug_holiday_christmas">Christmas, always on</string>
+    <string name="pug_holiday_new_year">New Year, always on</string>
+    <string name="pug_holiday_halloween">Halloween, always on</string>
 </resources>

@@ -738,6 +738,43 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_holiday"
+                style="@style/CustomRelativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large">
+
+                <ImageView
+                    android:id="@+id/holiday_image"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="16dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_star_24_holiday" />
+
+                <TextView
+                    android:id="@+id/holiday_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/holiday_image"
+                    android:lines="1"
+                    android:text="@string/pug_holiday_title" />
+
+                <TextView
+                    android:id="@+id/settings_holiday_value"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/holiday_title"
+                    android:layout_toEndOf="@id/holiday_image"
+                    tools:text="Automatic (on the day)" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_chat_background"
                 style="@style/CustomRelativeLayout"
                 android:layout_width="match_parent"

@@ -51,7 +51,22 @@ object PugAccent {
 
     /** The default colour of outgoing bubbles for the chosen accent. */
     @ColorInt
-    fun bubbleColor(context: Context): Int = context.getColor(current(context).bubble)
+    fun bubbleColor(context: Context): Int = context.getColor(
+        when (PugHoliday.current(context)) {
+            PugHoliday.Holiday.CHRISTMAS -> R.color.bubble_christmas
+            PugHoliday.Holiday.NEW_YEAR -> R.color.bubble_new_year
+            PugHoliday.Holiday.HALLOWEEN -> R.color.bubble_halloween
+            PugHoliday.Holiday.NONE -> current(context).bubble
+        }
+    )
+
+    /** The overlay to lay over a screen: the holiday's while one lasts, else the chosen accent. */
+    private fun overlay(context: Context): Int = when (PugHoliday.current(context)) {
+        PugHoliday.Holiday.CHRISTMAS -> R.style.ThemeOverlay_Pug_Accent_Christmas
+        PugHoliday.Holiday.NEW_YEAR -> R.style.ThemeOverlay_Pug_Accent_NewYear
+        PugHoliday.Holiday.HALLOWEEN -> R.style.ThemeOverlay_Pug_Accent_Halloween
+        PugHoliday.Holiday.NONE -> current(context).overlay
+    }
 
     /** Reads an accent attribute such as R.attr.pugAccent from the screen's theme. */
     @ColorInt
@@ -66,13 +81,13 @@ object PugAccent {
     fun install(app: Application) {
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityPreCreated(activity: Activity, savedInstanceState: Bundle?) {
-                activity.theme.applyStyle(current(activity).overlay, true)
+                activity.theme.applyStyle(overlay(activity), true)
             }
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
                 // Before Android 10 there is no earlier callback.
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
-                    activity.theme.applyStyle(current(activity).overlay, true)
+                    activity.theme.applyStyle(overlay(activity), true)
             }
 
             override fun onActivityStarted(activity: Activity) {}

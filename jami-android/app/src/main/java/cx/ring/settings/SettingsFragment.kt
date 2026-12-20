@@ -143,6 +143,8 @@ class SettingsFragment :
             settingsBlockList.setOnClickListener { goToBlockList() }
             settingsAccentValue.text = cx.ring.utils.PugAccent.currentLabel(requireContext())
             settingsAccent.setOnClickListener { cx.ring.utils.PugAccent.showPicker(requireActivity()) }
+            settingsHolidayValue.text = cx.ring.utils.PugHoliday.currentLabel(requireContext())
+            settingsHoliday.setOnClickListener { cx.ring.utils.PugHoliday.showPicker(requireActivity()) }
             settingsChatBackgroundValue.text =
                 cx.ring.utils.PugChatBackground.label(requireContext(), cx.ring.utils.PugChatBackground.current(requireContext()))
             settingsChatBackground.setOnClickListener {

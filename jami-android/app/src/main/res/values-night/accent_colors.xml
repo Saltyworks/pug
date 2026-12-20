@@ -33,4 +33,17 @@
     <color name="on_accent_slate">#14110F</color>
     <color name="accent_slate_container">#252B31</color>
     <color name="on_accent_slate_container">#DCE4EC</color>
+    <!-- Holiday themes -->
+    <color name="accent_christmas">#FF7A6E</color>
+    <color name="on_accent_christmas">#14110F</color>
+    <color name="accent_christmas_container">#17301A</color>
+    <color name="on_accent_christmas_container">#C6F0C8</color>
+    <color name="accent_new_year">#FFD45E</color>
+    <color name="on_accent_new_year">#14110F</color>
+    <color name="accent_new_year_container">#3A3013</color>
+    <color name="on_accent_new_year_container">#FFE9A6</color>
+    <color name="accent_halloween">#FF8A3D</color>
+    <color name="on_accent_halloween">#14110F</color>
+    <color name="accent_halloween_container">#2A1D3D</color>
+    <color name="on_accent_halloween_container">#DDD2FF</color>
 </resources>
