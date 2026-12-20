@@ -58,7 +58,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:id="@+id/extension_item_enable_checkbox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/colorPrimary"
+        android:backgroundTint="?attr/colorPrimary"
         android:checked="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

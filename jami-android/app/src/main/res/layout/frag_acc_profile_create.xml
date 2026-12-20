@@ -50,7 +50,7 @@
                     android:text="@string/wizard_status_optional"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    android:textColor="@color/on_accent_container"
+                    android:textColor="?attr/pugOnAccentContainer"
                     android:background="@drawable/background_status_optional"
                     android:paddingHorizontal="12dp"
                 android:paddingVertical="5dp"/>

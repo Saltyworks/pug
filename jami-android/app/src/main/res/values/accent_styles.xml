@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One overlay per accent preset. PugAccent applies the chosen one to every screen. -->
+<resources>
+    <style name="ThemeOverlay.Pug.Accent.Amber" parent="">
+        <item name="pugAccent">@color/accent_amber</item>
+        <item name="pugOnAccent">@color/on_accent_amber</item>
+        <item name="pugAccentContainer">@color/accent_amber_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_amber_container</item>
+        <item name="pugBubble">@color/bubble_amber</item>
+        <item name="colorPrimary">@color/accent_amber</item>
+        <item name="colorOnPrimary">@color/on_accent_amber</item>
+        <item name="colorPrimaryContainer">@color/accent_amber</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_amber</item>
+        <item name="colorSecondaryContainer">@color/accent_amber_container</item>
+        <item name="colorTertiary">@color/accent_amber</item>
+        <item name="colorOnTertiary">@color/on_accent_amber</item>
+        <item name="colorTertiaryContainer">@color/accent_amber_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_amber_container</item>
+        <item name="android:textColorLink">@color/accent_amber</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Red" parent="">
+        <item name="pugAccent">@color/accent_red</item>
+        <item name="pugOnAccent">@color/on_accent_red</item>
+        <item name="pugAccentContainer">@color/accent_red_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_red_container</item>
+        <item name="pugBubble">@color/bubble_red</item>
+        <item name="colorPrimary">@color/accent_red</item>
+        <item name="colorOnPrimary">@color/on_accent_red</item>
+        <item name="colorPrimaryContainer">@color/accent_red</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_red</item>
+        <item name="colorSecondaryContainer">@color/accent_red_container</item>
+        <item name="colorTertiary">@color/accent_red</item>
+        <item name="colorOnTertiary">@color/on_accent_red</item>
+        <item name="colorTertiaryContainer">@color/accent_red_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_red_container</item>
+        <item name="android:textColorLink">@color/accent_red</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Rose" parent="">
+        <item name="pugAccent">@color/accent_rose</item>
+        <item name="pugOnAccent">@color/on_accent_rose</item>
+        <item name="pugAccentContainer">@color/accent_rose_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_rose_container</item>
+        <item name="pugBubble">@color/bubble_rose</item>
+        <item name="colorPrimary">@color/accent_rose</item>
+        <item name="colorOnPrimary">@color/on_accent_rose</item>
+        <item name="colorPrimaryContainer">@color/accent_rose</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_rose</item>
+        <item name="colorSecondaryContainer">@color/accent_rose_container</item>
+        <item name="colorTertiary">@color/accent_rose</item>
+        <item name="colorOnTertiary">@color/on_accent_rose</item>
+        <item name="colorTertiaryContainer">@color/accent_rose_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_rose_container</item>
+        <item name="android:textColorLink">@color/accent_rose</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Violet" parent="">
+        <item name="pugAccent">@color/accent_violet</item>
+        <item name="pugOnAccent">@color/on_accent_violet</item>
+        <item name="pugAccentContainer">@color/accent_violet_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_violet_container</item>
+        <item name="pugBubble">@color/bubble_violet</item>
+        <item name="colorPrimary">@color/accent_violet</item>
+        <item name="colorOnPrimary">@color/on_accent_violet</item>
+        <item name="colorPrimaryContainer">@color/accent_violet</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_violet</item>
+        <item name="colorSecondaryContainer">@color/accent_violet_container</item>
+        <item name="colorTertiary">@color/accent_violet</item>
+        <item name="colorOnTertiary">@color/on_accent_violet</item>
+        <item name="colorTertiaryContainer">@color/accent_violet_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_violet_container</item>
+        <item name="android:textColorLink">@color/accent_violet</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Blue" parent="">
+        <item name="pugAccent">@color/accent_blue</item>
+        <item name="pugOnAccent">@color/on_accent_blue</item>
+        <item name="pugAccentContainer">@color/accent_blue_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_blue_container</item>
+        <item name="pugBubble">@color/bubble_blue</item>
+        <item name="colorPrimary">@color/accent_blue</item>
+        <item name="colorOnPrimary">@color/on_accent_blue</item>
+        <item name="colorPrimaryContainer">@color/accent_blue</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_blue</item>
+        <item name="colorSecondaryContainer">@color/accent_blue_container</item>
+        <item name="colorTertiary">@color/accent_blue</item>
+        <item name="colorOnTertiary">@color/on_accent_blue</item>
+        <item name="colorTertiaryContainer">@color/accent_blue_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_blue_container</item>
+        <item name="android:textColorLink">@color/accent_blue</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Teal" parent="">
+        <item name="pugAccent">@color/accent_teal</item>
+        <item name="pugOnAccent">@color/on_accent_teal</item>
+        <item name="pugAccentContainer">@color/accent_teal_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_teal_container</item>
+        <item name="pugBubble">@color/bubble_teal</item>
+        <item name="colorPrimary">@color/accent_teal</item>
+        <item name="colorOnPrimary">@color/on_accent_teal</item>
+        <item name="colorPrimaryContainer">@color/accent_teal</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_teal</item>
+        <item name="colorSecondaryContainer">@color/accent_teal_container</item>
+        <item name="colorTertiary">@color/accent_teal</item>
+        <item name="colorOnTertiary">@color/on_accent_teal</item>
+        <item name="colorTertiaryContainer">@color/accent_teal_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_teal_container</item>
+        <item name="android:textColorLink">@color/accent_teal</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Green" parent="">
+        <item name="pugAccent">@color/accent_green</item>
+        <item name="pugOnAccent">@color/on_accent_green</item>
+        <item name="pugAccentContainer">@color/accent_green_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_green_container</item>
+        <item name="pugBubble">@color/bubble_green</item>
+        <item name="colorPrimary">@color/accent_green</item>
+        <item name="colorOnPrimary">@color/on_accent_green</item>
+        <item name="colorPrimaryContainer">@color/accent_green</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_green</item>
+        <item name="colorSecondaryContainer">@color/accent_green_container</item>
+        <item name="colorTertiary">@color/accent_green</item>
+        <item name="colorOnTertiary">@color/on_accent_green</item>
+        <item name="colorTertiaryContainer">@color/accent_green_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_green_container</item>
+        <item name="android:textColorLink">@color/accent_green</item>
+    </style>
+
+    <style name="ThemeOverlay.Pug.Accent.Slate" parent="">
+        <item name="pugAccent">@color/accent_slate</item>
+        <item name="pugOnAccent">@color/on_accent_slate</item>
+        <item name="pugAccentContainer">@color/accent_slate_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_slate_container</item>
+        <item name="pugBubble">@color/bubble_slate</item>
+        <item name="colorPrimary">@color/accent_slate</item>
+        <item name="colorOnPrimary">@color/on_accent_slate</item>
+        <item name="colorPrimaryContainer">@color/accent_slate</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_slate</item>
+        <item name="colorSecondaryContainer">@color/accent_slate_container</item>
+        <item name="colorTertiary">@color/accent_slate</item>
+        <item name="colorOnTertiary">@color/on_accent_slate</item>
+        <item name="colorTertiaryContainer">@color/accent_slate_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_accent_slate_container</item>
+        <item name="android:textColorLink">@color/accent_slate</item>
+    </style>
+
+</resources>

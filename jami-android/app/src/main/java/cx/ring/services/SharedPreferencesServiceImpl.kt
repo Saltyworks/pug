@@ -229,7 +229,7 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
 
         /** Compute conversation color from preference value, fallback on default */
         fun getConversationColor(context: Context, @ColorInt color: Int) =
-            if (color != 0) color else context.getColor(R.color.conversation_primary_background)
+            if (color != 0) color else cx.ring.utils.PugAccent.bubbleColor(context)
 
         /** Compute conversation symbol from preference value, fallback on default */
         fun getConversationSymbol(context: Context, symbol: CharSequence?): CharSequence =

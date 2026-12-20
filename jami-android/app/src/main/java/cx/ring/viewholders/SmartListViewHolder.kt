@@ -128,8 +128,9 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
                     binding.convLastItem.setTypeface(null, style)
                     binding.convLastItem.setTextColor(itemView.context.getColor(
                         if (unread) R.color.text_primary else R.color.text_secondary))
-                    binding.convLastTime.setTextColor(itemView.context.getColor(
-                        if (unread) R.color.accent else R.color.text_secondary))
+                    binding.convLastTime.setTextColor(
+                        if (unread) cx.ring.utils.PugAccent.color(itemView.context, R.attr.pugAccent)
+                        else itemView.context.getColor(R.color.text_secondary))
                     binding.unreadDot.isVisible = unread
                     if (fade) {
                         binding.convInfo.startAnimation(fadeIn())

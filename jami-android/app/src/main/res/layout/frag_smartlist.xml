@@ -41,7 +41,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:background="@drawable/background_empty_state_icon"
             android:padding="24dp"
             android:src="@drawable/baseline_forum_24"
-            app:tint="@color/accent"
+            app:tint="?attr/pugAccent"
             android:contentDescription="@string/conversation_placeholder" />
 
         <TextView

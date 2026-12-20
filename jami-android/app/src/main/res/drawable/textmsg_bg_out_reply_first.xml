@@ -16,7 +16,7 @@
         android:start="1.5dp"
         android:top="1.5dp">
         <shape>
-            <solid android:color="@color/conversation_primary_background" />
+            <solid android:color="?attr/pugBubble" />
             <corners
                 android:bottomRightRadius="@dimen/conversation_message_minor_radius"
                 android:radius="@dimen/conversation_message_radius"

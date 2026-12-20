@@ -18,6 +18,6 @@
 
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/accent_container"/>
+    <solid android:color="?attr/pugAccentContainer"/>
     <corners android:radius="100dp" />
 </shape>

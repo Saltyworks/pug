@@ -67,7 +67,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="@string/account_device_this_indicator"
-            android:textColor="@color/colorPrimary"
+            android:textColor="?attr/colorPrimary"
             android:textSize="11sp"
             android:textStyle="italic|bold"
             android:visibility="gone"

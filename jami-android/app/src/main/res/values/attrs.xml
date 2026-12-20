@@ -36,4 +36,10 @@
         <attr name="isFullscreen" format="boolean"/>
     </declare-styleable>
 
+    <!-- Accent colours, set by the accent overlay the user picked -->
+    <attr name="pugAccent" format="color" />
+    <attr name="pugOnAccent" format="color" />
+    <attr name="pugAccentContainer" format="color" />
+    <attr name="pugOnAccentContainer" format="color" />
+    <attr name="pugBubble" format="color" />
 </resources>

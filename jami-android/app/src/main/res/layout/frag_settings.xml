@@ -651,6 +651,43 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_accent"
+                style="@style/CustomRelativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large">
+
+                <ImageView
+                    android:id="@+id/accent_image"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="16dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/background_unread_dot" />
+
+                <TextView
+                    android:id="@+id/accent_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/accent_image"
+                    android:lines="1"
+                    android:text="@string/pug_accent_title" />
+
+                <TextView
+                    android:id="@+id/settings_accent_value"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/accent_title"
+                    android:layout_toEndOf="@id/accent_image"
+                    tools:text="Amber" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_chat_background"
                 style="@style/CustomRelativeLayout"
                 android:layout_width="match_parent"

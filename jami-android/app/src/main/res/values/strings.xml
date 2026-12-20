@@ -1188,4 +1188,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_chat_bg_dunes">Dunes</string>
     <string name="pug_chat_bg_dots">Dots</string>
     <string name="pug_chat_bg_plain">Plain</string>
+    <string name="pug_accent_title">Accent colour</string>
+    <string name="pug_accent_amber">Amber</string>
+    <string name="pug_accent_red">Red</string>
+    <string name="pug_accent_rose">Rose</string>
+    <string name="pug_accent_violet">Violet</string>
+    <string name="pug_accent_blue">Blue</string>
+    <string name="pug_accent_teal">Teal</string>
+    <string name="pug_accent_green">Green</string>
+    <string name="pug_accent_slate">Slate</string>
 </resources>

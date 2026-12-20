@@ -353,7 +353,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                             android:background="?attr/selectableItemBackground"
                             android:gravity="center"
                             android:text="@string/block"
-                            android:textColor="@color/colorPrimary" />
+                            android:textColor="?attr/colorPrimary" />
 
                         <Button
                             android:id="@+id/btnRefuse"
@@ -364,7 +364,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                             android:background="?attr/selectableItemBackground"
                             android:gravity="center"
                             android:text="@string/decline"
-                            android:textColor="@color/colorPrimary" />
+                            android:textColor="?attr/colorPrimary" />
 
                         <Button
                             android:id="@+id/btnAccept"
@@ -411,7 +411,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                         android:layout_height="match_parent"
                         android:gravity="center"
                         app:icon="@drawable/baseline_open_in_new_24"
-                        app:iconTint="@color/colorPrimary"
+                        app:iconTint="?attr/colorPrimary"
                         android:text="@string/switch_conversation"
                         android:visibility="gone"/>
                 </LinearLayout>

@@ -53,6 +53,12 @@
         <item name="colorSurfaceDim">@color/background</item>
         <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/outline_variant</item>
+        <!-- Accent defaults (amber); PugAccent lays the chosen preset over these -->
+        <item name="pugAccent">@color/accent</item>
+        <item name="pugOnAccent">@color/on_accent</item>
+        <item name="pugAccentContainer">@color/accent_container</item>
+        <item name="pugOnAccentContainer">@color/on_accent_container</item>
+        <item name="pugBubble">@color/conversation_primary_background</item>
         <item name="colorTertiary">@color/accent</item>
         <item name="colorOnTertiary">@color/on_accent</item>
         <item name="colorTertiaryContainer">@color/accent_container</item>
@@ -239,7 +245,7 @@
         <item name="android:fontFamily">@font/manrope_bold</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0.02</item>
-        <item name="android:textColor">@color/accent</item>
+        <item name="android:textColor">?attr/pugAccent</item>
     </style>
 
     <style name="ListPrimary">
@@ -659,7 +665,7 @@
         <item name="android:paddingStart">24dp</item>
         <item name="android:paddingEnd">24dp</item>
         <item name="android:drawablePadding">20dp</item>
-        <item name="drawableTint">@color/accent</item>
+        <item name="drawableTint">?attr/pugAccent</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
@@ -676,7 +682,7 @@
     </style>
 
     <style name="Widget.Pug.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/accent_container</item>
+        <item name="android:color">?attr/pugAccentContainer</item>
     </style>
 
 </resources>

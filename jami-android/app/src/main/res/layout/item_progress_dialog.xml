@@ -6,5 +6,5 @@
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     android:indeterminate="true"
-    android:indeterminateTint="@color/colorPrimary"
+    android:indeterminateTint="?attr/colorPrimary"
     android:paddingBottom="@dimen/progress_dialog_padding" />

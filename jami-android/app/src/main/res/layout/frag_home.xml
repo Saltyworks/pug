@@ -209,7 +209,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="116dp"
-        android:backgroundTint="@color/fab_background_color"
+        android:backgroundTint="?attr/pugAccent"
         android:contentDescription="@string/start_conversation"
         app:fabSize="normal"
         app:fabCustomSize="60dp"

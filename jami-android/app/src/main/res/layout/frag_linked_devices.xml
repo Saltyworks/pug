@@ -12,7 +12,7 @@
         android:layout_marginBottom="4dp"
         android:gravity="center_vertical"
         android:text="@string/devices"
-        android:textColor="@color/colorPrimary"
+        android:textColor="?attr/colorPrimary"
         android:layout_marginStart="@dimen/title_margin"
         android:textStyle="bold"
         android:textSize="18sp"/>

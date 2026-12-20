@@ -59,7 +59,7 @@
                 android:layout_width="300dp"
                 android:layout_height="64dp"
                 android:layout_gravity="center_horizontal"
-                app:cardBackgroundColor="@color/conversation_primary_background"
+                app:cardBackgroundColor="?attr/pugBubble"
                 app:cardCornerRadius="32dp"
                 app:cardElevation="4dp">
 

@@ -141,6 +141,8 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsAccentValue.text = cx.ring.utils.PugAccent.currentLabel(requireContext())
+            settingsAccent.setOnClickListener { cx.ring.utils.PugAccent.showPicker(requireActivity()) }
             settingsChatBackgroundValue.text =
                 cx.ring.utils.PugChatBackground.label(requireContext(), cx.ring.utils.PugChatBackground.current(requireContext()))
             settingsChatBackground.setOnClickListener {
