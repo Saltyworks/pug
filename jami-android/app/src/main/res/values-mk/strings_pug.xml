@@ -178,4 +178,17 @@
     <string name="pug_schedule_none">Нема закажани пораки во овој разговор.</string>
     <string name="pug_schedule_send_now">Испрати сега</string>
     <string name="pug_schedule_delete">Избриши</string>
+    <string name="pug_pin">Закачи на врвот</string>
+    <string name="pug_unpin">Откачи</string>
+    <string name="pug_pin_limit">Можеш да закачиш најмногу %1$d разговори.</string>
+    <string name="pug_more_options">Повеќе опции</string>
+    <string name="pug_folders">Папки со разговори</string>
+    <string name="pug_folder_all">Сите разговори</string>
+    <string name="pug_folder_unread">Непрочитано</string>
+    <string name="pug_folder_groups">Групи</string>
+    <string name="pug_folder_personal">Лично</string>
+    <string name="pug_folder_move">Додај во папка</string>
+    <string name="pug_folder_new">Нова папка</string>
+    <string name="pug_folder_delete">Избриши папка</string>
+    <string name="pug_folder_name">Име на папката</string>
 </resources>

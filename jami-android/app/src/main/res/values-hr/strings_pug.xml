@@ -185,4 +185,17 @@
     <string name="pug_schedule_none">Nema zakazanih poruka u ovom razgovoru.</string>
     <string name="pug_schedule_send_now">Pošalji sada</string>
     <string name="pug_schedule_delete">Izbriši</string>
+    <string name="pug_pin">Prikvači na vrh</string>
+    <string name="pug_unpin">Otkvači</string>
+    <string name="pug_pin_limit">Možeš prikvačiti najviše %1$d razgovora.</string>
+    <string name="pug_more_options">Više opcija</string>
+    <string name="pug_folders">Mape razgovora</string>
+    <string name="pug_folder_all">Svi razgovori</string>
+    <string name="pug_folder_unread">Nepročitano</string>
+    <string name="pug_folder_groups">Grupe</string>
+    <string name="pug_folder_personal">Osobno</string>
+    <string name="pug_folder_move">Dodaj u mapu</string>
+    <string name="pug_folder_new">Nova mapa</string>
+    <string name="pug_folder_delete">Izbriši mapu</string>
+    <string name="pug_folder_name">Naziv mape</string>
 </resources>

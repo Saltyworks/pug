@@ -172,11 +172,33 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
         mSmartListAdapter?.update(ConversationFacade.ConversationList())
     }
 
+    private var pugLastList: Triple<ConversationFacade.ConversationList, ConversationFacade, CompositeDisposable>? = null
+
+    /** Pinned chats first, and only the chosen folder, unless the user is searching. */
+    private fun pugArrange(list: ConversationFacade.ConversationList): ConversationFacade.ConversationList {
+        val context = context ?: return list
+        if (list.latestQuery.isNotEmpty() || list.searchResult.result.isNotEmpty()) return list
+        return list.copy(conversations = cx.ring.utils.PugChatFolders.apply(context, list.conversations))
+    }
+
     override fun updateList(
         conversations: ConversationFacade.ConversationList,
         conversationFacade: ConversationFacade,
         parentDisposable: CompositeDisposable
     ) {
+        pugLastList = Triple(conversations, conversationFacade, parentDisposable)
+        cx.ring.utils.PugChatFolders.onChanged = {
+            pugLastList?.let { (l, f, d) -> pugShowList(l, f, d) }
+        }
+        pugShowList(conversations, conversationFacade, parentDisposable)
+    }
+
+    private fun pugShowList(
+        rawConversations: ConversationFacade.ConversationList,
+        conversationFacade: ConversationFacade,
+        parentDisposable: CompositeDisposable
+    ) {
+        val conversations = pugArrange(rawConversations)
         binding?.apply {
             if (confsList.adapter == null) {
                 confsList.adapter = SmartListAdapter(
@@ -215,6 +237,23 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
     }
 
     override fun onItemLongClick(item: Conversation) {
+        val context = requireContext()
+        val pinned = cx.ring.utils.PugChatFolders.isPinned(context, item)
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+            .setItems(arrayOf(
+                getString(if (pinned) R.string.pug_unpin else R.string.pug_pin),
+                getString(R.string.pug_folder_move),
+                getString(R.string.pug_more_options))) { _, which ->
+                when (which) {
+                    0 -> cx.ring.utils.PugChatFolders.togglePin(context, item)
+                    1 -> cx.ring.utils.PugChatFolders.showMoveToFolder(context, item)
+                    else -> jamiItemLongClick(item)
+                }
+            }
+            .show()
+    }
+
+    private fun jamiItemLongClick(item: Conversation) {
         if (item.isSwarm) {
             val effectiveMode = item.effectiveMode
             if (effectiveMode.isGroup) {

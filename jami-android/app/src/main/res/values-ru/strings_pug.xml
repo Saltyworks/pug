@@ -192,4 +192,17 @@
     <string name="pug_schedule_none">В этом чате нет запланированных сообщений.</string>
     <string name="pug_schedule_send_now">Отправить сейчас</string>
     <string name="pug_schedule_delete">Удалить</string>
+    <string name="pug_pin">Закрепить</string>
+    <string name="pug_unpin">Открепить</string>
+    <string name="pug_pin_limit">Можно закрепить не больше %1$d чатов.</string>
+    <string name="pug_more_options">Другие действия</string>
+    <string name="pug_folders">Папки чатов</string>
+    <string name="pug_folder_all">Все чаты</string>
+    <string name="pug_folder_unread">Непрочитанные</string>
+    <string name="pug_folder_groups">Группы</string>
+    <string name="pug_folder_personal">Личные</string>
+    <string name="pug_folder_move">Добавить в папку</string>
+    <string name="pug_folder_new">Новая папка</string>
+    <string name="pug_folder_delete">Удалить папку</string>
+    <string name="pug_folder_name">Название папки</string>
 </resources>

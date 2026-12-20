@@ -36,6 +36,13 @@
                 app:showAsAction="ifRoom" />
 
             <item
+                android:id="@+id/menu_folders"
+                android:icon="@drawable/baseline_folder_24"
+                android:title="@string/pug_folders"
+                app:iconTint="@color/icon_color"
+                app:showAsAction="never" />
+
+            <item
                 android:id="@+id/menu_voice_changer"
                 android:icon="@drawable/baseline_mic_24"
                 android:title="@string/pug_voice_title"

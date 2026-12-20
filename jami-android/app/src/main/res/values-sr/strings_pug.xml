@@ -185,4 +185,17 @@
     <string name="pug_schedule_none">Нема заказаних порука у овом разговору.</string>
     <string name="pug_schedule_send_now">Пошаљи сада</string>
     <string name="pug_schedule_delete">Обриши</string>
+    <string name="pug_pin">Закачи на врх</string>
+    <string name="pug_unpin">Откачи</string>
+    <string name="pug_pin_limit">Можеш да закачиш највише %1$d разговора.</string>
+    <string name="pug_more_options">Више опција</string>
+    <string name="pug_folders">Фасцикле разговора</string>
+    <string name="pug_folder_all">Сви разговори</string>
+    <string name="pug_folder_unread">Непрочитано</string>
+    <string name="pug_folder_groups">Групе</string>
+    <string name="pug_folder_personal">Лично</string>
+    <string name="pug_folder_move">Додај у фасциклу</string>
+    <string name="pug_folder_new">Нова фасцикла</string>
+    <string name="pug_folder_delete">Обриши фасциклу</string>
+    <string name="pug_folder_name">Назив фасцикле</string>
 </resources>
