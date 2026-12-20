@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe: the four player colours. Amber is Pug's own accent. -->
+<resources>
+    <color name="ludo_amber">#F0A140</color>
+    <color name="ludo_red">#D4553F</color>
+    <color name="ludo_green">#5E9F5A</color>
+    <color name="ludo_blue">#4C7DBF</color>
+</resources>

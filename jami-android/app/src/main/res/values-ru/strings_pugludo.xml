@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe -->
+<resources>
+    <string name="pugludo_name">Не сердись, приятель</string>
+    <string name="pugludo_back">Назад</string>
+    <string name="pugludo_more">Ещё</string>
+    <string name="pugludo_roll">Бросить кубик</string>
+    <string name="pugludo_waiting_players">Ждём игроков: присоединились %1$d из %2$d</string>
+    <string name="pugludo_you_rolled">Вам выпало %1$d</string>
+    <string name="pugludo_they_rolled">%1$s: выпало %2$d</string>
+    <string name="pugludo_you_won">Вы победили! Все четыре фишки дома.</string>
+    <string name="pugludo_they_won">%1$s выигрывает.</string>
+    <string name="pugludo_tap_piece_one">Выпало %1$d. Нажмите на светящуюся фишку.</string>
+    <string name="pugludo_tap_piece">Выпало %1$d. Нажмите на светящуюся фишку, чтобы сделать ход.</string>
+    <string name="pugludo_your_turn">Ваш ход. Нажмите на кубик.</string>
+    <string name="pugludo_their_turn">Ждём хода: %1$s.</string>
+    <string name="pugludo_no_move">Нет хода: %1$s.</string>
+    <string name="pugludo_you">Вы</string>
+    <string name="pugludo_home_count">%1$d/4 дома</string>
+    <string name="pugludo_left">вышел</string>
+    <string name="pugludo_rules">Правила</string>
+    <string name="pugludo_resign">Выйти из игры</string>
+    <string name="pugludo_resign_confirm">Выйти из этой игры? Остальные продолжат без вас.</string>
+    <string name="pugludo_rules_text">У каждого игрока четыре фишки в своём углу. Выбросьте 6, чтобы вывести фишку на стартовое поле; шестёрка всегда даёт ещё один бросок.\n\nДвигайте фишку вперёд на выпавшее число: один круг по доске и в четыре домашних поля в центре. Чтобы войти домой, нужно точное число, и фишки там не перепрыгивают друг через друга.\n\nВстаньте на чужую фишку, и она вернётся в свой угол. Две ваши фишки не могут стоять на одном поле.\n\nЕсли на доске нет ваших фишек, у вас три попытки выбросить 6. При шестёрке и свободном стартовом поле нужно вывести фишку, а фишка на стартовом поле должна уйти с него, пока другие ждут.\n\nПобеждает тот, кто первым приведёт домой все четыре фишки.</string>
+    <string name="pugludo_players_title">Сколько игроков?</string>
+    <string name="pugludo_players_n">Игроков: %1$d</string>
+    <string name="pugludo_move_line">🎲 %1$s: мой ход</string>
+    <string name="pugludo_join">Играть</string>
+    <string name="pugludo_start_now">Начать сейчас</string>
+    <string name="pugludo_free_seat">Свободное место</string>
+    <string name="pugludo_resign_confirm_two">Выйти из этой игры? Победа достанется сопернику.</string>
+    <string name="pugludo_reason_home">все четыре фишки дома</string>
+</resources>

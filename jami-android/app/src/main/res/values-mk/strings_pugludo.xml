@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe -->
+<resources>
+    <string name="pugludo_name">Не лути се човече</string>
+    <string name="pugludo_back">Назад</string>
+    <string name="pugludo_more">Повеќе</string>
+    <string name="pugludo_roll">Фрли ја коцката</string>
+    <string name="pugludo_waiting_players">Се чекаат играчи: се приклучија %1$d од %2$d</string>
+    <string name="pugludo_you_rolled">Фрли %1$d</string>
+    <string name="pugludo_they_rolled">%1$s фрли %2$d</string>
+    <string name="pugludo_you_won">Победи! Сите четири фигури се дома.</string>
+    <string name="pugludo_they_won">%1$s победи.</string>
+    <string name="pugludo_tap_piece_one">Фрли %1$d. Допри ја фигурата што свети.</string>
+    <string name="pugludo_tap_piece">Фрли %1$d. Допри фигура што свети за да ја поместиш.</string>
+    <string name="pugludo_your_turn">Ти си на потег. Допри ја коцката за фрлање.</string>
+    <string name="pugludo_their_turn">Се чека %1$s да одигра.</string>
+    <string name="pugludo_no_move">Нема потег со %1$s.</string>
+    <string name="pugludo_you">Ти</string>
+    <string name="pugludo_home_count">%1$d/4 дома</string>
+    <string name="pugludo_left">излезе</string>
+    <string name="pugludo_rules">Правила</string>
+    <string name="pugludo_resign">Напушти ја играта</string>
+    <string name="pugludo_resign_confirm">Да ја напуштиш играта? Другите продолжуваат без тебе.</string>
+    <string name="pugludo_rules_text">Секој играч има четири фигури во својот агол. Фрли 6 за да изведеш фигура на своето почетно поле, а 6 секогаш носи уште едно фрлање.\n\nПомести ја фигурата напред за бројот што го фрли, еднаш околу таблата и во своите четири домашни полиња во средината. За дома треба точен број, а фигурите таму не се прескокнуваат.\n\nЗастани на туѓа фигура и врати ја во нејзиниот агол. Две твои фигури не можат да стојат на исто поле.\n\nАко немаш фигура на таблата, имаш три обиди да фрлиш 6. Со 6 и слободно почетно поле мораш да изведеш фигура, а фигурата на почетното поле мора да се помести додека другите чекаат.\n\nПобедува првиот играч што ќе ги донесе сите четири фигури дома.</string>
+    <string name="pugludo_players_title">Колку играчи?</string>
+    <string name="pugludo_players_n">%1$d играчи</string>
+    <string name="pugludo_move_line">🎲 %1$s: мој потег</string>
+    <string name="pugludo_join">Приклучи се</string>
+    <string name="pugludo_start_now">Почни сега</string>
+    <string name="pugludo_free_seat">Слободно место</string>
+    <string name="pugludo_resign_confirm_two">Да ја напуштиш играта? Другиот играч победува.</string>
+    <string name="pugludo_reason_home">сите четири фигури дома</string>
+</resources>

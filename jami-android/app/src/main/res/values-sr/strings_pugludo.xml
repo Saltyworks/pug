@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ne ljuti se čovječe -->
+<resources>
+    <string name="pugludo_name">Не љути се човече</string>
+    <string name="pugludo_back">Назад</string>
+    <string name="pugludo_more">Више</string>
+    <string name="pugludo_roll">Баци коцку</string>
+    <string name="pugludo_waiting_players">Чекају се играчи: придружило се %1$d од %2$d</string>
+    <string name="pugludo_you_rolled">Бацио си %1$d</string>
+    <string name="pugludo_they_rolled">%1$s је бацио %2$d</string>
+    <string name="pugludo_you_won">Победио си! Све четири фигуре су у кућици.</string>
+    <string name="pugludo_they_won">%1$s је победио.</string>
+    <string name="pugludo_tap_piece_one">Бацио си %1$d. Додирни фигуру која светли.</string>
+    <string name="pugludo_tap_piece">Бацио си %1$d. Додирни фигуру која светли да је помериш.</string>
+    <string name="pugludo_your_turn">Ти си на потезу. Додирни коцку за бацање.</string>
+    <string name="pugludo_their_turn">Чека се да %1$s одигра.</string>
+    <string name="pugludo_no_move">Нема потеза са %1$s.</string>
+    <string name="pugludo_you">Ти</string>
+    <string name="pugludo_home_count">%1$d/4 у кућици</string>
+    <string name="pugludo_left">изашао</string>
+    <string name="pugludo_rules">Правила</string>
+    <string name="pugludo_resign">Напусти игру</string>
+    <string name="pugludo_resign_confirm">Напустити ову игру? Остали настављају без тебе.</string>
+    <string name="pugludo_rules_text">Сваки играч има четири фигуре у свом углу. Баци 6 да изведеш фигуру на своје стартно поље, а 6 увек доноси још једно бацање.\n\nПомери фигуру напред за број који си бацио, једном око табле и у своја четири поља кућице у средини. За кућицу треба тачан број, а фигуре се у њој не прескачу.\n\nСтани на туђу фигуру и врати је у њен угао. Две твоје фигуре не могу стајати на истом пољу.\n\nАко немаш фигуру на табли, имаш три покушаја да бациш 6. Са 6 и слободним стартним пољем мораш извести фигуру, а фигура на стартном пољу мора да се помери док друге чекају.\n\nПобеђује први играч који доведе све четири фигуре у кућицу.</string>
+    <string name="pugludo_players_title">Колико играча?</string>
+    <string name="pugludo_players_n">%1$d играча</string>
+    <string name="pugludo_move_line">🎲 %1$s: мој потез</string>
+    <string name="pugludo_join">Придружи се</string>
+    <string name="pugludo_start_now">Почни сада</string>
+    <string name="pugludo_free_seat">Слободно место</string>
+    <string name="pugludo_resign_confirm_two">Напустити ову игру? Други играч побеђује.</string>
+    <string name="pugludo_reason_home">све четири фигуре у кућици</string>
+</resources>

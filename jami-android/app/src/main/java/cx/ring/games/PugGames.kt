@@ -20,6 +20,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
 import cx.ring.application.JamiApplication
 import cx.ring.games.chess.ChessKind
+import cx.ring.games.ludo.PugLudoKind
 import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.games.GameEvent
 import net.jami.games.GameRules
@@ -66,7 +67,7 @@ interface GameKind : GameRules {
 object PugGames {
     private const val TAG = "PugGames"
 
-    val kinds: List<GameKind> = listOf(ChessKind)
+    val kinds: List<GameKind> = listOf(ChessKind, PugLudoKind)
 
     fun kind(id: String?): GameKind? = kinds.firstOrNull { it.id == id }
 
