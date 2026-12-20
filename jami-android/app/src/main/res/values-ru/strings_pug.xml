@@ -183,4 +183,13 @@
     <string name="pug_backup_help">Копия содержит ваш аккаунт, контакты и ключи, защищённые паролем аккаунта, если он задан. Чтобы восстановить после сброса, установите Pug, нажмите «Импорт из резервной копии» и выберите самый новый файл Pug-backup. Автокопии создаются, пока телефон включён, и только в выбранную вами папку. Pug не может сам отправлять почту: «Отправить» открывает почтовое приложение с прикреплённым файлом.</string>
     <string name="pug_backup_nudge_title">Создать резервную копию аккаунта?</string>
     <string name="pug_backup_nudge_message">Ваши контакты хранятся только на этом телефоне. Копия поможет вернуть их, если телефон потеряется или будет сброшен. Это займёт несколько секунд.</string>
+    <string name="pug_schedule_title">Запланировать сообщение</string>
+    <string name="pug_schedule_hint">Напишите сообщение</string>
+    <string name="pug_schedule_pick_time">Выбрать дату и время</string>
+    <string name="pug_schedule_list">Запланированные сообщения</string>
+    <string name="pug_schedule_done">Будет отправлено %1$s, если телефон включён.</string>
+    <string name="pug_schedule_past">Выберите время в будущем.</string>
+    <string name="pug_schedule_none">В этом чате нет запланированных сообщений.</string>
+    <string name="pug_schedule_send_now">Отправить сейчас</string>
+    <string name="pug_schedule_delete">Удалить</string>
 </resources>

@@ -176,4 +176,13 @@
     <string name="pug_backup_help">Kopija sadrži tvoj račun, kontakte i ključeve, zaključane lozinkom računa ako si je postavio/la. Za vraćanje nakon reseta instaliraj Pug, dodirni „Uvezi iz sigurnosne kopije” i odaberi najnoviju Pug-backup datoteku. Automatske kopije rade dok je telefon uključen, i samo u folder koji si odabrao/la. Pug ne može sam slati e-mail: „Pošalji ili podijeli” otvara tvoju aplikaciju za e-mail s priloženom datotekom.</string>
     <string name="pug_backup_nudge_title">Napraviti sigurnosnu kopiju računa?</string>
     <string name="pug_backup_nudge_message">Tvoji kontakti postoje samo na ovom telefonu. Kopija ti omogućava da ih vratiš ako se telefon izgubi ili resetuje. Traje nekoliko sekundi.</string>
+    <string name="pug_schedule_title">Zakaži poruku</string>
+    <string name="pug_schedule_hint">Napiši poruku</string>
+    <string name="pug_schedule_pick_time">Odaberi datum i vrijeme</string>
+    <string name="pug_schedule_list">Zakazane poruke</string>
+    <string name="pug_schedule_done">Bit će poslano %1$s, ako je telefon uključen.</string>
+    <string name="pug_schedule_past">Odaberi vrijeme u budućnosti.</string>
+    <string name="pug_schedule_none">Nema zakazanih poruka u ovom razgovoru.</string>
+    <string name="pug_schedule_send_now">Pošalji sada</string>
+    <string name="pug_schedule_delete">Izbriši</string>
 </resources>

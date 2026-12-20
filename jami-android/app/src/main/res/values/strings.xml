@@ -1054,6 +1054,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_backup_help">A backup holds your account, contacts and keys, locked with your account password if you set one. To restore after a reset, install Pug, tap “Import from backup” and pick the newest Pug-backup file. Automatic backups run while the phone is on, and only to a folder you picked. Pug can’t send email by itself: “Email or share” opens your mail app with the file attached.</string>
     <string name="pug_backup_nudge_title">Back up your account?</string>
     <string name="pug_backup_nudge_message">Your contacts live only on this phone. A backup lets you get them back if the phone is lost or reset. It takes a few seconds.</string>
+    <string name="pug_schedule_title">Schedule a message</string>
+    <string name="pug_schedule_hint">Write your message</string>
+    <string name="pug_schedule_pick_time">Pick date and time</string>
+    <string name="pug_schedule_list">Scheduled messages</string>
+    <string name="pug_schedule_done">Will be sent %1$s, if the phone is on.</string>
+    <string name="pug_schedule_past">Pick a time in the future.</string>
+    <string name="pug_schedule_none">No scheduled messages in this chat.</string>
+    <string name="pug_schedule_send_now">Send now</string>
+    <string name="pug_schedule_delete">Delete</string>
     <string name="pug_disappear_title">Disappearing messages</string>
     <string name="pug_once_menu">Send next photo or voice note view-once</string>
     <string name="pug_once_armed">Your next photo or voice note will be view-once. Tap again to cancel.</string>

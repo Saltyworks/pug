@@ -176,4 +176,13 @@
     <string name="pug_backup_help">Копија садржи твој налог, контакте и кључеве, закључане лозинком налога ако си је поставио/ла. За враћање после ресета инсталирај Pug, додирни „Увези из резервне копије” и изабери најновију Pug-backup датотеку. Аутоматске копије раде док је телефон укључен, и само у фасциклу коју си изабрао/ла. Pug не може сам да шаље имејл: „Пошаљи или подели” отвара твоју апликацију за пошту са приложеном датотеком.</string>
     <string name="pug_backup_nudge_title">Направити резервну копију налога?</string>
     <string name="pug_backup_nudge_message">Твоји контакти постоје само на овом телефону. Копија ти омогућава да их вратиш ако се телефон изгуби или ресетује. Траје неколико секунди.</string>
+    <string name="pug_schedule_title">Закажи поруку</string>
+    <string name="pug_schedule_hint">Напиши поруку</string>
+    <string name="pug_schedule_pick_time">Изабери датум и време</string>
+    <string name="pug_schedule_list">Заказане поруке</string>
+    <string name="pug_schedule_done">Биће послато %1$s, ако је телефон укључен.</string>
+    <string name="pug_schedule_past">Изабери време у будућности.</string>
+    <string name="pug_schedule_none">Нема заказаних порука у овом разговору.</string>
+    <string name="pug_schedule_send_now">Пошаљи сада</string>
+    <string name="pug_schedule_delete">Обриши</string>
 </resources>
