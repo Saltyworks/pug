@@ -40,7 +40,20 @@ def bounds(rid=None, text=None):
     return None
 
 
+def dismiss_anr():
+    """Closes "isn't responding" dialogs from other apps, which the slow emulator shows."""
+    for n in nodes():
+        if 'text="Close app"' in n or 'text="Wait"' in n:
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+            if b:
+                x1, y1, x2, y2 = map(int, b.groups())
+                adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+                time.sleep(1)
+                return
+
+
 def tap(rid=None, text=None, wait=10):
+    dismiss_anr()
     end = time.time() + wait
     while time.time() < end:
         b = bounds(rid, text)
@@ -60,6 +73,7 @@ def swipe_left(y):
 
 def shot(name, wait=2):
     time.sleep(wait)
+    dismiss_anr()
     os.makedirs(os.path.join(OUT, MODE), exist_ok=True)
     with open(os.path.join(OUT, MODE, name + ".png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
