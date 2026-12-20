@@ -192,7 +192,8 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
             textSize = 12f
             setTextColor(color(R.color.text_secondary))
             setPadding(0, dp(4), 0, 0)
-        })
+            gravity = Gravity.CENTER_HORIZONTAL
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
     private fun buildUi() {
@@ -280,7 +281,13 @@ class ChessActivity : AppCompatActivity(), ChessBoardView.Listener {
         body.addView(banner, cardLp())
 
         // Moves as chips; the latest is highlighted.
-        chipsScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; clipToPadding = false; setPadding(dp(16), 0, dp(16), 0) }
+        chipsScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            setPadding(dp(16), 0, dp(16), 0)
+            // Moves that scroll out of view fade at the edges instead of being cut off.
+            isHorizontalFadingEdgeEnabled = true
+            setFadingEdgeLength(dp(28))
+        }
         chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         chipsScroll.addView(chips)
         body.addView(chipsScroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
