@@ -268,6 +268,7 @@ abstract class JamiApplication : Application() {
         cx.ring.utils.PugVoiceChanger.init(this)
         cx.ring.applock.PugAppLock.install(this)
         cx.ring.utils.PugPhotoScrubber.install(this)
+        net.jami.services.ConversationFacade.outgoingNameMapper = cx.ring.utils.PugViewOnce::mapOutgoingName
         cx.ring.utils.PugPrivacy.install(this)
         cx.ring.utils.PugDisappearing.install(mAccountService, mConversationFacade)
         cx.ring.utils.PugAutoWipe.install(this)

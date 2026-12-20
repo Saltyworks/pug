@@ -190,7 +190,8 @@ class ConversationFacade(
             throw IllegalArgumentException("file not found or not readable")
         }
         check(conversation.isSwarm) { "Cannot send file to non-swarm conversation" }
-        val destPath = reserveConversationPath(conversation.accountId, conversation.uri.rawRingId, file.name)
+        val destPath = reserveConversationPath(conversation.accountId, conversation.uri.rawRingId,
+            outgoingNameMapper?.invoke(file.name) ?: file.name)
         try {
             check(moveFile(file, destPath)) { "Cannot prepare outgoing file" }
         } catch (e: Throwable) {
@@ -787,6 +788,10 @@ class ConversationFacade(
         /** Runs on every file just before it is sent. Set by the app. */
         @Volatile
         var outgoingFileFilter: ((java.io.File) -> Unit)? = null
+
+        /** Lets the app change an outgoing file's name (for example, to mark it view-once). */
+        @Volatile
+        var outgoingNameMapper: ((String) -> String)? = null
     }
 
     init {

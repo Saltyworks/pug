@@ -40,6 +40,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/conv_view_once"
+        android:icon="@drawable/baseline_visibility_24"
+        android:title="@string/pug_once_menu"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/conv_message_sound"
         android:icon="@drawable/baseline_notifications_active_24"
         android:title="@string/pug_sound_title"

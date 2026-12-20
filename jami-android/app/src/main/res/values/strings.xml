@@ -1026,6 +1026,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_ringtone_title">Ringtone</string>
     <string name="pug_ringtone_summary">Pick the sound for incoming calls</string>
     <string name="pug_disappear_title">Disappearing messages</string>
+    <string name="pug_once_menu">Send next photo or voice note view-once</string>
+    <string name="pug_once_armed">Your next photo or voice note will be view-once. Tap again to cancel.</string>
+    <string name="pug_once_disarmed">View-once cancelled.</string>
+    <string name="pug_once_photo">🔥 View-once photo</string>
+    <string name="pug_once_voice">🔥 View-once voice note</string>
+    <string name="pug_once_tap">Tap to open. It can only be opened once.</string>
+    <string name="pug_once_sent">Sent as view-once</string>
+    <string name="pug_once_playing">Playing the voice note…</string>
+    <string name="pug_once_close">Close</string>
     <string name="pug_disappear_off">Off</string>
     <string name="pug_disappear_set">⏱ Turned on disappearing messages. New messages disappear after %1$s.</string>
     <string name="pug_disappear_turned_off">⏱ Turned off disappearing messages.</string>

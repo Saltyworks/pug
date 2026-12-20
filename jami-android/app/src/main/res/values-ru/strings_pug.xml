@@ -145,4 +145,13 @@
         <item quantity="many">%d недель</item>
         <item quantity="other">%d недели</item>
     </plurals>
+    <string name="pug_once_menu">Отправить следующее фото или голосовое как одноразовое</string>
+    <string name="pug_once_armed">Следующее фото или голосовое будет одноразовым. Нажмите ещё раз для отмены.</string>
+    <string name="pug_once_disarmed">Одноразовая отправка отменена.</string>
+    <string name="pug_once_photo">🔥 Одноразовое фото</string>
+    <string name="pug_once_voice">🔥 Одноразовое голосовое</string>
+    <string name="pug_once_tap">Нажмите, чтобы открыть. Открыть можно только один раз.</string>
+    <string name="pug_once_sent">Отправлено как одноразовое</string>
+    <string name="pug_once_playing">Воспроизведение голосового…</string>
+    <string name="pug_once_close">Закрыть</string>
 </resources>

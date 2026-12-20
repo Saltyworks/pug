@@ -442,7 +442,10 @@ class ConversationAdapter(
 
             Interaction.InteractionType.DATA_TRANSFER -> {
                 val file = interaction as DataTransfer
-                if (file.transferStatus == TransferStatus.TRANSFER_FINISHED) {
+                if (file.transferStatus == TransferStatus.TRANSFER_FINISHED && cx.ring.utils.PugViewOnce.isViewOnce(file)) {
+                    // View-once media is shown as a closed file until it is opened.
+                    if (interaction.isIncoming) MessageType.INCOMING_FILE.ordinal else MessageType.OUTGOING_FILE.ordinal
+                } else if (file.transferStatus == TransferStatus.TRANSFER_FINISHED) {
                     if (interaction.isIncoming) {
                         when {
                             file.isPicture -> MessageType.INCOMING_IMAGE.ordinal
@@ -745,14 +748,18 @@ class ConversationAdapter(
         val interaction = mInteractions[position]
         conversationViewHolder.compositeDisposable.clear()
         // Disappearing messages: expired ones take no space, and the sender's Pug deletes them for everyone.
-        val pugExpired = cx.ring.utils.PugDisappearing.isExpired(pugTimer(), interaction)
+        val pugAcked = cx.ring.utils.PugViewOnce.ackedId(interaction)
+        if (pugAcked != null && interaction.isIncoming && cx.ring.utils.PugViewOnce.firstTime("ack:$pugAcked")) {
+            mInteractions.firstOrNull { it.messageId == pugAcked && !it.isIncoming }?.let { presenter.deleteConversationItem(it) }
+        }
+        val pugExpired = pugAcked != null || cx.ring.utils.PugDisappearing.isExpired(pugTimer(), interaction)
         conversationViewHolder.itemView.isVisible = !pugExpired
         conversationViewHolder.itemView.layoutParams?.let { lp ->
             val h = if (pugExpired) 0 else android.view.ViewGroup.LayoutParams.WRAP_CONTENT
             if (lp.height != h) { lp.height = h; conversationViewHolder.itemView.layoutParams = lp }
         }
         if (pugExpired) {
-            if (!interaction.isIncoming && interaction.messageId != null && pugDeleteRequested.add(interaction.messageId!!))
+            if (pugAcked == null && !interaction.isIncoming && interaction.messageId != null && pugDeleteRequested.add(interaction.messageId!!))
                 presenter.deleteConversationItem(interaction)
             return
         }
@@ -1523,6 +1530,27 @@ class ConversationAdapter(
                         viewHolder.mFileInfoLayout?.setOnClickListener { presenter.openFile(file) }
                     }
                 }
+                if (cx.ring.utils.PugViewOnce.isViewOnce(file) && file.transferStatus == TransferStatus.TRANSFER_FINISHED)
+                    pugBindViewOnce(viewHolder, file, path)
+            }
+        }
+    }
+
+    private fun pugBindViewOnce(viewHolder: ConversationViewHolder, file: DataTransfer, path: java.io.File) {
+        val context = viewHolder.itemView.context
+        val audio = cx.ring.utils.PugViewOnce.isAudio(file)
+        viewHolder.mFileTitle?.setText(if (audio) R.string.pug_once_voice else R.string.pug_once_photo)
+        viewHolder.mFileSize?.setText(if (file.isIncoming) R.string.pug_once_tap else R.string.pug_once_sent)
+        viewHolder.mIcon?.setImageResource(R.drawable.baseline_visibility_24)
+        viewHolder.mFileInfoLayout?.setOnClickListener {
+            if (!file.isIncoming) {
+                android.widget.Toast.makeText(context, R.string.pug_once_sent, android.widget.Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            cx.ring.utils.PugViewOnce.open(context, path, audio) {
+                // Opened once: delete this copy and tell the sender to delete it for everyone.
+                presenter.deleteConversationFile(file)
+                file.messageId?.let { id -> presenter.sendTextMessage(cx.ring.utils.PugViewOnce.ackText(id)) }
             }
         }
     }

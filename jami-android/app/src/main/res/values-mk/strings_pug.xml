@@ -131,4 +131,13 @@
         <item quantity="one">%d недела</item>
         <item quantity="other">%d недели</item>
     </plurals>
+    <string name="pug_once_menu">Испрати ја следната фотографија или гласовна порака за едно гледање</string>
+    <string name="pug_once_armed">Следната фотографија или гласовна порака ќе биде за едно гледање. Допри повторно за откажување.</string>
+    <string name="pug_once_disarmed">Едното гледање е откажано.</string>
+    <string name="pug_once_photo">🔥 Фотографија за едно гледање</string>
+    <string name="pug_once_voice">🔥 Гласовна порака за едно слушање</string>
+    <string name="pug_once_tap">Допри за отворање. Може да се отвори само еднаш.</string>
+    <string name="pug_once_sent">Испратено за едно гледање</string>
+    <string name="pug_once_playing">Пуштање на гласовната порака…</string>
+    <string name="pug_once_close">Затвори</string>
 </resources>

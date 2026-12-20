@@ -138,4 +138,13 @@
         <item quantity="few">%d недеље</item>
         <item quantity="other">%d недеља</item>
     </plurals>
+    <string name="pug_once_menu">Пошаљи следећу фотографију или гласовну поруку за једно гледање</string>
+    <string name="pug_once_armed">Следећа фотографија или гласовна порука биће за једно гледање. Додирни поново да откажеш.</string>
+    <string name="pug_once_disarmed">Једно гледање је отказано.</string>
+    <string name="pug_once_photo">🔥 Фотографија за једно гледање</string>
+    <string name="pug_once_voice">🔥 Гласовна порука за једно слушање</string>
+    <string name="pug_once_tap">Додирни да отвориш. Може да се отвори само једном.</string>
+    <string name="pug_once_sent">Послато за једно гледање</string>
+    <string name="pug_once_playing">Пуштање гласовне поруке…</string>
+    <string name="pug_once_close">Затвори</string>
 </resources>

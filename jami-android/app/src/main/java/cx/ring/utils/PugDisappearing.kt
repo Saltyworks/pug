@@ -122,6 +122,19 @@ object PugDisappearing {
         }
     }
 
+    /** Deletes, for everyone, the view-once files this phone sent that the other side has opened. */
+    fun deleteOpenedViewOnce(facade: ConversationFacade, conversation: Conversation, interactions: Collection<Interaction>) {
+        if (!conversation.isSwarm) return
+        val acked = interactions.filter { it.isIncoming }.mapNotNull { PugViewOnce.ackedId(it) }.toSet()
+        if (acked.isEmpty()) return
+        for (i in interactions) {
+            val id = i.messageId ?: continue
+            if (i.isIncoming || id !in acked || i !is DataTransfer) continue
+            if (!PugViewOnce.firstTime("ack:$id")) continue
+            try { facade.deleteConversationItem(conversation, i) } catch (e: Exception) { Log.w(TAG, "Unable to delete an opened view-once file", e) }
+        }
+    }
+
     /** While Pug runs, regularly deletes expired messages it sent in loaded chats. */
     fun install(accountService: AccountService, facade: ConversationFacade) {
         Observable.interval(1, 1, TimeUnit.MINUTES, Schedulers.io())
@@ -130,7 +143,9 @@ object PugDisappearing {
                     for (account in accountService.observableAccountList.blockingFirst()) {
                         for (conversation in account.getConversations()) {
                             if (!conversation.isSwarm) continue
-                            deleteOwnExpired(facade, conversation, conversation.sortedHistory.blockingGet())
+                            val history = conversation.sortedHistory.blockingGet()
+                            deleteOwnExpired(facade, conversation, history)
+                            deleteOpenedViewOnce(facade, conversation, history)
                         }
                     }
                 } catch (e: Exception) {
