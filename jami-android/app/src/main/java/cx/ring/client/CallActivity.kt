@@ -100,6 +100,8 @@ class CallActivity : AppCompatActivity() {
         currentOrientation = resources.configuration.orientation
         volumeControlStream = AudioManager.STREAM_VOICE_CALL
         cx.ring.utils.PugCallBar.hide(this)
+        // Lets the running call keep its microphone and camera when Pug leaves the screen.
+        cx.ring.service.CallNotificationService.refresh(this)
     }
 
     override fun onDestroy() {
