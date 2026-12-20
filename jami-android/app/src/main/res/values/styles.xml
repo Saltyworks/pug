@@ -5,7 +5,6 @@
         <item name="colorSurface">@color/background</item>
         <item name="colorOnSurface">@color/colorOnSurface</item>
         <item name="android:fontFamily">@font/pug_sans</item>
-        <item name="fontFamily">@font/pug_sans</item>
 
         <!-- most of the icons color-->
         <item name="colorControlNormal">@color/icon_color</item>

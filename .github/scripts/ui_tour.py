@@ -19,6 +19,13 @@ def adb(*args, check=False):
 
 def shot(name):
     time.sleep(2)
+    # The emulator's launcher sometimes stops responding; wave that dialog away.
+    for _ in range(3):
+        p = find(text="isn't responding") and find(text="Wait")
+        if not p:
+            break
+        adb("shell", "input", "tap", str(p[0]), str(p[1]))
+        time.sleep(3)
     os.makedirs(os.path.join(OUT, MODE), exist_ok=True)
     with open(os.path.join(OUT, MODE, name + ".png"), "wb") as f:
         f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
