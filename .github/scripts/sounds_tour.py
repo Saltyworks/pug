@@ -199,6 +199,30 @@ def stories():
 adb("install", "-r", "-g", APK, check=True)
 
 
+def dismiss_anr():
+    for _ in range(3):
+        hit = False
+        for n in nodes():
+            if 'text="Wait"' in n or 'text="Close app"' in n:
+                b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+                if b:
+                    x1, y1, x2, y2 = map(int, b.groups())
+                    adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2))
+                    time.sleep(1)
+                    hit = True
+                    break
+        if not hit:
+            return
+
+
+_tap = tap
+
+
+def tap(rid=None, text=None, wait=15):
+    dismiss_anr()
+    return _tap(rid, text, wait)
+
+
 def scroll_to(rid, tries=8):
     for _ in range(tries):
         if find(rid=rid):
@@ -229,6 +253,7 @@ def tour():
     dismiss_dialogs()
     time.sleep(3)
     dismiss_dialogs()
+    dismiss_anr()
     shot("01-home")
     adb("logcat", "-c")
     tap(rid="tab_settings") or tap(text="Settings")
