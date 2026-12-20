@@ -92,4 +92,23 @@
         <item quantity="many">Через %d дней</item>
         <item quantity="other">Через %d дня</item>
     </plurals>
+    <string name="pug_sound_title">Звук сообщения</string>
+    <string name="pug_sound_chat_title">Звук сообщений в этом чате</string>
+    <string name="pug_sound_app_default">Как в приложении (%1$s)</string>
+    <string name="pug_sound_system">Стандартный звук телефона</string>
+    <string name="pug_sound_silent">Без звука</string>
+    <string name="pug_sound_pop">Хлопок</string>
+    <string name="pug_sound_ding">Динь</string>
+    <string name="pug_sound_chirp">Щебет</string>
+    <string name="pug_sound_bubble">Пузырьки</string>
+    <string name="pug_sound_twinkle">Мерцание</string>
+    <string name="pug_sound_knock">Стук</string>
+    <string name="pug_sound_blip">Блип</string>
+    <string name="pug_sound_chime">Колокольчик</string>
+    <string name="pug_ringtone_title">Мелодия звонка</string>
+    <string name="pug_ringtone_summary">Выберите звук входящих звонков</string>
+    <string name="pug_tab_messages">Сообщения</string>
+    <string name="pug_tab_contacts">Контакты</string>
+    <string name="pug_tab_account">Аккаунт</string>
+    <string name="pug_tab_settings">Настройки</string>
 </resources>

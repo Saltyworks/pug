@@ -141,6 +141,14 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsMessageSound.setOnClickListener {
+                cx.ring.utils.PugSounds.showAppPicker(requireContext()) { updatePugRows() }
+            }
+            settingsRingtone.setOnClickListener {
+                val accountId = pugAccountService.currentAccount?.accountId ?: return@setOnClickListener
+                startActivity(android.content.Intent(requireContext(), cx.ring.client.RingtoneActivity::class.java)
+                    .putExtra(cx.ring.account.AccountEditionFragment.ACCOUNT_ID_KEY, accountId))
+            }
             settingsLanguage.setOnClickListener {
                 cx.ring.utils.PugLanguage.showPicker(requireContext()) { updatePugRows() }
             }
@@ -615,6 +623,7 @@ class SettingsFragment :
             R.string.pug_online_on else R.string.pug_online_off)
         binding.settingsAutoWipeSummary.text = cx.ring.utils.PugAutoWipe.summary(context)
         binding.settingsLanguageSummary.text = cx.ring.utils.PugLanguage.currentLabel(context)
+        binding.settingsMessageSoundSummary.text = cx.ring.utils.PugSounds.appLabel(context)
     }
 
     override fun onResume() {

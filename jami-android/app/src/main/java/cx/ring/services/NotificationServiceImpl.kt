@@ -802,6 +802,7 @@ class NotificationServiceImpl(
                 .setShortcutId(null)
                 .setLocusId(null)
         }
+        cx.ring.utils.PugSounds.playForMessage(mContext, key, last?.messageId ?: last?.daemonIdString)
         CarNotificationManager.from(mContext).notify(notificationId, messageNotificationBuilder)
         mNotificationBuilders.put(notificationId, messageNotificationBuilder)
     }
@@ -1207,7 +1208,7 @@ class NotificationServiceImpl(
         private const val NOTIF_CHANNEL_CALL_IN_PROGRESS = "current_call"
         private const val NOTIF_CHANNEL_MISSED_CALL = "missed_calls"
         private const val NOTIF_CHANNEL_INCOMING_CALL = "incoming_call2"
-        private const val NOTIF_CHANNEL_MESSAGE = "messages"
+        private const val NOTIF_CHANNEL_MESSAGE = "messages_pug"
         private const val NOTIF_CHANNEL_REQUEST = "requests"
         private const val NOTIF_CHANNEL_FILE_TRANSFER = "file_transfer"
         const val NOTIF_CHANNEL_PUSH_SYNC = "sync_channel"
@@ -1264,6 +1265,8 @@ class NotificationServiceImpl(
                 .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                 .build()
 
+            // Pug plays the chosen message sound itself (see PugSounds), so this channel is silent.
+            notificationManager.deleteNotificationChannel("messages")
             notificationManager.createNotificationChannel(NotificationChannel(
                 NOTIF_CHANNEL_MESSAGE,
                 context.getString(R.string.notif_channel_messages),
@@ -1271,7 +1274,7 @@ class NotificationServiceImpl(
             ).apply {
                 lockscreenVisibility = Notification.VISIBILITY_SECRET
                 enableVibration(true)
-                setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION), soundAttributes)
+                setSound(null, null)
             })
 
             // Contact requests

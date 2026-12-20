@@ -378,7 +378,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="ringtone_custom_prompt">Set a custom ringtone</string>
     <string name="ringtone_custom_label">Custom</string>
     <string name="ringtone_jami_tones">Pug ringtones</string>
-    <string name="ringtone_default_name" translatable="false">1 AfroNigeria.opus</string>
+    <string name="ringtone_default_name" translatable="false">11 Pug Bounce.opus</string>
     <string name="ca_root_file" translatable="false">cacert.pem</string>
 
     <!-- Read contacts permission -->
@@ -1010,6 +1010,21 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_translate">Translate</string>
     <string name="pug_language_title">Language</string>
     <string name="pug_language_system">Phone language</string>
+    <string name="pug_sound_title">Message sound</string>
+    <string name="pug_sound_chat_title">Message sound for this chat</string>
+    <string name="pug_sound_app_default">Same as the app (%1$s)</string>
+    <string name="pug_sound_system">Phone’s default sound</string>
+    <string name="pug_sound_silent">Silent</string>
+    <string name="pug_sound_pop">Pop</string>
+    <string name="pug_sound_ding">Ding</string>
+    <string name="pug_sound_chirp">Chirp</string>
+    <string name="pug_sound_bubble">Bubbles</string>
+    <string name="pug_sound_twinkle">Twinkle</string>
+    <string name="pug_sound_knock">Knock</string>
+    <string name="pug_sound_blip">Blip</string>
+    <string name="pug_sound_chime">Chime</string>
+    <string name="pug_ringtone_title">Ringtone</string>
+    <string name="pug_ringtone_summary">Pick the sound for incoming calls</string>
     <string name="pug_lock_title">App lock</string>
     <string name="pug_lock_off">Off. Lock Pug with a PIN, password or pattern.</string>
     <string name="pug_lock_on">On, with a %1$s</string>

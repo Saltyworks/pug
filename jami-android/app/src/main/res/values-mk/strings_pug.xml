@@ -88,4 +88,23 @@
         <item quantity="one">По %d ден</item>
         <item quantity="other">По %d дена</item>
     </plurals>
+    <string name="pug_sound_title">Звук за порака</string>
+    <string name="pug_sound_chat_title">Звук за пораки во овој разговор</string>
+    <string name="pug_sound_app_default">Како во апликацијата (%1$s)</string>
+    <string name="pug_sound_system">Стандарден звук на телефонот</string>
+    <string name="pug_sound_silent">Без звук</string>
+    <string name="pug_sound_pop">Поп</string>
+    <string name="pug_sound_ding">Динг</string>
+    <string name="pug_sound_chirp">Цвркот</string>
+    <string name="pug_sound_bubble">Меурчиња</string>
+    <string name="pug_sound_twinkle">Светкање</string>
+    <string name="pug_sound_knock">Тропање</string>
+    <string name="pug_sound_blip">Блип</string>
+    <string name="pug_sound_chime">Ѕвонче</string>
+    <string name="pug_ringtone_title">Мелодија за ѕвонење</string>
+    <string name="pug_ringtone_summary">Избери звук за дојдовни повици</string>
+    <string name="pug_tab_messages">Пораки</string>
+    <string name="pug_tab_contacts">Контакти</string>
+    <string name="pug_tab_account">Сметка</string>
+    <string name="pug_tab_settings">Поставки</string>
 </resources>

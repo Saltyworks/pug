@@ -1517,6 +1517,9 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_conversation_details -> presenter.openContact()
                 R.id.conv_action_peer_services -> showPeerServicesBottomSheet()
                 R.id.conv_voice_changer -> cx.ring.utils.PugVoiceChanger.showPicker(requireContext())
+                R.id.conv_message_sound -> ConversationPath.fromBundle(arguments)?.let {
+                    cx.ring.utils.PugSounds.showChatPicker(requireContext(), it.toKey())
+                }
                 else -> return false
             }
             return true
