@@ -272,6 +272,7 @@ abstract class JamiApplication : Application() {
         cx.ring.utils.PugPrivacy.install(this)
         cx.ring.utils.PugDisappearing.install(mAccountService, mConversationFacade)
         cx.ring.utils.PugAutoWipe.install(this)
+        cx.ring.backup.PugBackup.schedule(this)
         if (!JamiBackupAgent.isActive && ::mPreferencesService.isInitialized) {
             mPreferencesService.loadDarkMode()
         }

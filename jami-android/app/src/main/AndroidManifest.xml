@@ -514,6 +514,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:exported="false" />
 
         <activity
+            android:name=".backup.PugBackupActivity"
+            android:exported="false"
+            android:label="@string/pug_backup_title"
+            android:theme="@style/AppTheme" />
+
+        <receiver
+            android:name=".backup.PugBackup$AutoReceiver"
+            android:exported="false" />
+
+        <activity
             android:name=".applock.PugViewOnceActivity"
             android:excludeFromRecents="true"
             android:exported="false"

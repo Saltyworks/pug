@@ -194,6 +194,44 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/settings_backup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_backup_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_cloud_upload_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_backup_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_backup_title"
+                    android:layout_toEndOf="@id/settings_backup_image" />
+
+                <TextView
+                    android:id="@+id/settings_backup_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_backup_never"
+                    android:layout_toEndOf="@id/settings_backup_image"
+                    android:layout_below="@id/settings_backup_title" />
+
+            </RelativeLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

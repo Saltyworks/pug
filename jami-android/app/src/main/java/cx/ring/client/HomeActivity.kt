@@ -565,6 +565,8 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
     private val iconSize by lazy { max(ShortcutManagerCompat.getIconMaxHeight(this), ShortcutManagerCompat.getIconMaxWidth(this)) }
     private val maxShortcuts by lazy { getMaxShareShortcuts() }
 
+    private var pugBackupNudgeShown = false
+
     override fun onStart() {
         Log.d(TAG, "onStart")
         super.onStart()
@@ -577,6 +579,18 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
                         startActivity(Intent(this, AccountWizardActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         })
+                    }
+                    else if (accounts.any { it.isJami } && !pugBackupNudgeShown && cx.ring.backup.PugBackup.shouldNudge(this)) {
+                        pugBackupNudgeShown = true
+                        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.pug_backup_nudge_title)
+                            .setMessage(R.string.pug_backup_nudge_message)
+                            .setPositiveButton(R.string.pug_backup_now) { _, _ ->
+                                startActivity(Intent(this, cx.ring.backup.PugBackupActivity::class.java)
+                                    .putExtra(cx.ring.backup.PugBackupActivity.EXTRA_BACKUP_NOW, true))
+                            }
+                            .setNegativeButton(R.string.pug_update_later, null)
+                            .show()
                     }
                     for (account in accounts) {
                         if (account.needsMigration()) {

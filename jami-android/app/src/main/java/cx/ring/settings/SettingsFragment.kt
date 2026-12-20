@@ -141,6 +141,9 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsBackup.setOnClickListener {
+                startActivity(android.content.Intent(requireContext(), cx.ring.backup.PugBackupActivity::class.java))
+            }
             settingsMessageSound.setOnClickListener {
                 cx.ring.utils.PugSounds.showAppPicker(requireContext()) { updatePugRows() }
             }
@@ -624,6 +627,10 @@ class SettingsFragment :
         binding.settingsAutoWipeSummary.text = cx.ring.utils.PugAutoWipe.summary(context)
         binding.settingsLanguageSummary.text = cx.ring.utils.PugLanguage.currentLabel(context)
         binding.settingsMessageSoundSummary.text = cx.ring.utils.PugSounds.appLabel(context)
+        binding.settingsBackupSummary.text = cx.ring.backup.PugBackup.lastBackup(context).let { last ->
+            if (last == 0L) getString(R.string.pug_backup_never)
+            else getString(R.string.pug_backup_last, android.text.format.DateUtils.getRelativeTimeSpanString(last))
+        }
     }
 
     override fun onResume() {
