@@ -1,0 +1,602 @@
+diff --git a/src/media/audio/CMakeLists.txt b/src/media/audio/CMakeLists.txt
+index 0f2b0c3..05ab845 100644
+--- a/src/media/audio/CMakeLists.txt
++++ b/src/media/audio/CMakeLists.txt
+@@ -27,6 +27,8 @@ list (APPEND Source_Files__media__audio
+       "${CMAKE_CURRENT_SOURCE_DIR}/ringbufferpool.h"
+       "${CMAKE_CURRENT_SOURCE_DIR}/tonecontrol.cpp"
+       "${CMAKE_CURRENT_SOURCE_DIR}/tonecontrol.h"
++      "${CMAKE_CURRENT_SOURCE_DIR}/voice_effect.cpp"
++      "${CMAKE_CURRENT_SOURCE_DIR}/voice_effect.h"
+ )
+ 
+ set (Source_Files__media__audio ${Source_Files__media__audio} PARENT_SCOPE)
+diff --git a/src/media/audio/audiolayer.cpp b/src/media/audio/audiolayer.cpp
+index 16c09a9..74529fd 100644
+--- a/src/media/audio/audiolayer.cpp
++++ b/src/media/audio/audiolayer.cpp
+@@ -346,9 +346,11 @@ AudioLayer::putRecorded(std::shared_ptr<AudioFrame>&& frame)
+     if (audioProcessor && playbackStarted_ && recordStarted_) {
+         audioProcessor->putRecorded(std::move(frame));
+         while (auto rec = audioProcessor->getProcessed()) {
++            voiceEffect_.process(*rec);
+             mainRingBuffer_->put(std::move(rec));
+         }
+     } else {
++        voiceEffect_.process(*frame);
+         mainRingBuffer_->put(std::move(frame));
+     }
+ 
+diff --git a/src/media/audio/audiolayer.h b/src/media/audio/audiolayer.h
+index e1cc49d..e1d9bf3 100644
+--- a/src/media/audio/audiolayer.h
++++ b/src/media/audio/audiolayer.h
+@@ -20,6 +20,7 @@
+ #include "noncopyable.h"
+ #include "audio_frame_resizer.h"
+ #include "audio-processing/audio_processor.h"
++#include "voice_effect.h"
+ 
+ #include <chrono>
+ #include <mutex>
+@@ -308,6 +309,8 @@ protected:
+ 
+ private:
+     std::mutex audioProcessorMutex {};
++    // Changes the captured voice when the user picked a voice effect.
++    VoiceEffect voiceEffect_;
+     std::unique_ptr<AudioProcessor> audioProcessor;
+ 
+     void createAudioProcessor();
+diff --git a/src/media/audio/voice_effect.cpp b/src/media/audio/voice_effect.cpp
+new file mode 100644
+index 0000000..9ed1c03
+--- /dev/null
++++ b/src/media/audio/voice_effect.cpp
+@@ -0,0 +1,430 @@
++/*
++ *  Pug voice changer.
++ *
++ *  This program is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ */
++#include "voice_effect.h"
++
++#include <algorithm>
++#include <cctype>
++#include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++
++extern "C" {
++#include <libavutil/frame.h>
++#include <libavutil/samplefmt.h>
++}
++
++namespace jami {
++
++namespace {
++constexpr double PI = 3.14159265358979323846;
++
++inline float softClip(float x)
++{
++    return std::tanh(x);
++}
++
++struct Preset
++{
++    const char* name;
++    VoiceEffect::Voice voice;
++};
++
++constexpr Preset PRESETS[] = {
++    {"off", VoiceEffect::Voice::Off},
++    {"bass", VoiceEffect::Voice::Bass},
++    {"cartoon", VoiceEffect::Voice::Cartoon},
++    {"helium", VoiceEffect::Voice::Helium},
++    {"villain", VoiceEffect::Voice::Villain},
++    {"robot", VoiceEffect::Voice::Robot},
++    {"alien", VoiceEffect::Voice::Alien},
++    {"cave", VoiceEffect::Voice::Cave},
++    {"radio", VoiceEffect::Voice::Radio},
++    {"monster", VoiceEffect::Voice::Monster},
++};
++} // namespace
++
++VoiceEffect::Voice
++VoiceEffect::fromName(const std::string& raw)
++{
++    std::string name;
++    for (char c : raw)
++        if (!std::isspace(static_cast<unsigned char>(c)))
++            name += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
++    for (const auto& p : PRESETS)
++        if (name == p.name)
++            return p.voice;
++    return Voice::Off;
++}
++
++VoiceEffect::Voice
++VoiceEffect::currentVoice()
++{
++    // The application changes the setting rarely: look at it twice a second.
++    auto now = std::chrono::steady_clock::now();
++    if (now - lastCheck_ < std::chrono::milliseconds(500))
++        return voice_;
++    lastCheck_ = now;
++    const char* path = std::getenv("PUG_VOICE_EFFECT_FILE");
++    if (!path || !*path) {
++        voice_ = Voice::Off;
++        return voice_;
++    }
++    char buf[32] = {};
++    if (FILE* f = std::fopen(path, "rb")) {
++        size_t n = std::fread(buf, 1, sizeof(buf) - 1, f);
++        std::fclose(f);
++        voice_ = fromName(std::string(buf, n));
++    } else {
++        voice_ = Voice::Off;
++    }
++    return voice_;
++}
++
++// Pitch shifter: two read heads glide through a short delay line at a
++// different speed than it is written, each faded in and out so that the
++// jumps back are not heard. Changes pitch without changing speed.
++void
++VoiceEffect::PitchShifter::reset(unsigned sampleRate)
++{
++    // About 40 ms windows: short enough to follow speech, long enough to
++    // keep low voices smooth.
++    size_t len = std::max<size_t>(256, sampleRate / 25);
++    buf.assign(len * 2, 0.f);
++    write = 0;
++    phase = 0.0;
++}
++
++float
++VoiceEffect::PitchShifter::process(float in, double ratio)
++{
++    const size_t size = buf.size();
++    const double window = static_cast<double>(size / 2);
++    buf[write] = in;
++
++    phase += (1.0 - ratio) / window;
++    phase -= std::floor(phase);
++
++    auto tap = [&](double p) {
++        double delay = p * window + 1.0;
++        double pos = static_cast<double>(write) - delay;
++        while (pos < 0)
++            pos += static_cast<double>(size);
++        size_t i0 = static_cast<size_t>(pos);
++        size_t i1 = (i0 + 1) % size;
++        float frac = static_cast<float>(pos - static_cast<double>(i0));
++        float v = buf[i0 % size] * (1.f - frac) + buf[i1] * frac;
++        return v * static_cast<float>(std::sin(PI * p));
++    };
++    double p2 = phase + 0.5;
++    p2 -= std::floor(p2);
++    float out = tap(phase) + tap(p2);
++
++    if (++write == size)
++        write = 0;
++    return out;
++}
++
++void
++VoiceEffect::Biquad::lowpass(float f, float q, unsigned sr)
++{
++    double w = 2 * PI * f / sr, c = std::cos(w), a = std::sin(w) / (2 * q), n = 1 + a;
++    b0 = static_cast<float>((1 - c) / 2 / n);
++    b1 = static_cast<float>((1 - c) / n);
++    b2 = b0;
++    a1 = static_cast<float>(-2 * c / n);
++    a2 = static_cast<float>((1 - a) / n);
++}
++
++void
++VoiceEffect::Biquad::highpass(float f, float q, unsigned sr)
++{
++    double w = 2 * PI * f / sr, c = std::cos(w), a = std::sin(w) / (2 * q), n = 1 + a;
++    b0 = static_cast<float>((1 + c) / 2 / n);
++    b1 = static_cast<float>(-(1 + c) / n);
++    b2 = b0;
++    a1 = static_cast<float>(-2 * c / n);
++    a2 = static_cast<float>((1 - a) / n);
++}
++
++void
++VoiceEffect::Biquad::peak(float f, float q, float gainDb, unsigned sr)
++{
++    double A = std::pow(10.0, gainDb / 40.0), w = 2 * PI * f / sr, c = std::cos(w), a = std::sin(w) / (2 * q);
++    double n = 1 + a / A;
++    b0 = static_cast<float>((1 + a * A) / n);
++    b1 = static_cast<float>(-2 * c / n);
++    b2 = static_cast<float>((1 - a * A) / n);
++    a1 = b1;
++    a2 = static_cast<float>((1 - a / A) / n);
++}
++
++void
++VoiceEffect::Biquad::lowshelf(float f, float gainDb, unsigned sr)
++{
++    double A = std::pow(10.0, gainDb / 40.0), w = 2 * PI * f / sr, c = std::cos(w), s = std::sin(w);
++    double a = s / 2 * std::sqrt(2.0), sq = 2 * std::sqrt(A) * a;
++    double n = (A + 1) + (A - 1) * c + sq;
++    b0 = static_cast<float>(A * ((A + 1) - (A - 1) * c + sq) / n);
++    b1 = static_cast<float>(2 * A * ((A - 1) - (A + 1) * c) / n);
++    b2 = static_cast<float>(A * ((A + 1) - (A - 1) * c - sq) / n);
++    a1 = static_cast<float>(-2 * ((A - 1) + (A + 1) * c) / n);
++    a2 = static_cast<float>(((A + 1) + (A - 1) * c - sq) / n);
++}
++
++void
++VoiceEffect::setup(Voice voice, unsigned sr)
++{
++    configured_ = voice;
++    sampleRate_ = sr;
++    t_ = 0;
++    lfo_ = 0;
++    pitch_.reset(sr);
++    pitch2_.reset(sr);
++    for (auto& f : filters_)
++        f = Biquad {};
++    combState_.fill(0.f);
++    delay_.reset(1);
++    allpass_.reset(1);
++
++    auto ms = [sr](double v) { return static_cast<size_t>(v * sr / 1000.0); };
++    switch (voice) {
++    case Voice::Bass:
++        // A big man with a heavy bass voice: lower, chesty and a little muffled.
++        filters_[0].lowshelf(220, 7, sr);
++        filters_[1].peak(110, 1.0f, 4, sr);
++        filters_[2].peak(2800, 1.0f, -4, sr);
++        filters_[3].lowpass(5200, 0.7f, sr);
++        break;
++    case Voice::Cartoon:
++        // A high, nasal, bouncy cartoon voice.
++        filters_[0].highpass(300, 0.7f, sr);
++        filters_[1].peak(1300, 4.0f, 9, sr);
++        filters_[2].peak(500, 1.0f, -4, sr);
++        break;
++    case Voice::Helium:
++        // Squeaky and thin, as after a breath from a party balloon.
++        filters_[0].highpass(350, 0.7f, sr);
++        filters_[1].peak(3500, 1.0f, 5, sr);
++        break;
++    case Voice::Villain:
++        // A disguised voice heard over a phone line: low, narrow and a little rough.
++        filters_[0].highpass(320, 0.8f, sr);
++        filters_[1].lowpass(3200, 0.9f, sr);
++        filters_[2].peak(900, 1.2f, 5, sr);
++        filters_[3].lowshelf(400, 3, sr);
++        break;
++    case Voice::Robot:
++        delay_.reset(ms(7));
++        filters_[0].highpass(120, 0.7f, sr);
++        break;
++    case Voice::Alien:
++        filters_[0].peak(2500, 2.0f, 6, sr);
++        break;
++    case Voice::Cave:
++        delay_.reset(ms(210));
++        combs_[0].reset(ms(29.7));
++        combs_[1].reset(ms(37.1));
++        combs_[2].reset(ms(41.1));
++        combs_[3].reset(ms(43.7));
++        allpass_.reset(ms(5));
++        filters_[0].lowpass(5000, 0.7f, sr);
++        break;
++    case Voice::Radio:
++        filters_[0].highpass(500, 1.0f, sr);
++        filters_[1].lowpass(2600, 1.2f, sr);
++        filters_[2].peak(1500, 1.5f, 6, sr);
++        filters_[3].lowpass(3200, 0.7f, sr);
++        break;
++    case Voice::Monster:
++        filters_[0].lowshelf(150, 6, sr);
++        filters_[1].lowpass(4500, 0.7f, sr);
++        break;
++    case Voice::Off:
++        break;
++    }
++}
++
++void
++VoiceEffect::processMono(float* s, size_t count, unsigned sr, Voice voice)
++{
++    if (voice != configured_ || sr != sampleRate_)
++        setup(voice, sr);
++    if (voice == Voice::Off)
++        return;
++
++    const double dt = 1.0 / sr;
++    for (size_t i = 0; i < count; ++i) {
++        float x = s[i];
++        float y = x;
++        switch (voice) {
++        case Voice::Bass:
++            y = pitch_.process(x, 0.72);
++            for (int k = 0; k < 4; ++k)
++                y = filters_[k].process(y);
++            y = softClip(y * 0.6f);
++            break;
++        case Voice::Cartoon:
++        {
++            lfo_ += 6.5 * dt;
++            lfo_ -= std::floor(lfo_);
++            double ratio = 1.45 + 0.06 * std::sin(2 * PI * lfo_);
++            y = pitch_.process(x, ratio);
++            y = filters_[2].process(filters_[1].process(filters_[0].process(y)));
++            y = softClip(y * 1.2f);
++        }
++            break;
++        case Voice::Helium:
++            y = filters_[1].process(filters_[0].process(pitch_.process(x, 1.75)));
++            break;
++        case Voice::Villain: {
++            // Two slightly detuned low voices give the "voice changer box" sound.
++            float a = pitch_.process(x, 0.66);
++            float b = pitch2_.process(x, 0.70);
++            y = 0.6f * a + 0.4f * b;
++            for (int k = 0; k < 4; ++k)
++                y = filters_[k].process(y);
++            y = softClip(y * 2.2f) * 0.8f;
++            break;
++        }
++        case Voice::Robot: {
++            float carrier = static_cast<float>(std::sin(2 * PI * 90 * t_));
++            float rm = x * carrier;
++            float d = delay_.read();
++            float out = rm + d * 0.55f;
++            delay_.write(out);
++            y = filters_[0].process(out) * 1.0f;
++            break;
++        }
++        case Voice::Alien: {
++            lfo_ += 5.5 * dt;
++            lfo_ -= std::floor(lfo_);
++            double ratio = 1.22 + 0.08 * std::sin(2 * PI * lfo_);
++            float p = pitch_.process(x, ratio);
++            float rm = p * static_cast<float>(std::sin(2 * PI * 420 * t_));
++            y = filters_[0].process(0.6f * p + 0.35f * rm);
++            break;
++        }
++        case Voice::Cave: {
++            float in = filters_[0].process(x);
++            float wet = 0;
++            for (size_t k = 0; k < combs_.size(); ++k) {
++                float d = combs_[k].read();
++                combState_[k] = d * 0.75f + combState_[k] * 0.25f; // damping
++                combs_[k].write(in + combState_[k] * 0.78f);
++                wet += d;
++            }
++            wet *= 0.25f;
++            float a = allpass_.read();
++            float ap = -wet * 0.6f + a;
++            allpass_.write(wet + a * 0.6f);
++            float echo = delay_.read();
++            delay_.write(in + echo * 0.38f);
++            y = x * 0.7f + ap * 0.55f + echo * 0.35f;
++            break;
++        }
++        case Voice::Radio: {
++            float v = filters_[2].process(filters_[1].process(filters_[0].process(x)));
++            v = softClip(v * 3.5f) * 0.45f;
++            // Coarse steps like a cheap walkie-talkie.
++            v = std::round(v * 96.f) / 96.f;
++            y = filters_[3].process(v);
++            break;
++        }
++        case Voice::Monster: {
++            float a = pitch_.process(x, 0.58);
++            float growl = a * (0.75f + 0.25f * static_cast<float>(std::sin(2 * PI * 32 * t_)));
++            y = filters_[1].process(filters_[0].process(growl));
++            y = softClip(y * 1.6f) * 0.6f;
++            break;
++        }
++        case Voice::Off:
++            break;
++        }
++        t_ += dt;
++        if (t_ > 1000.0)
++            t_ -= 1000.0;
++        s[i] = std::clamp(y, -1.f, 1.f);
++    }
++}
++
++void
++VoiceEffect::process(AudioFrame& frame)
++{
++    Voice voice = currentVoice();
++    if (voice == Voice::Off && configured_ == Voice::Off)
++        return;
++    AVFrame* f = frame.pointer();
++    if (!f || !f->data[0] || f->nb_samples <= 0)
++        return;
++    const auto fmt = static_cast<AVSampleFormat>(f->format);
++    const int channels = f->ch_layout.nb_channels > 0 ? f->ch_layout.nb_channels : 1;
++    const size_t n = static_cast<size_t>(f->nb_samples);
++    const unsigned sr = f->sample_rate > 0 ? static_cast<unsigned>(f->sample_rate) : 48000;
++    mono_.resize(n);
++
++    // Mix to mono, change the voice, and write it back to every channel.
++    switch (fmt) {
++    case AV_SAMPLE_FMT_S16: {
++        auto* d = reinterpret_cast<int16_t*>(f->data[0]);
++        for (size_t i = 0; i < n; ++i) {
++            float acc = 0;
++            for (int c = 0; c < channels; ++c)
++                acc += d[i * channels + c];
++            mono_[i] = acc / (32768.f * channels);
++        }
++        processMono(mono_.data(), n, sr, voice);
++        for (size_t i = 0; i < n; ++i) {
++            auto v = static_cast<int16_t>(std::lround(mono_[i] * 32767.f));
++            for (int c = 0; c < channels; ++c)
++                d[i * channels + c] = v;
++        }
++        break;
++    }
++    case AV_SAMPLE_FMT_FLT: {
++        auto* d = reinterpret_cast<float*>(f->data[0]);
++        for (size_t i = 0; i < n; ++i) {
++            float acc = 0;
++            for (int c = 0; c < channels; ++c)
++                acc += d[i * channels + c];
++            mono_[i] = acc / channels;
++        }
++        processMono(mono_.data(), n, sr, voice);
++        for (size_t i = 0; i < n; ++i)
++            for (int c = 0; c < channels; ++c)
++                d[i * channels + c] = mono_[i];
++        break;
++    }
++    case AV_SAMPLE_FMT_S16P:
++    case AV_SAMPLE_FMT_FLTP: {
++        const bool isFloat = fmt == AV_SAMPLE_FMT_FLTP;
++        for (size_t i = 0; i < n; ++i) {
++            float acc = 0;
++            for (int c = 0; c < channels; ++c)
++                acc += isFloat ? reinterpret_cast<float*>(f->extended_data[c])[i]
++                               : reinterpret_cast<int16_t*>(f->extended_data[c])[i] / 32768.f;
++            mono_[i] = acc / channels;
++        }
++        processMono(mono_.data(), n, sr, voice);
++        for (int c = 0; c < channels; ++c)
++            for (size_t i = 0; i < n; ++i) {
++                if (isFloat)
++                    reinterpret_cast<float*>(f->extended_data[c])[i] = mono_[i];
++                else
++                    reinterpret_cast<int16_t*>(f->extended_data[c])[i] = static_cast<int16_t>(
++                        std::lround(mono_[i] * 32767.f));
++            }
++        break;
++    }
++    default:
++        break;
++    }
++}
++
++} // namespace jami
+diff --git a/src/media/audio/voice_effect.h b/src/media/audio/voice_effect.h
+new file mode 100644
+index 0000000..6c65528
+--- /dev/null
++++ b/src/media/audio/voice_effect.h
+@@ -0,0 +1,110 @@
++/*
++ *  Pug voice changer.
++ *
++ *  This program is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ */
++#pragma once
++
++#include "media/media_buffer.h"
++
++#include <array>
++#include <atomic>
++#include <chrono>
++#include <cstdint>
++#include <mutex>
++#include <string>
++#include <vector>
++
++namespace jami {
++
++/**
++ * Changes the voice captured by the microphone, on the device, before it is
++ * sent in a call or recorded in a voice message.
++ *
++ * The chosen voice is read from the file named by the PUG_VOICE_EFFECT_FILE
++ * environment variable, which the application writes. The file holds one of
++ * the names below, or "off".
++ */
++class VoiceEffect
++{
++public:
++    enum class Voice { Off, Bass, Cartoon, Helium, Villain, Robot, Alien, Cave, Radio, Monster };
++
++    /** Process a captured frame in place (interleaved s16 or float). */
++    void process(AudioFrame& frame);
++
++    /** Process mono float samples in place. Used by the tests too. */
++    void processMono(float* samples, size_t count, unsigned sampleRate, Voice voice);
++
++    static Voice fromName(const std::string& name);
++
++private:
++    struct PitchShifter
++    {
++        std::vector<float> buf;
++        size_t write {0};
++        double phase {0.0};
++        void reset(unsigned sampleRate);
++        float process(float in, double ratio);
++    };
++
++    struct Biquad
++    {
++        float b0 {1}, b1 {0}, b2 {0}, a1 {0}, a2 {0};
++        float z1 {0}, z2 {0};
++        void lowpass(float freq, float q, unsigned sr);
++        void highpass(float freq, float q, unsigned sr);
++        void peak(float freq, float q, float gainDb, unsigned sr);
++        void lowshelf(float freq, float gainDb, unsigned sr);
++        inline float process(float x)
++        {
++            float y = b0 * x + z1;
++            z1 = b1 * x - a1 * y + z2;
++            z2 = b2 * x - a2 * y;
++            return y;
++        }
++    };
++
++    struct Delay
++    {
++        std::vector<float> buf;
++        size_t pos {0};
++        void reset(size_t len)
++        {
++            buf.assign(len ? len : 1, 0.f);
++            pos = 0;
++        }
++        inline float read() const { return buf[pos]; }
++        inline void write(float v)
++        {
++            buf[pos] = v;
++            if (++pos == buf.size())
++                pos = 0;
++        }
++    };
++
++    void setup(Voice voice, unsigned sampleRate);
++    Voice currentVoice();
++
++    Voice voice_ {Voice::Off};
++    Voice configured_ {Voice::Off};
++    unsigned sampleRate_ {0};
++    double t_ {0.0};
++    double lfo_ {0.0};
++
++    PitchShifter pitch_;
++    PitchShifter pitch2_;
++    std::array<Biquad, 4> filters_ {};
++    Delay delay_;
++    std::array<Delay, 4> combs_ {};
++    std::array<float, 4> combState_ {};
++    Delay allpass_;
++    std::vector<float> mono_;
++
++    std::chrono::steady_clock::time_point lastCheck_ {};
++};
++
++} // namespace jami

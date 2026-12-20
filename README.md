@@ -37,6 +37,7 @@ To build locally you need the Android SDK with NDK `30.0.16248370`, CMake
 
 ```sh
 git submodule update --init
+for p in patches/daemon/*.patch; do git -C daemon apply "$PWD/$p"; done
 cd daemon/bin/jni && PACKAGEDIR="$PWD/../../../jami-android/libjamiclient/src/main/java" ./make-swig.sh && cd -
 cd jami-android && ./gradlew -Parchs=arm64-v8a assembleNoPushDebug
 ```

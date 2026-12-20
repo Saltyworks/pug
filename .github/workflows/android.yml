@@ -37,6 +37,13 @@ jobs:
         with:
           submodules: true
 
+      - name: Apply Pug changes to the calling engine
+        run: |
+          for p in patches/daemon/*.patch; do
+            echo "Applying $p"
+            git -C daemon apply "$GITHUB_WORKSPACE/$p"
+          done
+
       - name: Install build tools
         run: |
           sudo apt-get update

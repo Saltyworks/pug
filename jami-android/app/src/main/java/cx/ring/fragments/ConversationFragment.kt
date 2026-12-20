@@ -1487,6 +1487,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_action_videocall -> presenter.goToCall(true)
                 R.id.conv_conversation_details -> presenter.openContact()
                 R.id.conv_action_peer_services -> showPeerServicesBottomSheet()
+                R.id.conv_voice_changer -> cx.ring.utils.PugVoiceChanger.showPicker(requireContext())
                 else -> return false
             }
             return true

@@ -60,6 +60,7 @@ import cx.ring.client.HomeActivity
 import cx.ring.client.showCreateContactListDialog
 import cx.ring.mvp.BaseSupportFragment
 import cx.ring.utils.PugUpdater
+import cx.ring.utils.PugVoiceChanger
 import cx.ring.utils.BitmapUtils
 import cx.ring.utils.DeviceUtils
 import cx.ring.viewholders.SmartListViewHolder
@@ -231,6 +232,8 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
                 R.id.menu_check_update -> PugUpdater.checkNow(requireActivity())
 
                 R.id.menu_search -> expandSearchActionView()
+
+                R.id.menu_voice_changer -> PugVoiceChanger.showPicker(requireContext())
             }
             true
         }

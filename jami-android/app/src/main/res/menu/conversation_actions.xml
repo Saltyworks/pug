@@ -28,6 +28,12 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/conv_voice_changer"
+        android:icon="@drawable/baseline_mic_24"
+        android:title="@string/pug_voice_title"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/conv_search"
         android:icon="@drawable/baseline_search_24"
         android:title="@string/conversation_search_hint"

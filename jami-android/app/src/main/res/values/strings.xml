@@ -986,6 +986,19 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Pug home -->
     <string name="pug_new_conversation">Start a conversation</string>
     <string name="pug_new_message">New message</string>
+    <!-- Pug voice changer -->
+    <string name="pug_voice_title">Voice changer</string>
+    <string name="pug_voice_set">Voice: %1$s. Used in calls and voice messages.</string>
+    <string name="pug_voice_off">Normal voice</string>
+    <string name="pug_voice_bass">Big bass</string>
+    <string name="pug_voice_cartoon">Cartoon</string>
+    <string name="pug_voice_helium">Helium</string>
+    <string name="pug_voice_villain">Movie villain</string>
+    <string name="pug_voice_robot">Robot</string>
+    <string name="pug_voice_alien">Alien</string>
+    <string name="pug_voice_cave">Cave echo</string>
+    <string name="pug_voice_radio">Walkie-talkie</string>
+    <string name="pug_voice_monster">Monster</string>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>
