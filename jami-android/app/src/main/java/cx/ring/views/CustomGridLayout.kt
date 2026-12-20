@@ -37,8 +37,15 @@ class CustomGridLayout(context: Context?, attrs: AttributeSet?, defStyle: Int) :
             }
         }
         removeAllViews()
-        for (i in views.indices) {
-            if (views[i].isVisible) addView(views[i])
+        // Re-place every visible button from scratch, so a button that appears or
+        // disappears mid-call can't leave stale cells that push the row off screen.
+        for (v in views) {
+            if (!v.isVisible) continue
+            val lp = (v.layoutParams as? LayoutParams) ?: LayoutParams()
+            lp.rowSpec = spec(UNDEFINED, 1f)
+            lp.columnSpec = spec(UNDEFINED, 1f)
+            v.layoutParams = lp
+            addView(v)
         }
     }
 

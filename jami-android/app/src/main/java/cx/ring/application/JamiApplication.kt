@@ -357,6 +357,7 @@ abstract class JamiApplication : Application() {
             val path = AndroidFileUtils.ringtonesPath(this)
             val defaultRingtone = File(path, getString(R.string.ringtone_default_name))
             val defaultLink = File(path, "default.opus")
+            path.mkdirs()
             assets.list("ringtones")?.forEach { name ->
                 val dest = File(path, name)
                 if (!dest.exists()) AndroidFileUtils.copyAsset(assets, "ringtones/$name", dest)

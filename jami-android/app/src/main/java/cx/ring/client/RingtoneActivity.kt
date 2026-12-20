@@ -120,10 +120,18 @@ class RingtoneActivity : AppCompatActivity() {
     private fun prepareRingtones(): List<Ringtone> {
         val ringtoneList: MutableList<Ringtone> = ArrayList()
         val ringtoneFolder = File(filesDir, "ringtones")
-        val ringtones = ringtoneFolder.listFiles() ?: return emptyList()
         val ringtoneIcon = getDrawable(R.drawable.baseline_notifications_active_24)!!
-        Arrays.sort(ringtones) { a: File, b: File -> a.name.compareTo(b.name) }
         ringtoneList.add(Ringtone("Silent", null, getDrawable(R.drawable.baseline_notifications_off_24)!!))
+        // Copy Pug's ringtones in if they aren't on the phone yet.
+        ringtoneFolder.mkdirs()
+        assets.list("ringtones")?.forEach { name ->
+            val dest = File(ringtoneFolder, name)
+            if (!dest.exists()) cx.ring.utils.AndroidFileUtils.copyAsset(assets, "ringtones/$name", dest)
+        }
+        // Skip the "default" link and anything that isn't a sound file.
+        val ringtones = (ringtoneFolder.listFiles() ?: emptyArray())
+            .filter { it.isFile && it.name != "default.opus" }
+            .sortedBy { it.name }
         for (file in ringtones) {
             val name = stripFileNameExtension(file.name)
             ringtoneList.add(Ringtone(name, file.absolutePath, ringtoneIcon))
