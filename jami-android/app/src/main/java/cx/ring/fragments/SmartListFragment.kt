@@ -17,6 +17,7 @@
 package cx.ring.fragments
 
 import androidx.recyclerview.widget.ConcatAdapter
+import cx.ring.application.JamiApplication
 import cx.ring.stories.StoriesBarAdapter
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.Disposable
@@ -178,8 +179,19 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
     }
 
     override fun hideList() {
-        binding!!.confsList.visibility = View.GONE
         mSmartListAdapter?.update(ConversationFacade.ConversationList())
+        // Keep the story rings when there is no conversation yet.
+        binding?.confsList?.let { list ->
+            if (list.adapter == null) list.adapter = ConcatAdapter(storiesBar())
+            list.visibility = View.VISIBLE
+        }
+    }
+
+    private fun storiesBar(): StoriesBarAdapter = storiesBar ?: StoriesBarAdapter(requireContext()).also { bar ->
+        storiesBar = bar
+        accountDisposable = JamiApplication.instance?.mAccountService?.currentAccountSubject
+            ?.observeOn(AndroidSchedulers.mainThread())
+            ?.subscribe({ bar.setAccount(it) }) {}
     }
 
     private var pugLastList: Triple<ConversationFacade.ConversationList, ConversationFacade, CompositeDisposable>? = null
@@ -210,16 +222,12 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
     ) {
         val conversations = pugArrange(rawConversations)
         binding?.apply {
-            if (confsList.adapter == null) {
+            if (mSmartListAdapter == null) {
                 val list = SmartListAdapter(
                         conversations, this@SmartListFragment, conversationFacade, parentDisposable
                 ).apply { mSmartListAdapter = this }
                 // Story rings sit above the conversations.
-                val bar = StoriesBarAdapter(requireContext()).also { storiesBar = it }
-                accountDisposable = conversationFacade.currentAccountSubject
-                    .observeOn(AndroidSchedulers.mainThread())
-                    .subscribe({ bar.setAccount(it) }) {}
-                confsList.adapter = ConcatAdapter(ConcatAdapter.Config.Builder().setIsolateViewTypes(true).build(), bar, list)
+                confsList.adapter = ConcatAdapter(storiesBar(), list)
 
                 confsList.setHasFixedSize(true)
             } else {
