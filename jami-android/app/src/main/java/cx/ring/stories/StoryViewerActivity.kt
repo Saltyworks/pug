@@ -8,7 +8,6 @@
  */
 package cx.ring.stories
 
-import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
@@ -18,6 +17,9 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.text.InputType
 import android.text.TextUtils
 import android.util.TypedValue
@@ -26,7 +28,6 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.view.animation.LinearInterpolator
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -77,8 +78,27 @@ class StoryViewerActivity : AppCompatActivity() {
     private lateinit var replyField: EditText
     private var video: VideoView? = null
 
-    private var animator: ValueAnimator? = null
+    // A plain timer rather than an animator, so that stories keep their pace
+    // when the phone's animations are turned off.
+    private val handler = Handler(Looper.getMainLooper())
+    private var duration = 0L
+    private var elapsed = 0L
+    private var lastTick = 0L
+    private var running = false
     private var paused = false
+    private val tick = object : Runnable {
+        override fun run() {
+            if (!running) return
+            val now = SystemClock.uptimeMillis()
+            if (!paused) elapsed += now - lastTick
+            lastTick = now
+            segments.fraction = (elapsed.toFloat() / duration).coerceIn(0f, 1f)
+            if (elapsed >= duration) {
+                running = false
+                next()
+            } else handler.postDelayed(this, 16)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -106,7 +126,7 @@ class StoryViewerActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        animator?.cancel()
+        stopTimer()
         disposables.dispose()
     }
 
@@ -169,7 +189,7 @@ class StoryViewerActivity : AppCompatActivity() {
 
     private fun show() {
         val story = stories.getOrNull(index) ?: return
-        animator?.cancel()
+        stopTimer()
         video?.stopPlayback()
         video = null
         content.removeAllViews()
@@ -218,30 +238,27 @@ class StoryViewerActivity : AppCompatActivity() {
     }
 
     private fun start(duration: Long) {
-        animator?.cancel()
-        animator = ValueAnimator.ofFloat(0f, 1f).apply {
-            this.duration = duration
-            interpolator = LinearInterpolator()
-            addUpdateListener { segments.fraction = it.animatedValue as Float }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                private var cancelled = false
-                override fun onAnimationCancel(animation: android.animation.Animator) { cancelled = true }
-                override fun onAnimationEnd(animation: android.animation.Animator) { if (!cancelled) next() }
-            })
-            start()
-            if (paused) pause()
-        }
+        handler.removeCallbacks(tick)
+        this.duration = duration.coerceAtLeast(1L)
+        elapsed = 0L
+        lastTick = SystemClock.uptimeMillis()
+        running = true
+        handler.post(tick)
+    }
+
+    private fun stopTimer() {
+        running = false
+        handler.removeCallbacks(tick)
     }
 
     private fun pause() {
         paused = true
-        animator?.pause()
         video?.pause()
     }
 
     private fun resume() {
         paused = false
-        animator?.resume()
+        lastTick = SystemClock.uptimeMillis()
         video?.start()
     }
 
