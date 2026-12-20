@@ -208,4 +208,6 @@
     <string name="pug_link_preview_title">Превью ссылок и плеер YouTube</string>
     <string name="pug_link_preview_summary">Показывает заголовок и картинку для ссылок и воспроизводит видео YouTube в чате по нажатию. Сайт может увидеть ваш IP-адрес.</string>
     <string name="pug_transfer_paused">Пауза. Нажмите на файл ещё раз, чтобы продолжить.</string>
+    <string name="pug_update_channel">Обновления приложения</string>
+    <string name="pug_update_tap">Нажмите, чтобы обновить Pug</string>
 </resources>

@@ -179,7 +179,10 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
         JamiApplication.instance?.startDaemon(this)
 
-        if (savedInstanceState == null) PugUpdater.checkInBackground(this)
+        if (intent?.getBooleanExtra(PugUpdater.EXTRA_SHOW_UPDATE, false) == true) {
+            intent.removeExtra(PugUpdater.EXTRA_SHOW_UPDATE)
+            PugUpdater.checkNow(this)
+        }
 
         // Switch to TV if appropriate (could happen with buggy launcher)
         if (DeviceUtils.isTv(this)) {
@@ -404,6 +407,10 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.getBooleanExtra(PugUpdater.EXTRA_SHOW_UPDATE, false)) {
+            intent.removeExtra(PugUpdater.EXTRA_SHOW_UPDATE)
+            PugUpdater.checkNow(this)
+        }
         handleIntent(intent)
     }
 
@@ -570,6 +577,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
     override fun onStart() {
         Log.d(TAG, "onStart")
         super.onStart()
+        PugUpdater.checkInBackground(this)
 
         mDisposable.add(
             mAccountService.observableAccountList

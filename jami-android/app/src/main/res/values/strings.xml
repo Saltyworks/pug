@@ -1170,6 +1170,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     </plurals>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
+    <string name="pug_update_channel">App updates</string>
+    <string name="pug_update_tap">Tap to update Pug</string>
     <string name="pug_update_checking">Checking for updates…</string>
     <string name="pug_update_none">Pug is up to date</string>
     <string name="pug_update_failed">Unable to update Pug right now. Please try again later.</string>

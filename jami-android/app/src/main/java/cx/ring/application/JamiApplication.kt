@@ -275,6 +275,7 @@ abstract class JamiApplication : Application() {
         cx.ring.utils.PugDisappearing.install(mAccountService, mConversationFacade)
         cx.ring.games.PugGames.install(this)
         cx.ring.utils.PugAutoWipe.install(this)
+        cx.ring.utils.PugUpdater.install(this)
         cx.ring.backup.PugBackup.schedule(this)
         cx.ring.utils.PugScheduled.schedule(this)
         Thread { cx.ring.utils.PugScheduled.sendDue(this) }.start()

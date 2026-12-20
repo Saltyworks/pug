@@ -528,6 +528,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:name=".utils.PugScheduled$Receiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".utils.PugUpdater$Receiver"
+            android:exported="false" />
+
         <activity
             android:name=".games.chess.ChessActivity"
             android:exported="false"

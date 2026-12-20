@@ -201,4 +201,6 @@
     <string name="pug_link_preview_title">Pregledi linkova i YouTube plejer</string>
     <string name="pug_link_preview_summary">Prikazuje naslov i sliku za linkove i pušta YouTube videe u razgovoru kad ih dodirneš. Stranica može vidjeti tvoju IP adresu.</string>
     <string name="pug_transfer_paused">Pauzirano. Dodirni datoteku ponovo za nastavak.</string>
+    <string name="pug_update_channel">Ažuriranja aplikacije</string>
+    <string name="pug_update_tap">Dodirnite da ažurirate Pug</string>
 </resources>
