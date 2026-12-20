@@ -43,6 +43,7 @@ class PugWordsActivity : AppCompatActivity() {
     private lateinit var recallButton: MaterialButton
     private lateinit var swapButton: MaterialButton
     private lateinit var passButton: MaterialButton
+    private lateinit var buttons: LinearLayout
     private lateinit var banner: LinearLayout
     private lateinit var bannerText: TextView
     private lateinit var bannerYes: MaterialButton
@@ -133,7 +134,7 @@ class PugWordsActivity : AppCompatActivity() {
         }
         root.addView(status)
 
-        val buttons = LinearLayout(this).apply {
+        buttons = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding((12 * dp).toInt(), 0, (12 * dp).toInt(), (12 * dp).toInt())
         }
@@ -240,6 +241,8 @@ class PugWordsActivity : AppCompatActivity() {
     private fun refresh() {
         val m = match ?: return
         showBanner(m)
+        // The game buttons only make sense while the game is going on.
+        buttons.visibility = if (m.session?.status == GameSession.Status.ACTIVE) View.VISIBLE else View.GONE
         val g = m.game ?: run {
             val s = m.session
             status.text = if (s == null) getString(R.string.pugwords_loading) else PugGames.statusText(this, s)

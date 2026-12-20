@@ -104,12 +104,6 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
     private var rackCell = 0f
     private var rackLeft = 0f
 
-    private val ticker = ValueAnimator.ofFloat(0f, 1f).apply {
-        duration = 1000
-        repeatCount = ValueAnimator.INFINITE
-        addUpdateListener { if (animating()) invalidate() else pause() }
-    }
-
     fun bind(game: WordGame, seat: Int, myTurn: Boolean, popLastMove: Boolean) {
         this.game = game
         mySeat = seat
@@ -178,15 +172,11 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
         return pieces.any { now - it.animStart < MOVE_MS } || highlight.values.any { now - it < POP_MS }
     }
 
-    private fun startTicker() {
-        if (!ticker.isStarted) ticker.start() else ticker.resume()
-        invalidate()
-    }
+    /** Redraws; while something moves, onDraw asks for the next frame itself. */
+    private fun startTicker() = invalidate()
 
-    override fun onDetachedFromWindow() {
-        ticker.cancel()
-        super.onDetachedFromWindow()
-    }
+    /** False when the phone has animations turned off: everything is shown in place at once. */
+    private fun animationsOn() = ValueAnimator.areAnimatorsEnabled()
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
@@ -228,7 +218,10 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
     override fun onDraw(canvas: Canvas) {
         val g = game
         if (g == null) { if (preview) drawEmptyBoard(canvas); return }
-        val now = SystemClock.uptimeMillis()
+        val animate = animationsOn()
+        // With animations off, draw as if every animation had already finished.
+        val now = if (animate) SystemClock.uptimeMillis() else Long.MAX_VALUE / 2
+        if (animate && animating()) postInvalidateOnAnimation()
         // Board background
         cellPaint.color = colBoard
         rect.set(boardLeft - 2 * density, boardTop - 2 * density, boardLeft + cell * WordBoard.SIZE + 2 * density, boardTop + cell * WordBoard.SIZE + 2 * density)
