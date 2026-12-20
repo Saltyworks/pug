@@ -262,9 +262,14 @@ def tour():
     files = adb("shell", f"ls /data/data/{PKG}/files")
     acc = next((d for d in files.split() if re.fullmatch(r"[0-9a-f]{16}", d)), "")
     print("account", acc, files)
-    adb("shell", "am", "start", "-n", f"{PKG}/cx.ring.client.RingtoneActivity",
-        "--es", "cx.ring.account.AccountEditionFragmentaccountId", acc)
+    adb("logcat", "-b", "all", "-c")
+    print(adb("shell", "am", "start", "-W", "-n", f"{PKG}/cx.ring.client.RingtoneActivity",
+        "--es", "cx.ring.account.AccountEditionFragmentaccountId", acc))
     time.sleep(6)
+    print("CRASH LOG START")
+    print(adb("logcat", "-d", "-b", "crash"))
+    print(adb("logcat", "-d", "*:E")[-15000:])
+    print("CRASH LOG END")
     shot("02-ringtone-direct")
     log("02-log")
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
