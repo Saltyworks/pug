@@ -221,19 +221,9 @@ class WordGame(val language: WordLanguage, seed: Long, private val dictionary: W
         if (outSeat >= 0) scores[outSeat] += left[1 - outSeat]
     }
 
-    /** Ends the game because a player gave up. */
-    fun resign(seat: Int) {
-        if (finished) return
-        finished = true
-        resigned = seat
-    }
-    var resigned = -1
-        private set
-
     /** 0 or 1 for the winner, -1 for a tie, null while the game goes on. */
     fun winner(): Int? {
         if (!finished) return null
-        if (resigned >= 0) return 1 - resigned
         return when {
             scores[0] > scores[1] -> 0
             scores[1] > scores[0] -> 1

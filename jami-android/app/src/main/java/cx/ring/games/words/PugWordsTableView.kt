@@ -86,7 +86,6 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
     private val colBoard = context.getColor(R.color.surface_container)
     private val colRackShelf = context.getColor(R.color.surface_container_highest)
     private val colAccent = context.getColor(R.color.accent)
-    private val colText = context.getColor(R.color.text_secondary)
 
     // Pug's own square colours: warm for word bonuses, sage for letter bonuses.
     private val colTW = Color.parseColor("#C8501A")
@@ -128,6 +127,23 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
         pieces.forEachIndexed { i, p -> p.fromX = Float.NaN; p.animStart = now + i * 40L }
         startTicker()
         onPlacementsChanged?.invoke()
+        invalidate()
+    }
+
+    /** Shows only the board, small and not touchable, for the game's card in the chat. */
+    var preview = false
+        set(value) { field = value; requestLayout() }
+
+    /** Points the view at a rebuilt copy of the same game, keeping the tiles being arranged. */
+    fun rebind(game: WordGame) {
+        this.game = game
+        invalidate()
+    }
+
+    /** Shows a game on a preview board. */
+    fun showPreview(game: WordGame?) {
+        this.game = game
+        pieces.clear()
         invalidate()
     }
 
@@ -174,6 +190,7 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
+        if (preview) { setMeasuredDimension(w, w); return }
         val hSpec = MeasureSpec.getSize(heightMeasureSpec)
         val board = w.toFloat()
         val rackH = board / WordGame.RACK * 1.0f + 24 * density
@@ -184,6 +201,12 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         val pad = 4 * density
+        if (preview) {
+            cell = (min(w, h) - 2 * pad) / WordBoard.SIZE
+            boardLeft = (w - cell * WordBoard.SIZE) / 2f; boardTop = pad
+            rackTop = h.toFloat() + 100 * density; rackCell = 0f; rackLeft = 0f
+            return
+        }
         val rackRow = min(w / (WordGame.RACK + 0.6f), 64 * density)
         val boardSize = min(w - 2 * pad, h - rackRow - 28 * density)
         cell = boardSize / WordBoard.SIZE
@@ -203,7 +226,8 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
     private fun rackSlotX(slot: Int) = rackLeft + slot * rackCell
 
     override fun onDraw(canvas: Canvas) {
-        val g = game ?: return
+        val g = game
+        if (g == null) { if (preview) drawEmptyBoard(canvas); return }
         val now = SystemClock.uptimeMillis()
         // Board background
         cellPaint.color = colBoard
@@ -230,6 +254,7 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
                 Bonus.DOUBLE_LETTER -> "L×2"
                 else -> null
             }
+            if (preview) continue
             if (label != null) {
                 labelPaint.color = Color.WHITE
                 canvas.drawText(label, rect.centerX(), rect.centerY() + labelPaint.textSize * 0.36f, labelPaint)
@@ -251,6 +276,7 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
             val glow = highlight.containsKey(i)
             drawTile(canvas, rect, scale, t.letter, t.blank, g.value(t), if (glow) colTilePending else colTile, glow)
         }
+        if (preview) return
         // Rack shelf
         cellPaint.color = colRackShelf
         rect.set(rackLeft - 8 * density, rackTop - 6 * density, rackLeft + rackCell * WordGame.RACK + 8 * density, rackTop + rackCell + 6 * density)
@@ -288,6 +314,24 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
             val letter = if (p.tile.blank) p.blankLetter else p.tile.letter
             drawTile(canvas, rect, 1f, letter, p.tile.blank, g.value(p.tile), if (p.cell >= 0) colTilePending else colTile, p.cell >= 0 || p === dragging)
         }
+    }
+
+    private fun drawEmptyBoard(canvas: Canvas) {
+        val gap = max(1f, cell * 0.06f)
+        for (i in 0 until WordBoard.SIZE * WordBoard.SIZE) {
+            cellRect(i, rect); rect.inset(gap / 2, gap / 2)
+            cellPaint.color = squareColor(WordBoard.bonus(i / WordBoard.SIZE, i % WordBoard.SIZE))
+            canvas.drawRoundRect(rect, cell * 0.16f, cell * 0.16f, cellPaint)
+        }
+    }
+
+    private fun squareColor(b: Bonus) = when (b) {
+        Bonus.TRIPLE_WORD -> colTW
+        Bonus.DOUBLE_WORD -> colDW
+        Bonus.TRIPLE_LETTER -> colTL
+        Bonus.DOUBLE_LETTER -> colDL
+        Bonus.START -> colAccent
+        else -> colEmpty
     }
 
     private fun drawTile(canvas: Canvas, r: RectF, scale: Float, letter: Int, blank: Boolean, value: Int, fill: Int, ring: Boolean) {
@@ -343,6 +387,7 @@ class PugWordsTableView @JvmOverloads constructor(context: Context, attrs: Attri
 
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val g = game ?: return false
+        if (preview) return false
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 val p = pieceAt(e.x, e.y) ?: return false

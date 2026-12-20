@@ -25,6 +25,10 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
+import cx.ring.games.GameStore
+import cx.ring.games.PugGames
+import net.jami.games.GameSession
+import net.jami.games.GameWire
 import net.jami.games.words.PlayCheck
 import net.jami.games.words.Tile
 import net.jami.games.words.WordGame
@@ -39,9 +43,14 @@ class PugWordsActivity : AppCompatActivity() {
     private lateinit var recallButton: MaterialButton
     private lateinit var swapButton: MaterialButton
     private lateinit var passButton: MaterialButton
+    private lateinit var banner: LinearLayout
+    private lateinit var bannerText: TextView
+    private lateinit var bannerYes: MaterialButton
+    private lateinit var bannerNo: MaterialButton
     private var match: PugWordsMatch? = null
     private var closer: AutoCloseable? = null
     private var shownPly = -1
+    private var boundTurn = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,6 +99,29 @@ class PugWordsActivity : AppCompatActivity() {
         }
         root.addView(turnLine)
 
+        banner = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding((16 * dp).toInt(), (8 * dp).toInt(), (16 * dp).toInt(), (8 * dp).toInt())
+            setBackgroundResource(R.drawable.pugwords_chip)
+            visibility = View.GONE
+        }
+        bannerText = TextView(this).apply {
+            gravity = Gravity.CENTER
+            setTextColor(getColor(R.color.text_primary))
+            textSize = 15f
+        }
+        banner.addView(bannerText)
+        val bannerButtons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        bannerNo = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply { isAllCaps = false }
+        bannerYes = MaterialButton(this).apply { isAllCaps = false }
+        bannerButtons.addView(bannerNo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = (8 * dp).toInt() })
+        bannerButtons.addView(bannerYes)
+        banner.addView(bannerButtons)
+        root.addView(banner, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            setMargins((16 * dp).toInt(), 0, (16 * dp).toInt(), (8 * dp).toInt())
+        })
+
         table = PugWordsTableView(this)
         root.addView(table, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
@@ -134,15 +166,64 @@ class PugWordsActivity : AppCompatActivity() {
         table.onPlacementsChanged = { updateStatus() }
         table.onPickBlankLetter = { done -> pickBlank(done) }
 
-        val m = PugWordsMatches.open(this, intent) ?: run { finish(); return }
+        val account = intent.getStringExtra(EXTRA_ACCOUNT)
+        val conv = intent.getStringExtra(EXTRA_CONVERSATION)
+        val gameId = intent.getStringExtra(EXTRA_GAME)
+        if (account == null || conv == null || gameId == null) { finish(); return }
+        val m = PugWordsMatch(this, GameStore.GameRef(account, conv, gameId))
         match = m
-        closer = m.observe { runOnUiThread { refresh() } }
+        closer = m.observe { refresh() }
         refresh()
+        // The first replay reads the word list, so it runs off the main thread.
+        Thread { m.reload(); runOnUiThread { if (!isDestroyed) refresh() } }.start()
     }
 
     override fun onDestroy() {
         closer?.close()
         super.onDestroy()
+    }
+
+    private fun showBanner(m: PugWordsMatch) {
+        val s = m.session
+        when {
+            s == null -> banner.visibility = View.GONE
+            s.waitingForMyAnswer -> {
+                banner.visibility = View.VISIBLE
+                bannerText.text = getString(R.string.pugwords_invite_question, m.opponentName, WordsKind.languageLabel(this, s.inviteArg))
+                bannerYes.text = getString(R.string.pug_game_accept)
+                bannerNo.text = getString(R.string.pug_game_decline)
+                bannerYes.visibility = View.VISIBLE
+                bannerYes.setOnClickListener { PugGames.accept(this, m.ref) }
+                bannerNo.setOnClickListener { PugGames.decline(this, m.ref) }
+            }
+            s.status == GameSession.Status.INVITED && s.inviterIsMe -> {
+                banner.visibility = View.VISIBLE
+                bannerText.text = getString(R.string.pug_game_status_waiting_accept)
+                bannerYes.visibility = View.GONE
+                bannerNo.text = getString(R.string.pug_game_cancel_invite)
+                bannerNo.setOnClickListener { PugGames.cancel(this, m.ref) }
+            }
+            s.isOver -> {
+                banner.visibility = View.VISIBLE
+                bannerText.text = m.endText(this)
+                bannerYes.visibility = View.VISIBLE
+                bannerYes.text = getString(R.string.pugwords_rematch)
+                bannerYes.setOnClickListener { rematch(s) }
+                bannerNo.text = getString(R.string.pugwords_close)
+                bannerNo.setOnClickListener { finish() }
+            }
+            else -> banner.visibility = View.GONE
+        }
+    }
+
+    private fun rematch(s: GameSession) {
+        val m = match ?: return
+        val language = net.jami.games.words.WordsEngine.languageOf(s.inviteArg) ?: return
+        val next = GameStore.GameRef(m.ref.accountId, m.ref.conversationUri, GameWire.newId())
+        PugGames.send(this, next, WordsKind, GameWire.INVITE, 0, net.jami.games.words.WordsEngine.inviteArg(language),
+            getString(R.string.pug_game_msg_invite, getString(R.string.pugwords_name)))
+        WordsKind.open(this, next)
+        finish()
     }
 
     private fun scoreChip(me: Boolean) = TextView(this).apply {
@@ -158,23 +239,29 @@ class PugWordsActivity : AppCompatActivity() {
 
     private fun refresh() {
         val m = match ?: return
+        showBanner(m)
         val g = m.game ?: run {
-            status.text = getString(R.string.pugwords_loading)
+            val s = m.session
+            status.text = if (s == null) getString(R.string.pugwords_loading) else PugGames.statusText(this, s)
+            turnLine.text = s?.let { WordsKind.languageLabel(this, it.inviteArg) } ?: ""
+            scoreMe.text = getString(R.string.pugwords_you)
+            scoreThem.text = m.opponentName
             setButtons(false, null)
             return
         }
-        val newMove = shownPly >= 0 && g.ply > shownPly
-        if (g.ply != shownPly || table.game !== g) {
-            table.bind(g, m.mySeat, m.myTurn, popLastMove = newMove || shownPly < 0)
+        if (g.ply != shownPly || table.game == null || boundTurn != m.myTurn) {
+            // Keep tiles the player is arranging if only the game object was rebuilt.
+            table.bind(g, m.mySeat, m.myTurn, popLastMove = g.ply != shownPly)
             shownPly = g.ply
-        }
+            boundTurn = m.myTurn
+        } else table.rebind(g)
         scoreMe.text = getString(R.string.pugwords_score_line, getString(R.string.pugwords_you), g.scores[m.mySeat])
         scoreThem.text = getString(R.string.pugwords_score_line, m.opponentName, g.scores[1 - m.mySeat])
         val active = m.myTurn
         scoreMe.isActivated = active
-        scoreThem.isActivated = !active && !g.finished
+        scoreThem.isActivated = !active && m.session?.status == GameSession.Status.ACTIVE
         turnLine.text = when {
-            g.finished -> m.endText(this)
+            m.session?.isOver == true -> m.endText(this)
             m.myTurn -> getString(R.string.pugwords_your_turn_bag, g.bagSize)
             else -> getString(R.string.pugwords_their_turn_bag, m.opponentName, g.bagSize)
         }
@@ -193,7 +280,7 @@ class PugWordsActivity : AppCompatActivity() {
         val m = match ?: return
         val g = m.game ?: return
         val placements = table.placements()
-        if (g.finished || !m.myTurn) {
+        if (m.session?.isOver == true || !m.myTurn) {
             setButtons(false, null)
             val last = g.history.lastOrNull()
             status.text = last?.let { describe(it, g) } ?: ""
@@ -289,12 +376,14 @@ class PugWordsActivity : AppCompatActivity() {
 
     private fun showMoreMenu() {
         val m = match ?: return
-        val items = arrayOf(getString(R.string.pugwords_moves), getString(R.string.pugwords_rules), getString(R.string.pugwords_resign))
+        val items = arrayOf(getString(R.string.pugwords_moves), getString(R.string.pugwords_rules), getString(R.string.pugwords_resign), getString(R.string.pugwords_licences))
         MaterialAlertDialogBuilder(this).setItems(items) { _, which ->
             when (which) {
                 0 -> showMoves()
                 1 -> showRules()
-                2 -> if (m.game?.finished == false) MaterialAlertDialogBuilder(this)
+                3 -> MaterialAlertDialogBuilder(this).setTitle(R.string.pugwords_licences)
+                    .setMessage(R.string.pugwords_licences_text).setPositiveButton(android.R.string.ok, null).show()
+                2 -> if (m.session?.status == GameSession.Status.ACTIVE) MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.pugwords_resign_title)
                     .setPositiveButton(R.string.pugwords_resign) { _, _ -> m.resign() }
                     .setNegativeButton(android.R.string.cancel, null).show()

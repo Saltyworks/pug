@@ -103,3 +103,34 @@ class WordGameTest {
         assertFalse(g.tryMove(WordGame.PASS))
     }
 }
+
+class WordsEngineTest {
+    private fun events(vararg e: net.jami.games.GameEvent) = e.toList()
+
+    @Test
+    fun replaysOverChatEvents() {
+        val inv = WordsEngine.inviteArg(WordLanguage.ENGLISH)
+        val acc = WordsEngine.newSeedHalf()
+        val rules = object : net.jami.games.GameRules {
+            override fun engineFor(setup: net.jami.games.GameSetup) = WordsEngine.create(setup) { null }
+        }
+        fun ev(type: String, ply: Int, arg: String, mine: Boolean, t: Long) =
+            net.jami.games.GameEvent(WordsEngine.KIND, "g1", type, ply, arg, "n$t", mine, t, if (mine) "me" else "peer")
+        val base = listOf(ev("inv", 0, inv, true, 1), ev("acc", 0, acc, false, 2))
+        val s0 = net.jami.games.GameSession.replay(base, rules, "me")!!
+        assertEquals(net.jami.games.GameSession.Status.ACTIVE, s0.status)
+        assertTrue(s0.isMyTurn)
+        val g = (s0.engine as WordsEngine).game
+        // Both sides see the same racks.
+        val other = net.jami.games.GameSession.replay(base.map { it.copy(fromMe = !it.fromMe, author = if (it.author == "me") "peer" else "me") }, rules, "peer")!!
+        assertEquals(g.racks[0], (other.engine as WordsEngine).game.racks[0])
+        val s1 = net.jami.games.GameSession.replay(base + ev("mv", 0, WordGame.PASS, true, 3), rules, "me")!!
+        assertEquals(1, s1.ply)
+        assertFalse(s1.isMyTurn)
+        var all = base + ev("mv", 0, WordGame.PASS, true, 3)
+        for (p in 1 until 6) all = all + ev("mv", p, WordGame.PASS, p % 2 == 0, 3L + p)
+        val end = net.jami.games.GameSession.replay(all, rules, "me")!!
+        assertEquals(net.jami.games.GameSession.Status.FINISHED, end.status)
+        assertEquals(WordsEngine.REASON_SCORELESS, end.endReason)
+    }
+}

@@ -66,7 +66,7 @@ interface GameKind : GameRules {
 object PugGames {
     private const val TAG = "PugGames"
 
-    val kinds: List<GameKind> = listOf(ChessKind)
+    val kinds: List<GameKind> = listOf(ChessKind, cx.ring.games.words.WordsKind)
 
     fun kind(id: String?): GameKind? = kinds.firstOrNull { it.id == id }
 

@@ -44,21 +44,17 @@
     <string name="pugwords_rules_text">Слажи речи водоравно или усправно, као у укрштеници. На свакој плочици пише колико вреди. Обојена поља множе поене: L×2 и L×3 слово, W×2 и W×3 целу реч. Важе само у потезу у ком је плочица стављена на њих. Ако у једном потезу искористиш свих 7 плочица, добијаш %1$d поена више. Џокер може бити било које слово и вреди 0.
 
 Плочице можеш да замениш док их је у кесици 7 или више, или да прескочиш потез. Игра се завршава кад неко искористи последњу плочицу, а кесица је празна, или после шест потеза заредом без поена. Плочице које остану на сталку одузимају се власнику.</string>
-    <string name="pugwords_won">Победио/ла си %1$d : %2$d</string>
-    <string name="pugwords_lost">Изгубио/ла си %1$d : %2$d</string>
-    <string name="pugwords_tie">Нерешено, %1$d : %2$d</string>
-    <string name="pugwords_they_resigned">%1$s се предао/ла. Победа!</string>
-    <string name="pugwords_you_resigned">Предао/ла си се.</string>
-    <string name="pugwords_invite_title">Играј Pug Words</string>
     <string name="pugwords_pick_language">Језик речника</string>
-    <string name="pugwords_msg_invite">🔤 Хоћемо ли да играмо Pug Words (%1$s)?</string>
-    <string name="pugwords_msg_accept">🔤 Pug Words: играмо!</string>
-    <string name="pugwords_msg_decline">🔤 Pug Words: не сада</string>
     <string name="pugwords_msg_play">🔤 Pug Words: %1$s за %2$d. Ти си на реду!</string>
     <string name="pugwords_msg_swap">🔤 Pug Words: заменио/ла сам плочице. Ти си на реду!</string>
     <string name="pugwords_msg_pass">🔤 Pug Words: прескочио/ла сам. Ти си на реду!</string>
-    <string name="pugwords_msg_resign">🔤 Pug Words: предајем се</string>
-    <string name="pugwords_msg_end">🔤 Pug Words: крај игре, %1$d : %2$d</string>
     <string name="pugwords_licences">Речници</string>
     <string name="pugwords_your_turn_notif">Твој ред у игри Pug Words</string>
+    <string name="pugwords_reason_out">све плочице искоришћене</string>
+    <string name="pugwords_reason_scoreless">шест потеза без поена</string>
+    <string name="pugwords_invite_question">%1$s те зове на Pug Words. %2$s.</string>
+    <string name="pugwords_word_list">Речник: %1$s</string>
+    <string name="pugwords_invite_send">Позови</string>
+    <string name="pugwords_rematch">Играј поново</string>
+    <string name="pugwords_close">Затвори</string>
 </resources>

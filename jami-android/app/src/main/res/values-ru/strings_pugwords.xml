@@ -46,21 +46,17 @@
 Фишки можно обменять, пока в мешке их 7 или больше, или пропустить ход. Игра заканчивается, когда кто-то выкладывает последнюю фишку при пустом мешке, или после шести ходов подряд без очков. Оставшиеся фишки вычитаются у владельца.
 
 Буква Ё считается как Е.</string>
-    <string name="pugwords_won">Вы выиграли %1$d : %2$d</string>
-    <string name="pugwords_lost">Вы проиграли %1$d : %2$d</string>
-    <string name="pugwords_tie">Ничья, %1$d : %2$d</string>
-    <string name="pugwords_they_resigned">%1$s сдаётся. Вы победили!</string>
-    <string name="pugwords_you_resigned">Вы сдались.</string>
-    <string name="pugwords_invite_title">Сыграть в Pug Words</string>
     <string name="pugwords_pick_language">Язык словаря</string>
-    <string name="pugwords_msg_invite">🔤 Сыграем в Pug Words (%1$s)?</string>
-    <string name="pugwords_msg_accept">🔤 Pug Words: играем!</string>
-    <string name="pugwords_msg_decline">🔤 Pug Words: не сейчас</string>
     <string name="pugwords_msg_play">🔤 Pug Words: %1$s, %2$d очков. Ваш ход!</string>
     <string name="pugwords_msg_swap">🔤 Pug Words: обменял(а) фишки. Ваш ход!</string>
     <string name="pugwords_msg_pass">🔤 Pug Words: пропускаю ход. Ваш ход!</string>
-    <string name="pugwords_msg_resign">🔤 Pug Words: сдаюсь</string>
-    <string name="pugwords_msg_end">🔤 Pug Words: игра окончена, %1$d : %2$d</string>
     <string name="pugwords_licences">Словари</string>
     <string name="pugwords_your_turn_notif">Ваш ход в Pug Words</string>
+    <string name="pugwords_reason_out">все фишки выложены</string>
+    <string name="pugwords_reason_scoreless">шесть ходов без очков</string>
+    <string name="pugwords_invite_question">%1$s зовёт сыграть в Pug Words. %2$s.</string>
+    <string name="pugwords_word_list">Словарь: %1$s</string>
+    <string name="pugwords_invite_send">Пригласить</string>
+    <string name="pugwords_rematch">Сыграть ещё</string>
+    <string name="pugwords_close">Закрыть</string>
 </resources>

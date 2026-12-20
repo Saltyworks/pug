@@ -46,21 +46,17 @@
 Pločice možeš zamijeniti dok je u kesi 7 ili više njih, ili preskočiti potez. Igra završava kad neko iskoristi zadnju pločicu, a kesa je prazna, ili nakon šest poteza zaredom bez bodova. Pločice koje ostanu na stalku oduzimaju se vlasniku.
 
 LJ, NJ i DŽ slažu se od dvije pločice.</string>
-    <string name="pugwords_won">Pobijedio/la si %1$d : %2$d</string>
-    <string name="pugwords_lost">Izgubio/la si %1$d : %2$d</string>
-    <string name="pugwords_tie">Neriješeno, %1$d : %2$d</string>
-    <string name="pugwords_they_resigned">%1$s se predao/la. Pobjeda!</string>
-    <string name="pugwords_you_resigned">Predao/la si se.</string>
-    <string name="pugwords_invite_title">Igraj Pug Words</string>
     <string name="pugwords_pick_language">Jezik rječnika</string>
-    <string name="pugwords_msg_invite">🔤 Hoćemo li igrati Pug Words (%1$s)?</string>
-    <string name="pugwords_msg_accept">🔤 Pug Words: igramo!</string>
-    <string name="pugwords_msg_decline">🔤 Pug Words: ne sada</string>
     <string name="pugwords_msg_play">🔤 Pug Words: %1$s za %2$d. Ti si na redu!</string>
     <string name="pugwords_msg_swap">🔤 Pug Words: zamijenio/la sam pločice. Ti si na redu!</string>
     <string name="pugwords_msg_pass">🔤 Pug Words: preskočio/la sam. Ti si na redu!</string>
-    <string name="pugwords_msg_resign">🔤 Pug Words: predajem se</string>
-    <string name="pugwords_msg_end">🔤 Pug Words: kraj igre, %1$d : %2$d</string>
     <string name="pugwords_licences">Rječnici</string>
     <string name="pugwords_your_turn_notif">Tvoj red u igri Pug Words</string>
+    <string name="pugwords_reason_out">sve pločice iskorištene</string>
+    <string name="pugwords_reason_scoreless">šest poteza bez bodova</string>
+    <string name="pugwords_invite_question">%1$s te zove na Pug Words. %2$s.</string>
+    <string name="pugwords_word_list">Rječnik: %1$s</string>
+    <string name="pugwords_invite_send">Pozovi</string>
+    <string name="pugwords_rematch">Igraj ponovo</string>
+    <string name="pugwords_close">Zatvori</string>
 </resources>

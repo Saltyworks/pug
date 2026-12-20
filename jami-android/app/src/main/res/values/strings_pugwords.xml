@@ -45,21 +45,10 @@
     <string name="pugwords_rules_text">Make words across or down, like a crossword. Each tile shows its points. Coloured squares multiply them: L×2 and L×3 the letter, W×2 and W×3 the whole word. They count only on the turn a tile is put on them. Using all 7 tiles in one turn gives %1$d extra points. Blanks can be any letter and are worth 0.
 
 You can swap tiles while 7 or more are left in the bag, or pass. The game ends when someone uses their last tile and the bag is empty, or after six turns in a row without points. Tiles left on a rack count against their owner.</string>
-    <string name="pugwords_won">You won %1$d : %2$d</string>
-    <string name="pugwords_lost">You lost %1$d : %2$d</string>
-    <string name="pugwords_tie">A tie, %1$d : %2$d</string>
-    <string name="pugwords_they_resigned">%1$s gave up. You win!</string>
-    <string name="pugwords_you_resigned">You gave up.</string>
-    <string name="pugwords_invite_title">Play Pug Words</string>
     <string name="pugwords_pick_language">Word list language</string>
-    <string name="pugwords_msg_invite">🔤 Let\'s play Pug Words (%1$s)!</string>
-    <string name="pugwords_msg_accept">🔤 Pug Words: game on!</string>
-    <string name="pugwords_msg_decline">🔤 Pug Words: not now</string>
     <string name="pugwords_msg_play">🔤 Pug Words: played %1$s for %2$d. Your turn!</string>
     <string name="pugwords_msg_swap">🔤 Pug Words: swapped tiles. Your turn!</string>
     <string name="pugwords_msg_pass">🔤 Pug Words: passed. Your turn!</string>
-    <string name="pugwords_msg_resign">🔤 Pug Words: I give up</string>
-    <string name="pugwords_msg_end">🔤 Pug Words: game over, %1$d : %2$d</string>
     <string name="pugwords_licences">Word lists</string>
     <string name="pugwords_licences_text">Pug Words uses these free word lists, made from spell-checking dictionaries:
 
@@ -77,4 +66,12 @@ Macedonian: hunspell-mk, © 2016 Dimitrij Mijoski. GPL 3.
 
 Full licence texts are in the app\'s source code, under licenses/pugwords.</string>
     <string name="pugwords_your_turn_notif">Your turn in Pug Words</string>
+    <string name="pugwords_detail_score" translatable="false">%1$d : %2$d</string>
+    <string name="pugwords_reason_out">all tiles used</string>
+    <string name="pugwords_reason_scoreless">six turns without points</string>
+    <string name="pugwords_invite_question">%1$s wants to play Pug Words. %2$s.</string>
+    <string name="pugwords_word_list">Word list: %1$s</string>
+    <string name="pugwords_invite_send">Invite</string>
+    <string name="pugwords_rematch">Play again</string>
+    <string name="pugwords_close">Close</string>
 </resources>
