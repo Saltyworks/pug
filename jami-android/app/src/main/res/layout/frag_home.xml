@@ -179,20 +179,30 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     </com.google.android.material.search.SearchView>
 
-    <!-- Round "+" button centred at the bottom to start a new conversation -->
+    <!-- "+" button above the tab bar to start a new conversation -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/new_swarm_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="24dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="100dp"
         android:backgroundTint="@color/fab_background_color"
         android:contentDescription="@string/start_conversation"
         app:fabSize="normal"
-        app:fabCustomSize="64dp"
-        app:maxImageSize="32dp"
+        app:fabCustomSize="60dp"
+        app:maxImageSize="30dp"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
         app:srcCompat="@drawable/baseline_add_24"
         app:materialThemeOverlay="@style/ThemeOverlay.Material3Expressive.FloatingActionButton.Primary" />
+
+    <!-- Tab bar along the bottom of the home screen -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        style="@style/Widget.Pug.BottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:menu="@menu/home_bottom_nav" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
