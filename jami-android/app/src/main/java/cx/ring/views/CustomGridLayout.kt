@@ -19,38 +19,72 @@ package cx.ring.views
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
-import android.widget.GridLayout
-import androidx.core.view.isVisible
+import android.view.ViewGroup
+import kotlin.math.max
+import kotlin.math.min
 
+/**
+ * Lays the call buttons out in rows of equal-width cells, at most [columnCount] per row,
+ * skipping hidden buttons. Every cell always fits the screen width, whatever appears
+ * or disappears during the call.
+ */
 class CustomGridLayout(context: Context?, attrs: AttributeSet?, defStyle: Int) :
-    GridLayout(context, attrs, defStyle) {
-
-    private val views = ArrayList<View>()
+    ViewGroup(context, attrs, defStyle) {
 
     constructor(context: Context?, attrs: AttributeSet?) : this(context, attrs, 0)
     constructor(context: Context?) : this(context, null)
 
-    private fun arrangeElements() {
-        if (views.isEmpty()) {
-            for (i in 0 until childCount) {
-                views.add(getChildAt(i))
+    var columnCount: Int = attrs?.getAttributeIntValue("http://schemas.android.com/apk/res/android", "columnCount", 5)
+        ?.takeIf { it > 0 } ?: 5
+        set(value) { field = max(1, value); requestLayout() }
+
+    private fun visibleChildren(): List<View> =
+        (0 until childCount).map { getChildAt(it) }.filter { it.visibility != View.GONE }
+
+    private fun columns(count: Int) = max(1, min(columnCount, count))
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = MeasureSpec.getSize(widthMeasureSpec)
+        val children = visibleChildren()
+        val cols = columns(children.size)
+        val inner = max(0, width - paddingLeft - paddingRight)
+        val cell = inner / cols
+        var height = paddingTop + paddingBottom
+        children.chunked(cols).forEach { row ->
+            var rowHeight = 0
+            for (child in row) {
+                child.measure(
+                    MeasureSpec.makeMeasureSpec(cell, MeasureSpec.EXACTLY),
+                    MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+                rowHeight = max(rowHeight, child.measuredHeight)
             }
+            height += rowHeight
         }
-        removeAllViews()
-        // Re-place every visible button from scratch, so a button that appears or
-        // disappears mid-call can't leave stale cells that push the row off screen.
-        for (v in views) {
-            if (!v.isVisible) continue
-            val lp = (v.layoutParams as? LayoutParams) ?: LayoutParams()
-            lp.rowSpec = spec(UNDEFINED, 1f)
-            lp.columnSpec = spec(UNDEFINED, 1f)
-            v.layoutParams = lp
-            addView(v)
+        setMeasuredDimension(width, resolveSize(height, heightMeasureSpec))
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        val children = visibleChildren()
+        val cols = columns(children.size)
+        val inner = max(0, right - left - paddingLeft - paddingRight)
+        val cell = inner / cols
+        var y = paddingTop
+        children.chunked(cols).forEach { row ->
+            // Centre a short last row.
+            var x = paddingLeft + (inner - cell * row.size) / 2
+            var rowHeight = 0
+            for (child in row) {
+                child.layout(x, y, x + cell, y + child.measuredHeight)
+                x += cell
+                rowHeight = max(rowHeight, child.measuredHeight)
+            }
+            y += rowHeight
         }
     }
 
-     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-        arrangeElements()
-        super.onLayout(changed, left, top, right, bottom)
-    }
+    override fun generateLayoutParams(attrs: AttributeSet?): LayoutParams = MarginLayoutParams(context, attrs)
+    override fun generateDefaultLayoutParams(): LayoutParams =
+        MarginLayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+    override fun generateLayoutParams(p: LayoutParams?): LayoutParams = MarginLayoutParams(p)
+    override fun checkLayoutParams(p: LayoutParams?) = p is MarginLayoutParams
 }

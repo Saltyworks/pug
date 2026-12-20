@@ -65,7 +65,18 @@ object PugSounds {
         SILENT -> null
         SYSTEM -> RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         else -> {
-            val res = context.resources.getIdentifier("pug_msg_$id", "raw", context.packageName)
+            // Direct references, so the release build keeps every sound file.
+            val res = when (id) {
+                "pop" -> R.raw.pug_msg_pop
+                "ding" -> R.raw.pug_msg_ding
+                "chirp" -> R.raw.pug_msg_chirp
+                "bubble" -> R.raw.pug_msg_bubble
+                "twinkle" -> R.raw.pug_msg_twinkle
+                "knock" -> R.raw.pug_msg_knock
+                "blip" -> R.raw.pug_msg_blip
+                "chime" -> R.raw.pug_msg_chime
+                else -> 0
+            }
             if (res == 0) RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             else Uri.parse("android.resource://${context.packageName}/$res")
         }

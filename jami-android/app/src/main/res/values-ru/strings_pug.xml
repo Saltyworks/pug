@@ -210,4 +210,8 @@
     <string name="pug_transfer_paused">Пауза. Нажмите на файл ещё раз, чтобы продолжить.</string>
     <string name="pug_update_channel">Обновления приложения</string>
     <string name="pug_update_tap">Нажмите, чтобы обновить Pug</string>
+    <string name="pug_call_bar_title">Показывать панель звонка</string>
+    <string name="pug_call_bar_message">Когда вы выходите из Pug во время звонка, вверху экрана показывается небольшая панель звонка. Нажмите на неё, чтобы вернуться. Разрешите Pug показ поверх других приложений, чтобы включить её.</string>
+    <string name="pug_call_bar_allow">Разрешить</string>
+    <string name="pug_call_bar_text">Звонок Pug · нажмите, чтобы вернуться</string>
 </resources>

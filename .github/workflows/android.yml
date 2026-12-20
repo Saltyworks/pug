@@ -104,6 +104,18 @@ jobs:
           restore-keys: |
             contrib-${{ env.TARGET_ABI }}-${{ env.NDK_VERSION }}-
 
+      - name: Fetch GNU tarballs from a steady mirror
+        run: |
+          # ftpmirror.gnu.org sometimes redirects to a dead mirror; fetch what's missing from kernel.org first.
+          mkdir -p daemon/contrib/tarballs
+          f=daemon/contrib/tarballs/libiconv-1.18.tar.gz
+          if [ ! -s "$f" ]; then
+            for url in https://mirrors.kernel.org/gnu/libiconv/libiconv-1.18.tar.gz https://ftp.gnu.org/gnu/libiconv/libiconv-1.18.tar.gz; do
+              curl -fsSL --retry 4 --retry-delay 5 -o "$f" "$url" && break
+            done
+          fi
+          ls -la daemon/contrib/tarballs | head -5
+
       - name: Cache Gradle
         uses: actions/cache@v4
         with:

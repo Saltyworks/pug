@@ -1170,6 +1170,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     </plurals>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
+    <string name="pug_call_bar_title">Show the call bar</string>
+    <string name="pug_call_bar_message">When you leave Pug during a call, a small bar at the top of the screen shows the call. Tap it to go back. Allow Pug to display over other apps to turn it on.</string>
+    <string name="pug_call_bar_allow">Allow</string>
+    <string name="pug_call_bar_text">Pug call · tap to return</string>
     <string name="pug_update_channel">App updates</string>
     <string name="pug_update_tap">Tap to update Pug</string>
     <string name="pug_update_checking">Checking for updates…</string>

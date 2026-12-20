@@ -80,13 +80,15 @@ class CallActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        cx.ring.utils.PugCallBar.hide(this)
         intent?.let { handleNewIntent(it) }
     }
 
     override fun onBackPressed() {
         val presenter = callFragment?.presenter
-        if (presenter?.mOnGoingCall == true && presenter.isVideoActive()) {
-            presenter.requestPipMode()
+        if (presenter?.mOnGoingCall == true) {
+            // Leave the call running; the call bar at the top brings it back.
+            moveTaskToBack(true)
         } else {
             super.onBackPressed()
         }
@@ -98,8 +100,15 @@ class CallActivity : AppCompatActivity() {
         volumeControlStream = AudioManager.STREAM_VOICE_CALL
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        cx.ring.utils.PugCallBar.hide(this)
+        cx.ring.utils.PugCallBar.reset()
+    }
+
     override fun onStop() {
         super.onStop()
+        if (!isFinishing && callFragment?.presenter?.mOnGoingCall == true) cx.ring.utils.PugCallBar.show(this)
         handler?.removeCallbacks(onNoInteraction)
     }
 
@@ -155,7 +164,7 @@ class CallActivity : AppCompatActivity() {
     }
 
     public override fun onUserLeaveHint() {
-        callFragment?.onUserLeave()
+        // No floating window: Pug shows the call bar at the top instead (see onStop).
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

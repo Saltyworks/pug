@@ -203,4 +203,8 @@
     <string name="pug_transfer_paused">Pauzirano. Dodirni datoteku ponovno za nastavak.</string>
     <string name="pug_update_channel">Ažuriranja aplikacije</string>
     <string name="pug_update_tap">Dodirnite za ažuriranje Puga</string>
+    <string name="pug_call_bar_title">Prikaži traku poziva</string>
+    <string name="pug_call_bar_message">Kad tijekom poziva napustite Pug, mala traka na vrhu zaslona prikazuje poziv. Dodirnite je za povratak. Dopustite Pugu prikaz preko drugih aplikacija da biste je uključili.</string>
+    <string name="pug_call_bar_allow">Dopusti</string>
+    <string name="pug_call_bar_text">Pug poziv · dodirnite za povratak</string>
 </resources>
