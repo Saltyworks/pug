@@ -109,4 +109,33 @@
     <string name="pug_tab_contacts">Kontakti</string>
     <string name="pug_tab_account">Račun</string>
     <string name="pug_tab_settings">Postavke</string>
+    <string name="pug_disappear_title">Nestajuće poruke</string>
+    <string name="pug_disappear_off">Isključeno</string>
+    <string name="pug_disappear_set">⏱ Uključene su nestajuće poruke. Nove poruke nestaju nakon: %1$s.</string>
+    <string name="pug_disappear_turned_off">⏱ Isključene su nestajuće poruke.</string>
+    <plurals name="pug_disappear_seconds">
+        <item quantity="one">%d sekunda</item>
+        <item quantity="few">%d sekunde</item>
+        <item quantity="other">%d sekundi</item>
+    </plurals>
+    <plurals name="pug_disappear_minutes">
+        <item quantity="one">%d minuta</item>
+        <item quantity="few">%d minute</item>
+        <item quantity="other">%d minuta</item>
+    </plurals>
+    <plurals name="pug_disappear_hours">
+        <item quantity="one">%d sat</item>
+        <item quantity="few">%d sata</item>
+        <item quantity="other">%d sati</item>
+    </plurals>
+    <plurals name="pug_disappear_days">
+        <item quantity="one">%d dan</item>
+        <item quantity="few">%d dana</item>
+        <item quantity="other">%d dana</item>
+    </plurals>
+    <plurals name="pug_disappear_weeks">
+        <item quantity="one">%d tjedan</item>
+        <item quantity="few">%d tjedna</item>
+        <item quantity="other">%d tjedana</item>
+    </plurals>
 </resources>

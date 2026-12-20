@@ -111,4 +111,38 @@
     <string name="pug_tab_contacts">Контакты</string>
     <string name="pug_tab_account">Аккаунт</string>
     <string name="pug_tab_settings">Настройки</string>
+    <string name="pug_disappear_title">Исчезающие сообщения</string>
+    <string name="pug_disappear_off">Выкл.</string>
+    <string name="pug_disappear_set">⏱ Включены исчезающие сообщения. Новые сообщения исчезнут через: %1$s.</string>
+    <string name="pug_disappear_turned_off">⏱ Исчезающие сообщения выключены.</string>
+    <plurals name="pug_disappear_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунды</item>
+        <item quantity="many">%d секунд</item>
+        <item quantity="other">%d секунды</item>
+    </plurals>
+    <plurals name="pug_disappear_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минуты</item>
+    </plurals>
+    <plurals name="pug_disappear_hours">
+        <item quantity="one">%d час</item>
+        <item quantity="few">%d часа</item>
+        <item quantity="many">%d часов</item>
+        <item quantity="other">%d часа</item>
+    </plurals>
+    <plurals name="pug_disappear_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="pug_disappear_weeks">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
 </resources>

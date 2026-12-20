@@ -1025,6 +1025,30 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_sound_chime">Chime</string>
     <string name="pug_ringtone_title">Ringtone</string>
     <string name="pug_ringtone_summary">Pick the sound for incoming calls</string>
+    <string name="pug_disappear_title">Disappearing messages</string>
+    <string name="pug_disappear_off">Off</string>
+    <string name="pug_disappear_set">⏱ Turned on disappearing messages. New messages disappear after %1$s.</string>
+    <string name="pug_disappear_turned_off">⏱ Turned off disappearing messages.</string>
+    <plurals name="pug_disappear_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="pug_disappear_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="pug_disappear_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="pug_disappear_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="pug_disappear_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
     <string name="pug_lock_title">App lock</string>
     <string name="pug_lock_off">Off. Lock Pug with a PIN, password or pattern.</string>
     <string name="pug_lock_on">On, with a %1$s</string>

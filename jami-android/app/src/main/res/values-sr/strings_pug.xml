@@ -109,4 +109,33 @@
     <string name="pug_tab_contacts">Контакти</string>
     <string name="pug_tab_account">Налог</string>
     <string name="pug_tab_settings">Подешавања</string>
+    <string name="pug_disappear_title">Нестајуће поруке</string>
+    <string name="pug_disappear_off">Искључено</string>
+    <string name="pug_disappear_set">⏱ Укључене су нестајуће поруке. Нове поруке нестају после: %1$s.</string>
+    <string name="pug_disappear_turned_off">⏱ Искључене су нестајуће поруке.</string>
+    <plurals name="pug_disappear_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунде</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <plurals name="pug_disappear_minutes">
+        <item quantity="one">%d минут</item>
+        <item quantity="few">%d минута</item>
+        <item quantity="other">%d минута</item>
+    </plurals>
+    <plurals name="pug_disappear_hours">
+        <item quantity="one">%d сат</item>
+        <item quantity="few">%d сата</item>
+        <item quantity="other">%d сати</item>
+    </plurals>
+    <plurals name="pug_disappear_days">
+        <item quantity="one">%d дан</item>
+        <item quantity="few">%d дана</item>
+        <item quantity="other">%d дана</item>
+    </plurals>
+    <plurals name="pug_disappear_weeks">
+        <item quantity="one">%d недеља</item>
+        <item quantity="few">%d недеље</item>
+        <item quantity="other">%d недеља</item>
+    </plurals>
 </resources>

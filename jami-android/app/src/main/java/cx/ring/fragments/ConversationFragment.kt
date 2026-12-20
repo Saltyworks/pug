@@ -1460,13 +1460,21 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             }
         }
         screenCaptureWatcher?.start()
+        pugExpiryTicker?.dispose()
+        pugExpiryTicker = io.reactivex.rxjava3.core.Observable.interval(5, 5, java.util.concurrent.TimeUnit.SECONDS,
+            io.reactivex.rxjava3.android.schedulers.AndroidSchedulers.mainThread())
+            .subscribe { mAdapter?.pugRefreshExpired() }
     }
+
+    private var pugExpiryTicker: io.reactivex.rxjava3.disposables.Disposable? = null
 
     private var screenCaptureWatcher: cx.ring.utils.PugScreenCaptureWatcher? = null
 
     override fun onStop() {
         super.onStop()
         screenCaptureWatcher?.stop()
+        pugExpiryTicker?.dispose()
+        pugExpiryTicker = null
         accountPreferences?.unregisterOnSharedPreferenceChangeListener(threadPreferenceListener)
         mAdapter?.setTypingAnimationsActive(false)
         threadAdapter?.setTypingAnimationsActive(false)
@@ -1517,6 +1525,8 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_conversation_details -> presenter.openContact()
                 R.id.conv_action_peer_services -> showPeerServicesBottomSheet()
                 R.id.conv_voice_changer -> cx.ring.utils.PugVoiceChanger.showPicker(requireContext())
+                R.id.conv_disappearing -> cx.ring.utils.PugDisappearing.showPicker(requireContext(),
+                    mAdapter?.pugTimer()?.seconds ?: 0L) { text -> presenter.sendTextMessage(text) }
                 R.id.conv_message_sound -> ConversationPath.fromBundle(arguments)?.let {
                     cx.ring.utils.PugSounds.showChatPicker(requireContext(), it.toKey())
                 }

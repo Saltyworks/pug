@@ -34,6 +34,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/conv_disappearing"
+        android:icon="@drawable/baseline_timer_24"
+        android:title="@string/pug_disappear_title"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/conv_message_sound"
         android:icon="@drawable/baseline_notifications_active_24"
         android:title="@string/pug_sound_title"

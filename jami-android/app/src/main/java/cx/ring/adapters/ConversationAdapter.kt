@@ -114,6 +114,28 @@ class ConversationAdapter(
     private val isThreadProjection: Boolean = false
 ) : RecyclerView.Adapter<ConversationViewHolder>() {
     private var mInteractions: MutableList<Interaction> = ArrayList<Interaction>()
+    private val pugDeleteRequested = HashSet<String>()
+    private var pugTimerCache: Pair<Int, cx.ring.utils.PugDisappearing.Timer?>? = null
+
+    /** The chat's disappearing-message timer, from its latest timer message. */
+    fun pugTimer(): cx.ring.utils.PugDisappearing.Timer? {
+        val key = mInteractions.size xor (mInteractions.lastOrNull()?.timestamp?.hashCode() ?: 0)
+        pugTimerCache?.let { if (it.first == key) return it.second }
+        return cx.ring.utils.PugDisappearing.timerOf(mInteractions).also { pugTimerCache = key to it }
+    }
+
+    /** Redraws messages whose timer has just run out. */
+    fun pugRefreshExpired() {
+        val timer = pugTimer() ?: return
+        val now = System.currentTimeMillis()
+        mInteractions.forEachIndexed { index, i ->
+            if (cx.ring.utils.PugDisappearing.isExpired(timer, i, now) && (i.messageId == null || i.messageId !in pugShownExpired)) {
+                i.messageId?.let { pugShownExpired.add(it) }
+                notifyItemChanged(index)
+            }
+        }
+    }
+    private val pugShownExpired = HashSet<String>()
     private val messageMotion = ConversationMessageMotion(this)
     private val res = conversationFragment.resources
     private val mPictureMaxSize =
@@ -722,6 +744,18 @@ class ConversationAdapter(
 
         val interaction = mInteractions[position]
         conversationViewHolder.compositeDisposable.clear()
+        // Disappearing messages: expired ones take no space, and the sender's Pug deletes them for everyone.
+        val pugExpired = cx.ring.utils.PugDisappearing.isExpired(pugTimer(), interaction)
+        conversationViewHolder.itemView.isVisible = !pugExpired
+        conversationViewHolder.itemView.layoutParams?.let { lp ->
+            val h = if (pugExpired) 0 else android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            if (lp.height != h) { lp.height = h; conversationViewHolder.itemView.layoutParams = lp }
+        }
+        if (pugExpired) {
+            if (!interaction.isIncoming && interaction.messageId != null && pugDeleteRequested.add(interaction.messageId!!))
+                presenter.deleteConversationItem(interaction)
+            return
+        }
         if (conversationViewHolder.threadFooter != null)
             conversationViewHolder.reactionChip?.isVisible = false
 

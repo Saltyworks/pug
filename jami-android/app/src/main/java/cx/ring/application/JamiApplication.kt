@@ -269,6 +269,7 @@ abstract class JamiApplication : Application() {
         cx.ring.applock.PugAppLock.install(this)
         cx.ring.utils.PugPhotoScrubber.install(this)
         cx.ring.utils.PugPrivacy.install(this)
+        cx.ring.utils.PugDisappearing.install(mAccountService, mConversationFacade)
         cx.ring.utils.PugAutoWipe.install(this)
         if (!JamiBackupAgent.isActive && ::mPreferencesService.isInitialized) {
             mPreferencesService.loadDarkMode()

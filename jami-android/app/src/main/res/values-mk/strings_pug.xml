@@ -107,4 +107,28 @@
     <string name="pug_tab_contacts">Контакти</string>
     <string name="pug_tab_account">Сметка</string>
     <string name="pug_tab_settings">Поставки</string>
+    <string name="pug_disappear_title">Исчезнувачки пораки</string>
+    <string name="pug_disappear_off">Исклучено</string>
+    <string name="pug_disappear_set">⏱ Вклучени се исчезнувачки пораки. Новите пораки исчезнуваат по: %1$s.</string>
+    <string name="pug_disappear_turned_off">⏱ Исклучени се исчезнувачки пораки.</string>
+    <plurals name="pug_disappear_seconds">
+        <item quantity="one">%d секунда</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <plurals name="pug_disappear_minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="other">%d минути</item>
+    </plurals>
+    <plurals name="pug_disappear_hours">
+        <item quantity="one">%d час</item>
+        <item quantity="other">%d часа</item>
+    </plurals>
+    <plurals name="pug_disappear_days">
+        <item quantity="one">%d ден</item>
+        <item quantity="other">%d дена</item>
+    </plurals>
+    <plurals name="pug_disappear_weeks">
+        <item quantity="one">%d недела</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
 </resources>
