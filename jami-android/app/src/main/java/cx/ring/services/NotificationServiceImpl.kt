@@ -790,6 +790,18 @@ class NotificationServiceImpl(
                 .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
                 .setShowsUserInterface(false)
                 .build())
+        if (cx.ring.utils.PugPrivacy.hideNotificationText(mContext)) {
+            // Private notifications: no name, picture or message text.
+            messageNotificationBuilder
+                .setContentTitle(mContext.getString(R.string.app_name))
+                .setContentText(mContext.getString(R.string.pug_notification_private_text))
+                .setStyle(null)
+                .setLargeIcon(null as android.graphics.Bitmap?)
+                .setBubbleMetadata(null)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .setShortcutId(null)
+                .setLocusId(null)
+        }
         CarNotificationManager.from(mContext).notify(notificationId, messageNotificationBuilder)
         mNotificationBuilders.put(notificationId, messageNotificationBuilder)
     }

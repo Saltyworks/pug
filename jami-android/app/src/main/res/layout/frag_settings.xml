@@ -237,6 +237,208 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/settings_private_notif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_private_notif_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_notifications_off_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_private_notif_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_private_notifications_title"
+                    android:layout_toEndOf="@id/settings_private_notif_image" />
+
+                <TextView
+                    android:id="@+id/settings_private_notif_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_private_notifications_on"
+                    android:layout_toEndOf="@id/settings_private_notif_image"
+                    android:layout_below="@id/settings_private_notif_title" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/settings_private_keyboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_private_keyboard_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_keyboard_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_private_keyboard_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_private_keyboard_title"
+                    android:layout_toEndOf="@id/settings_private_keyboard_image" />
+
+                <TextView
+                    android:id="@+id/settings_private_keyboard_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_private_keyboard_on"
+                    android:layout_toEndOf="@id/settings_private_keyboard_image"
+                    android:layout_below="@id/settings_private_keyboard_title" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/settings_show_online"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_show_online_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_visibility_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_show_online_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_online_title"
+                    android:layout_toEndOf="@id/settings_show_online_image" />
+
+                <TextView
+                    android:id="@+id/settings_show_online_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_online_on"
+                    android:layout_toEndOf="@id/settings_show_online_image"
+                    android:layout_below="@id/settings_show_online_title" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/settings_auto_wipe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_auto_wipe_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_delete_24"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_auto_wipe_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_wipe_title"
+                    android:layout_toEndOf="@id/settings_auto_wipe_image" />
+
+                <TextView
+                    android:id="@+id/settings_auto_wipe_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_wipe_never"
+                    android:layout_toEndOf="@id/settings_auto_wipe_image"
+                    android:layout_below="@id/settings_auto_wipe_title" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="@dimen/padding_large">
+
+                <ImageView
+                    android:id="@+id/system_typing_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@string/pref_typing_summary"
+                    android:src="@drawable/baseline_keyboard_24" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@+id/settings_typing"
+                    android:layout_toEndOf="@+id/system_typing_image"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/ListPrimary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:lines="1"
+                        android:text="@string/pref_typing_title" />
+
+                    <TextView
+                        style="@style/ListSecondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pref_typing_summary" />
+
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settings_typing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="16dp"
+                    android:checked="true" />
+
+            </RelativeLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -419,55 +621,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 android:divider="@drawable/layout_divider"
                 style="@style/CustomRelativeLayout">
 
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="@dimen/padding_large">
-
-                    <ImageView
-                        android:id="@+id/system_typing_image"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="16dp"
-                        android:contentDescription="@string/pref_typing_summary"
-                        android:src="@drawable/baseline_keyboard_24" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@+id/settings_typing"
-                        android:layout_toEndOf="@+id/system_typing_image"
-                        android:orientation="vertical">
-
-                        <TextView
-                            style="@style/ListPrimary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="end"
-                            android:lines="1"
-                            android:text="@string/pref_typing_title" />
-
-                        <TextView
-                            style="@style/ListSecondary"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_typing_summary" />
-
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/settings_typing"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="16dp"
-                        android:checked="true" />
-
-                </RelativeLayout>
 
                 <RelativeLayout
                     android:layout_width="match_parent"

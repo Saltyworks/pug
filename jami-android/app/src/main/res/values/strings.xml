@@ -1041,6 +1041,28 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="pug_blur_on">On. Faces are pixelated, and location and camera details are removed.</string>
     <string name="pug_blocked_title">Blocked contacts</string>
     <string name="pug_blocked_summary">See and unblock the people you blocked</string>
+    <!-- Pug privacy settings -->
+    <string name="pug_notification_private_text">New message</string>
+    <string name="pug_private_notifications_title">Private notifications</string>
+    <string name="pug_private_notifications_on">On. Notifications only say “New message”.</string>
+    <string name="pug_private_notifications_off">Off. Notifications show who wrote and what.</string>
+    <string name="pug_private_keyboard_title">Private keyboard</string>
+    <string name="pug_private_keyboard_on">On. Your keyboard is asked not to learn what you type in Pug.</string>
+    <string name="pug_private_keyboard_off">Off</string>
+    <string name="pug_online_title">Show when I’m online</string>
+    <string name="pug_online_on">On. Contacts see when you’re online, and you see theirs.</string>
+    <string name="pug_online_off">Off. Nobody sees when you’re online, and you don’t see theirs.</string>
+    <string name="pug_wipe_title">Auto-wipe</string>
+    <string name="pug_wipe_off">Off. Erase this phone’s accounts and chats if Pug isn’t opened for a while.</string>
+    <string name="pug_wipe_never">Off</string>
+    <plurals name="pug_wipe_on">
+        <item quantity="one">On. Erases accounts and chats if Pug isn’t opened for %d day.</item>
+        <item quantity="other">On. Erases accounts and chats if Pug isn’t opened for %d days.</item>
+    </plurals>
+    <plurals name="pug_wipe_after">
+        <item quantity="one">After %d day</item>
+        <item quantity="other">After %d days</item>
+    </plurals>
     <!-- Pug updater -->
     <string name="pug_update_check">Check for updates</string>
     <string name="pug_update_checking">Checking for updates…</string>

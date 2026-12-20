@@ -499,6 +499,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:exported="false"
             android:theme="@style/LeanbackPreferences" />
 
+        <receiver
+            android:name=".utils.PugAutoWipe$Receiver"
+            android:exported="false" />
+
         <activity
             android:name=".applock.PugLockActivity"
             android:exported="false"

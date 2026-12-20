@@ -141,6 +141,24 @@ class SettingsFragment :
                 PugAppLockSettings.show(requireContext(), { appLockSetup.launch(it) }, ::updatePugRows)
             }
             settingsBlockList.setOnClickListener { goToBlockList() }
+            settingsPrivateNotif.setOnClickListener {
+                val c = requireContext()
+                cx.ring.utils.PugPrivacy.setHideNotificationText(c, !cx.ring.utils.PugPrivacy.hideNotificationText(c))
+                updatePugRows()
+            }
+            settingsPrivateKeyboard.setOnClickListener {
+                val c = requireContext()
+                cx.ring.utils.PugPrivacy.setPrivateKeyboard(c, !cx.ring.utils.PugPrivacy.privateKeyboard(c))
+                updatePugRows()
+            }
+            settingsShowOnline.setOnClickListener {
+                val c = requireContext()
+                cx.ring.utils.PugPrivacy.setShowOnline(c, pugAccountService, !cx.ring.utils.PugPrivacy.showOnline(c))
+                updatePugRows()
+            }
+            settingsAutoWipe.setOnClickListener {
+                cx.ring.utils.PugAutoWipe.showPicker(requireContext()) { updatePugRows() }
+            }
             settingsBlurFaces.setOnClickListener {
                 val context = requireContext()
                 cx.ring.utils.PugPhotoScrubber.setBlurFacesEnabled(context, !cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context))
@@ -586,6 +604,13 @@ class SettingsFragment :
         binding.settingsVoiceChangerSummary.text = PugVoiceChanger.currentLabel(context)
         binding.settingsBlurFacesSummary.setText(
             if (cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context)) R.string.pug_blur_on else R.string.pug_blur_off)
+        binding.settingsPrivateNotifSummary.setText(if (cx.ring.utils.PugPrivacy.hideNotificationText(context))
+            R.string.pug_private_notifications_on else R.string.pug_private_notifications_off)
+        binding.settingsPrivateKeyboardSummary.setText(if (cx.ring.utils.PugPrivacy.privateKeyboard(context))
+            R.string.pug_private_keyboard_on else R.string.pug_private_keyboard_off)
+        binding.settingsShowOnlineSummary.setText(if (cx.ring.utils.PugPrivacy.showOnline(context))
+            R.string.pug_online_on else R.string.pug_online_off)
+        binding.settingsAutoWipeSummary.text = cx.ring.utils.PugAutoWipe.summary(context)
     }
 
     override fun onResume() {
