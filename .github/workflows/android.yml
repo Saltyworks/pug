@@ -138,7 +138,13 @@ jobs:
           (cd daemon/bin/jni && PACKAGEDIR="$GITHUB_WORKSPACE/jami-android/libjamiclient/src/main/java" ./make-swig.sh)
           cd jami-android
           if [ "$SIGNED" = true ]; then TASK=assembleNoPushRelease; else TASK=assembleNoPushDebug; fi
-          ./gradlew --no-daemon -Parchs="$TARGET_ABI" "$TASK"
+          # Maven Central sometimes answers 429 (too many requests); finished work is kept, so a retry is quick.
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon -Parchs="$TARGET_ABI" "$TASK"; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "Gradle failed (attempt $attempt), retrying in 90 seconds"
+            sleep 90
+          done
           mkdir -p "$GITHUB_WORKSPACE/out"
           find app/build/outputs/apk -name '*.apk' -exec cp {} "$GITHUB_WORKSPACE/out/Pug-$VERSION_NAME.apk" \;
           ls -la "$GITHUB_WORKSPACE/out"
