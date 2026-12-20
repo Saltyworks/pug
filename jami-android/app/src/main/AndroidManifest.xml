@@ -529,6 +529,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:exported="false" />
 
         <activity
+            android:name=".games.chess.ChessActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".games.GamesActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <activity
             android:name=".applock.PugViewOnceActivity"
             android:excludeFromRecents="true"
             android:exported="false"

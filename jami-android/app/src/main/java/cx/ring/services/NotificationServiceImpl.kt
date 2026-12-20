@@ -692,7 +692,10 @@ class NotificationServiceImpl(
             else -> Notification.VISIBILITY_PRIVATE
         }
         val last = texts.lastEntry()?.value
-        val intentConversation = Intent(Intent.ACTION_VIEW, path, mContext, HomeActivity::class.java)
+        // A game move opens the game itself.
+        val intentConversation = cx.ring.games.PugGames.intentFor(mContext, cvm.accountId, cvm.uri.uri, last?.body)
+            ?.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            ?: Intent(Intent.ACTION_VIEW, path, mContext, HomeActivity::class.java)
             .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val intentDelete = Intent(DRingService.ACTION_CONV_DISMISS, path, mContext, DRingService::class.java)
             .putExtra(DRingService.KEY_MESSAGE_ID, last?.messageId ?: last?.daemonIdString)

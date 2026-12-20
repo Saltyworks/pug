@@ -272,6 +272,7 @@ abstract class JamiApplication : Application() {
         net.jami.services.ConversationFacade.outgoingNameMapper = cx.ring.utils.PugViewOnce::mapOutgoingName
         cx.ring.utils.PugPrivacy.install(this)
         cx.ring.utils.PugDisappearing.install(mAccountService, mConversationFacade)
+        cx.ring.games.PugGames.install(this)
         cx.ring.utils.PugAutoWipe.install(this)
         cx.ring.backup.PugBackup.schedule(this)
         cx.ring.utils.PugScheduled.schedule(this)

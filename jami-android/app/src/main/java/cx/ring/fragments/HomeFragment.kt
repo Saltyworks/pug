@@ -236,6 +236,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
                 R.id.menu_search -> expandSearchActionView()
 
                 R.id.menu_voice_changer -> PugVoiceChanger.showPicker(requireContext())
+                R.id.menu_games -> startActivity(android.content.Intent(requireContext(), cx.ring.games.GamesActivity::class.java))
 
                 R.id.menu_folders -> cx.ring.utils.PugChatFolders.showFolderPicker(requireContext())
             }

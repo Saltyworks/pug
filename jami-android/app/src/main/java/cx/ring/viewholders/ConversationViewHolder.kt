@@ -222,6 +222,10 @@ class ConversationViewHolder(v: ViewGroup, val type: MessageType) : RecyclerView
                 mPreviewDomain = v.findViewById(R.id.link_preview_domain)
                 primaryClickableView = mMsgTxt
             }
+            MessageType.GAME -> {
+                mMsgDetailTxtPerm = v.findViewById(R.id.message_time_permanent)
+                primaryClickableView = v.findViewById(R.id.game_card)
+            }
             MessageType.COLLAB_DOCUMENT -> {
                 mMsgDetailTxtPerm = v.findViewById(R.id.message_time_permanent)
                 primaryClickableView = v.findViewById(R.id.collab_doc_card)

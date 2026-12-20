@@ -1,0 +1,8 @@
+Chess pieces (app/src/main/res/drawable/pug_chess_*.xml, from the "cburnett" set)
+
+Author: Colin M.L. Burnett
+Licence: GNU General Public License, version 2 or (at your option) any later version.
+Source: https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+        (as distributed by lichess-org/lila, public/piece/cburnett)
+
+The SVG drawings were converted to Android vector drawables without changing their shapes.

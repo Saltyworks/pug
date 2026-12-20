@@ -36,6 +36,7 @@ enum class MessageType(@LayoutRes val layout: Int, @LayoutRes val tvLayout: Int 
     OUTGOING_TEXT_MESSAGE(R.layout.item_conv_msg_me, R.layout.item_conv_msg_me_tv),
     COLLAB_DOCUMENT(R.layout.item_conv_collab_doc),
     COMPOSING_INDICATION(R.layout.item_conv_composing),
+    GAME(R.layout.item_conv_game),
     HEADER(R.layout.tv_header_blank),
     INVALID(-1);
 

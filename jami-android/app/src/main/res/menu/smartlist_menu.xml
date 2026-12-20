@@ -43,6 +43,13 @@
                 app:showAsAction="never" />
 
             <item
+                android:id="@+id/menu_games"
+                android:icon="@drawable/pug_chess_game_icon"
+                android:title="@string/pug_games_title"
+                app:iconTint="@color/icon_color"
+                app:showAsAction="never" />
+
+            <item
                 android:id="@+id/menu_voice_changer"
                 android:icon="@drawable/baseline_mic_24"
                 android:title="@string/pug_voice_title"

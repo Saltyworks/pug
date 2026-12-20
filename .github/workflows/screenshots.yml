@@ -6,6 +6,14 @@ on:
       tag:
         description: Release tag of the APK to show
         required: true
+      run_id:
+        description: Or the ID of an Android build run whose APK to show (for pull requests)
+        required: false
+        default: ""
+      tour:
+        description: Which tour to run (ui_tour or chess_tour)
+        required: false
+        default: ui_tour
 
 permissions:
   contents: write
@@ -26,7 +34,14 @@ jobs:
       - name: Download APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --output "$RUNNER_TEMP/pug.apk"
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          if [ -n "$RUN_ID" ]; then
+            gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/apk"
+            find "$RUNNER_TEMP/apk" -name '*.apk' -exec cp {} "$RUNNER_TEMP/pug.apk" \;
+          else
+            gh release download "${{ inputs.tag }}" --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --output "$RUNNER_TEMP/pug.apk"
+          fi
 
       - name: Run Pug in an emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -37,13 +52,18 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 .github/scripts/ui_tour.py "$RUNNER_TEMP/pug.apk" "$RUNNER_TEMP/shots"
+          script: python3 .github/scripts/${{ inputs.tour || 'ui_tour' }}.py "$RUNNER_TEMP/pug.apk" "$RUNNER_TEMP/shots"
 
       - name: Save screenshots to the ui-screenshots branch
         if: always()
+        env:
+          TOUR: ${{ inputs.tour || 'ui_tour' }}
         run: |
+          # The main tour keeps its ui-screenshots branch; other tours get their own.
+          BRANCH=ui-screenshots
+          [ "$TOUR" = ui_tour ] || BRANCH="ui-screenshots-${TOUR%_tour}"
           cd "$RUNNER_TEMP/shots"
-          git init -q -b ui-screenshots
+          git init -q -b "$BRANCH"
           git add .
           git -c user.name=Saltyworks -c user.email=57820356+Saltyworks@users.noreply.github.com commit -qm "Screenshots of ${{ inputs.tag }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-screenshots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BRANCH"

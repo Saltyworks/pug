@@ -1046,14 +1046,21 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_select_media -> openGallery()
                 R.id.conv_share_location -> shareLocation()
                 R.id.conv_new_document -> newCollabDocument()
+                R.id.conv_play_game -> ConversationPath.fromBundle(arguments)?.let {
+                    cx.ring.games.PugGames.startGame(requireActivity(), it.accountId, it.conversationId)
+                }
                 R.id.chat_extensions -> presenter.showExtensionListHandlers()
             }
             false
         }
         fileActions.forEach { popup.menu.findItem(it).isVisible = presenter.canSendFile(outgoingReplyTarget()) }
         popup.menu.findItem(R.id.conv_new_document).isVisible = presenter.canCreateDocument()
+        popup.menu.findItem(R.id.conv_play_game).isVisible = ConversationPath.fromBundle(arguments)?.let {
+            cx.ring.games.PugGames.canPlayIn(cx.ring.games.PugGames.conversation(it.accountId, it.conversationId))
+        } == true
         popup.menu.findItem(R.id.chat_extensions).isVisible = JamiService.getPluginsEnabled() && !JamiService.getChatHandlers().isEmpty()
         if (threadState.rootId != null) {
+            popup.menu.findItem(R.id.conv_play_game).isVisible = false
             popup.menu.findItem(R.id.conv_share_location).isVisible = false
             popup.menu.findItem(R.id.conv_new_document).isVisible = false
             popup.menu.findItem(R.id.chat_extensions).isVisible = false
@@ -1532,6 +1539,9 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 R.id.conv_view_once -> cx.ring.utils.PugViewOnce.toggle(requireContext())
                 R.id.conv_disappearing -> cx.ring.utils.PugDisappearing.showPicker(requireContext(),
                     mAdapter?.pugTimer()?.seconds ?: 0L) { text -> presenter.sendTextMessage(text) }
+                R.id.conv_play_game -> ConversationPath.fromBundle(arguments)?.let {
+                    cx.ring.games.PugGames.startGame(requireActivity(), it.accountId, it.conversationId)
+                }
                 R.id.conv_message_sound -> ConversationPath.fromBundle(arguments)?.let {
                     cx.ring.utils.PugSounds.showChatPicker(requireContext(), it.toKey())
                 }

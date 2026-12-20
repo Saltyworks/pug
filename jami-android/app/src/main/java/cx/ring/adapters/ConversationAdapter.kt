@@ -116,6 +116,30 @@ class ConversationAdapter(
     private var mInteractions: MutableList<Interaction> = ArrayList<Interaction>()
     private val pugDeleteRequested = HashSet<String>()
     private var pugTimerCache: Pair<Int, cx.ring.utils.PugDisappearing.Timer?>? = null
+    private var pugGameCache: Pair<Int, Map<String, Interaction>>? = null
+    private val pugGameHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    private fun pugHiddenGameMessage(i: Interaction): Boolean {
+        val id = cx.ring.games.GameCards.gameIdOf(i) ?: return false
+        return pugGameLatest()[id] !== i
+    }
+
+    /** The latest message of each game in this chat. When it moves, the old card is hidden. */
+    private fun pugGameLatest(): Map<String, Interaction> {
+        val key = mInteractions.size
+        pugGameCache?.let { if (it.first == key) return it.second }
+        val old = pugGameCache?.second
+        val latest = cx.ring.games.GameCards.latestByGame(mInteractions)
+        pugGameCache = key to latest
+        for (i in mInteractions) if (cx.ring.games.GameCards.gameIdOf(i) != null) cx.ring.games.PugGames.ingest(i)
+        if (old != null) for ((id, i) in old) {
+            if (latest[id] !== i) {
+                val pos = mInteractions.indexOf(i)
+                if (pos >= 0) pugGameHandler.post { if (pos < mInteractions.size) notifyItemChanged(pos) }
+            }
+        }
+        return latest
+    }
 
     /** The chat's disappearing-message timer, from its latest timer message. */
     fun pugTimer(): cx.ring.utils.PugDisappearing.Timer? {
@@ -433,7 +457,11 @@ class ConversationAdapter(
             }
 
             Interaction.InteractionType.TEXT -> {
-                if (interaction.isIncoming) {
+                val gameId = cx.ring.games.GameCards.gameIdOf(interaction)
+                if (gameId != null) {
+                    // Only the latest message of a game shows, as the game's card.
+                    if (pugGameLatest()[gameId] === interaction) MessageType.GAME.ordinal else MessageType.INVALID.ordinal
+                } else if (interaction.isIncoming) {
                     MessageType.INCOMING_TEXT_MESSAGE.ordinal
                 } else {
                     MessageType.OUTGOING_TEXT_MESSAGE.ordinal
@@ -766,12 +794,19 @@ class ConversationAdapter(
         if (conversationViewHolder.threadFooter != null)
             conversationViewHolder.reactionChip?.isVisible = false
 
+        if (conversationViewHolder.type == MessageType.INVALID) {
+            // Hidden rows, such as the earlier messages of a game.
+            conversationViewHolder.itemView.visibility = View.GONE
+            return
+        }
         when (interaction.type) {
             Interaction.InteractionType.INVALID -> {
                 conversationViewHolder.itemView.visibility = View.GONE
                 return
             }
-            Interaction.InteractionType.TEXT -> configureForTextMessage(
+            Interaction.InteractionType.TEXT -> if (conversationViewHolder.type == MessageType.GAME) {
+                configureForGame(conversationViewHolder, interaction, position)
+            } else configureForTextMessage(
                     conversationViewHolder,
                     interaction,
                     position
@@ -1837,6 +1872,17 @@ class ConversationAdapter(
      * of the daemon rather than read from the commit: a document renamed since
      * would otherwise keep its first name here for ever.
      */
+    private fun configureForGame(viewHolder: ConversationViewHolder, interaction: Interaction, position: Int) {
+        val context = viewHolder.itemView.context
+        viewHolder.mMsgDetailTxtPerm?.apply {
+            if (hasPermanentDateString(interaction, position) || getPreviousInteractionFromPosition(position) == null) {
+                isVisible = true
+                text = TextUtils.timestampToDate(context, formatter, interaction.timestamp)
+            } else isVisible = false
+        }
+        cx.ring.games.GameCards.bind(viewHolder.itemView, interaction)
+    }
+
     private fun configureForCollabDocument(
         viewHolder: ConversationViewHolder,
         interaction: Interaction,
@@ -2293,7 +2339,7 @@ class ConversationAdapter(
     private fun getPreviousInteractionFromPosition(position: Int): Interaction? {
         val startIndex = if (position > mInteractions.size) mInteractions.size - 1 else position
         for (i in startIndex - 1 downTo 0) {
-            if (mInteractions[i].type != Interaction.InteractionType.INVALID) {
+            if (mInteractions[i].type != Interaction.InteractionType.INVALID && !pugHiddenGameMessage(mInteractions[i])) {
                 return mInteractions[i]
             }
         }
@@ -2308,7 +2354,7 @@ class ConversationAdapter(
     private fun getNextInteractionFromPosition(position: Int): Interaction? {
         val startIndex = if (position < 0) 0 else position
         for (i in startIndex + 1 ..< mInteractions.size) {
-            if (mInteractions[i].type != Interaction.InteractionType.INVALID) {
+            if (mInteractions[i].type != Interaction.InteractionType.INVALID && !pugHiddenGameMessage(mInteractions[i])) {
                 return mInteractions[i]
             }
         }
