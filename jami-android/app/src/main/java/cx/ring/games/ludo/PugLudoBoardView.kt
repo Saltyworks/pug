@@ -315,7 +315,8 @@ class PugLudoBoardView @JvmOverloads constructor(context: Context, attrs: Attrib
         }
         val dark = ColorUtils.blendARGB(colour, Color.BLACK, 0.35f)
         val light = ColorUtils.blendARGB(colour, Color.WHITE, 0.45f)
-        // Body
+        // Body. The paint must be opaque again: its alpha also fades a shader.
+        fill.color = Color.BLACK
         path.reset()
         path.moveTo(x - s * 0.27f, y + s * 0.24f)
         path.quadTo(x - s * 0.24f, y - s * 0.02f, x - s * 0.09f, y - s * 0.08f)

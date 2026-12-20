@@ -106,6 +106,8 @@ class PugLudoDieView @JvmOverloads constructor(context: Context, attrs: Attribut
         rect.set(-h, -h, h, h)
         val top = ColorUtils.blendARGB(tint, Color.WHITE, 0.55f)
         val bottom = ColorUtils.blendARGB(tint, Color.WHITE, 0.15f)
+        // Opaque again after the shadow: the paint's alpha also fades a shader.
+        fill.color = Color.BLACK
         fill.shader = LinearGradient(0f, -h, 0f, h, top, bottom, Shader.TileMode.CLAMP)
         canvas.drawRoundRect(rect, size * 0.2f, size * 0.2f, fill)
         fill.shader = null
