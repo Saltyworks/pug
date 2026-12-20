@@ -40,7 +40,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.media3.transformer.Transformer
-import com.bumptech.glide.Glide
 import cx.ring.R
 import cx.ring.utils.ContentUri
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -70,6 +69,8 @@ class StoryComposerActivity : AppCompatActivity() {
     private var captureFile: File? = null
     private var transformer: Transformer? = null
     private var posted = false
+    private var photoFilters: cx.ring.filters.PugPhotoFilters? = null
+    private lateinit var bottomBox: LinearLayout
 
     private val pickMedia = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri == null) finish() else load(uri, isVideo(uri))
@@ -138,6 +139,7 @@ class StoryComposerActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         disposables.dispose()
+        photoFilters?.dispose()
         transformer?.cancel()
         if (!posted) media?.delete()
         captureFile?.delete()
@@ -185,6 +187,7 @@ class StoryComposerActivity : AppCompatActivity() {
             background = GradientDrawable().apply { cornerRadius = dp(24).toFloat(); setColor(0x66000000) }
             visibility = View.GONE
         }
+        bottomBox = bottom
         bottom.addView(caption, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
 
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -324,7 +327,12 @@ class StoryComposerActivity : AppCompatActivity() {
                     media = file
                     val image = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
                     content.addView(image, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-                    Glide.with(this).load(file).into(image)
+                    // Pug's filters: looks and face effects, shown on the photo as they are picked.
+                    val filters = cx.ring.filters.PugPhotoFilters(this, image, file)
+                    photoFilters = filters
+                    bottomBox.addView(filters.view, 0, LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10) })
+                    filters.start()
                     setReady(true)
                 }) { e ->
                     Log.e(TAG, "Unable to read photo", e)
@@ -345,6 +353,20 @@ class StoryComposerActivity : AppCompatActivity() {
         val text = textField?.text?.toString()?.trim().orEmpty()
         if (kind == StoryKind.TEXT && text.isEmpty()) return
         if (kind != StoryKind.TEXT && media == null) return
+        val filters = photoFilters
+        if (kind == StoryKind.PHOTO && filters != null && filters.changed) {
+            setReady(false)
+            busy.visibility = View.VISIBLE
+            disposables.add(Single.fromCallable { filters.save() }
+                .subscribeOn(Schedulers.computation())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe({ _ -> photoFilters = null; postStory() }) { e ->
+                    Log.e(TAG, "Unable to add the filter", e)
+                    photoFilters = null
+                    postStory()
+                })
+            return
+        }
         posted = true
         PugStories.post(this, account, kind, if (kind == StoryKind.TEXT) null else media,
             caption.text.toString().trim(), text, background)

@@ -266,6 +266,7 @@ abstract class JamiApplication : Application() {
         instance = this
         if (cx.ring.utils.PugAutoWipe.checkAndWipe(this)) return
         cx.ring.utils.PugVoiceChanger.init(this)
+        cx.ring.filters.PugFilters.init(this)
         cx.ring.utils.PugAccent.install(this)
         cx.ring.applock.PugAppLock.install(this)
         cx.ring.utils.PugPhotoScrubber.install(this)

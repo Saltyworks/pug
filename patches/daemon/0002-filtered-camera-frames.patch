@@ -1,0 +1,12 @@
+diff --git a/bin/jni/videomanager.i b/bin/jni/videomanager.i
+--- a/bin/jni/videomanager.i
++++ b/bin/jni/videomanager.i
+@@ -140,6 +140,8 @@
+         return AV_PIX_FMT_GBRP;
+     case 42: // ImageFormat.FLEX_RGBA_8888
+         return AV_PIX_FMT_GBRAP;
++    case 1: // PixelFormat.RGBA_8888, camera frames drawn through Pug's filters
++        return AV_PIX_FMT_RGBA;
+     default:
+         return AV_PIX_FMT_NONE;
+     }

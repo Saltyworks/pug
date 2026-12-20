@@ -188,6 +188,9 @@ class SettingsFragment :
                 cx.ring.utils.PugPhotoScrubber.setBlurFacesEnabled(context, !cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context))
                 updatePugRows()
             }
+            settingsVideoFilters.setOnClickListener {
+                startActivity(android.content.Intent(requireContext(), cx.ring.filters.PugFilterPreviewActivity::class.java))
+            }
             settingsVoiceChanger.setOnClickListener {
                 PugVoiceChanger.showPicker(requireContext()) { updatePugRows() }
             }
@@ -626,6 +629,7 @@ class SettingsFragment :
         val context = context ?: return
         binding.settingsAppLockSummary.text = PugAppLockSettings.summary(context)
         binding.settingsVoiceChangerSummary.text = PugVoiceChanger.currentLabel(context)
+        binding.settingsVideoFiltersSummary.text = cx.ring.filters.PugFilters.callSummary(context)
         binding.settingsBlurFacesSummary.setText(
             if (cx.ring.utils.PugPhotoScrubber.isBlurFacesEnabled(context)) R.string.pug_blur_on else R.string.pug_blur_off)
         binding.settingsPrivateNotifSummary.setText(if (cx.ring.utils.PugPrivacy.hideNotificationText(context))

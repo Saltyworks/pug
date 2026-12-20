@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug filters -->
+<resources>
+    <string name="pug_filters_title">Filteri</string>
+    <string name="pug_filters_looks">Boja</string>
+    <string name="pug_filters_effects">Efekti za lice</string>
+    <string name="pug_filters_send">Pošalji</string>
+    <string name="pug_filters_no_face">Na ovoj fotografiji nije pronađeno lice</string>
+    <string name="pug_filters_call_hint">Filteri se odmah vide na tvojoj kameri, tebi i svima u pozivu. Dodaju se na tvom telefonu.</string>
+    <string name="pug_filter_none">Bez</string>
+    <string name="pug_look_honey">Med</string>
+    <string name="pug_look_frost">Mraz</string>
+    <string name="pug_look_noir">Noir</string>
+    <string name="pug_look_vintage">Starinski</string>
+    <string name="pug_look_punch">Živo</string>
+    <string name="pug_look_faded">Izblijedjelo</string>
+    <string name="pug_look_rose">Ruža</string>
+    <string name="pug_look_cinema">Kino</string>
+    <string name="pug_look_dusk">Sumrak</string>
+    <string name="pug_effect_pug">Mops</string>
+    <string name="pug_effect_kitty">Mačkica</string>
+    <string name="pug_effect_bunny">Zeko</string>
+    <string name="pug_effect_shades">Naočale</string>
+    <string name="pug_effect_crown">Kruna</string>
+    <string name="pug_effect_party">Šešir za zabavu</string>
+    <string name="pug_effect_moustache">Brkovi</string>
+    <string name="pug_effect_hearts">Srca</string>
+    <string name="pug_effect_mask">Maska</string>
+    <string name="pug_filters_call_title">Filteri za video pozive</string>
+    <string name="pug_filters_preview_hint">Tvoj odabir koristi se u sljedećim video pozivima. Možeš ga promijeniti i tijekom poziva.</string>
+    <string name="pug_filters_camera_needed">Pug treba kameru da prikaže filtere</string>
+</resources>

@@ -556,6 +556,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             android:theme="@style/AppTheme" />
 
         <activity
+            android:name=".filters.PugFilterPreviewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+
+        <activity
+            android:name=".filters.PugPhotoEditActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <activity
             android:name=".stories.StoryComposerActivity"
             android:exported="false"
             android:theme="@style/AppTheme"

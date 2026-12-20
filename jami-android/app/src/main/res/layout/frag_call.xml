@@ -580,6 +580,41 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                             android:textSize="11sp" />
                     </LinearLayout>
 
+                    <!-- Pug filters button -->
+                    <LinearLayout
+                        android:id="@+id/filters_btn_container"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_rowWeight="1"
+                        android:layout_columnWeight="1"
+                        android:orientation="vertical"
+                        android:padding="5dp">
+
+                        <ImageButton
+                            android:id="@+id/call_filters_btn"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@drawable/call_button_background_pressable"
+                            android:contentDescription="@string/pug_filters_title"
+                            android:padding="16dp"
+                            app:srcCompat="@drawable/pug_filters_24" />
+
+                        <TextView
+                            android:id="@+id/textView_call_filters_btn"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:scrollHorizontally="false"
+                            android:singleLine="true"
+                            android:text="@string/pug_filters_title"
+                            android:textAlignment="center"
+                            android:textColor="@color/white"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
                     <!-- Add participant button -->
                     <LinearLayout
                         android:id="@+id/add_participant_container"

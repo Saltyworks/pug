@@ -199,6 +199,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
                 b.callRaiseHandBtn.setOnClickListener { raiseHandClicked() }
                 b.callExtensionsBtn.setOnClickListener { extensionsButtonClicked() }
                 b.callCameraFlipBtn.setOnClickListener { cameraFlip() }
+                b.callFiltersBtn.setOnClickListener { cx.ring.filters.PugFilterStrip.showCallSheet(requireContext()) }
                 b.callResumeBtn.setOnClickListener { presenter.resumeCallFromHold() }
                 b.callHoldEndBtn.setOnClickListener { refuseClicked() }
                 setToggleDescription(
@@ -1105,6 +1106,7 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
                 setImageResource(if (hasMultipleCamera && hasActiveCameraVideo) R.drawable.baseline_flip_camera_24 else R.drawable.baseline_flip_camera_24_off)
             }
             callSharescreenBtn.isChecked = hasActiveScreenShare
+            filtersBtnContainer.isVisible = hasActiveCameraVideo
             callMicBtn.isChecked = isMicrophoneMuted
         }
     }

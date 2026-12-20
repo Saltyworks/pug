@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug filters -->
+<resources>
+    <string name="pug_filters_title">Фильтры</string>
+    <string name="pug_filters_looks">Цвет</string>
+    <string name="pug_filters_effects">Эффекты для лица</string>
+    <string name="pug_filters_send">Отправить</string>
+    <string name="pug_filters_no_face">На этом фото не найдено лицо</string>
+    <string name="pug_filters_call_hint">Фильтры сразу видны на вашей камере, вам и всем в звонке. Они добавляются на вашем телефоне.</string>
+    <string name="pug_filter_none">Нет</string>
+    <string name="pug_look_honey">Мёд</string>
+    <string name="pug_look_frost">Мороз</string>
+    <string name="pug_look_noir">Нуар</string>
+    <string name="pug_look_vintage">Винтаж</string>
+    <string name="pug_look_punch">Ярко</string>
+    <string name="pug_look_faded">Блёкло</string>
+    <string name="pug_look_rose">Роза</string>
+    <string name="pug_look_cinema">Кино</string>
+    <string name="pug_look_dusk">Сумерки</string>
+    <string name="pug_effect_pug">Мопс</string>
+    <string name="pug_effect_kitty">Котик</string>
+    <string name="pug_effect_bunny">Зайка</string>
+    <string name="pug_effect_shades">Очки</string>
+    <string name="pug_effect_crown">Корона</string>
+    <string name="pug_effect_party">Колпак</string>
+    <string name="pug_effect_moustache">Усы</string>
+    <string name="pug_effect_hearts">Сердечки</string>
+    <string name="pug_effect_mask">Маска</string>
+    <string name="pug_filters_call_title">Фильтры для видеозвонков</string>
+    <string name="pug_filters_preview_hint">Ваш выбор используется в следующих видеозвонках. Его можно изменить и во время звонка.</string>
+    <string name="pug_filters_camera_needed">Pug нужна камера, чтобы показать фильтры</string>
+</resources>

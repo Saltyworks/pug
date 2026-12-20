@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pug filters -->
+<resources>
+    <string name="pug_filters_title">Filters</string>
+    <string name="pug_filters_looks">Colour</string>
+    <string name="pug_filters_effects">Face effects</string>
+    <string name="pug_filters_send">Send</string>
+    <string name="pug_filters_no_face">No face found in this photo</string>
+    <string name="pug_filters_call_hint">Filters show on your camera at once, for you and everyone in the call. They are added on your phone.</string>
+    <string name="pug_filter_none">None</string>
+    <string name="pug_look_honey">Honey</string>
+    <string name="pug_look_frost">Frost</string>
+    <string name="pug_look_noir">Noir</string>
+    <string name="pug_look_vintage">Vintage</string>
+    <string name="pug_look_punch">Punch</string>
+    <string name="pug_look_faded">Faded</string>
+    <string name="pug_look_rose">Rose</string>
+    <string name="pug_look_cinema">Cinema</string>
+    <string name="pug_look_dusk">Dusk</string>
+    <string name="pug_effect_pug">Pug</string>
+    <string name="pug_effect_kitty">Kitty</string>
+    <string name="pug_effect_bunny">Bunny</string>
+    <string name="pug_effect_shades">Shades</string>
+    <string name="pug_effect_crown">Crown</string>
+    <string name="pug_effect_party">Party hat</string>
+    <string name="pug_effect_moustache">Moustache</string>
+    <string name="pug_effect_hearts">Hearts</string>
+    <string name="pug_effect_mask">Masked</string>
+    <string name="pug_filters_call_title">Video call filters</string>
+    <string name="pug_filters_preview_hint">Your pick is used in your next video calls. You can change it during a call too.</string>
+    <string name="pug_filters_camera_needed">Pug needs the camera to show the filters</string>
+</resources>

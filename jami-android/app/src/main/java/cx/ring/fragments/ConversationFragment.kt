@@ -212,8 +212,38 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     private val pickMultipleMedia =
         registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(8)) { uris ->
             val path = ConversationPath.fromBundle(arguments) ?: return@registerForActivityResult
+            val single = uris.singleOrNull()
+            if (single != null && isFilterablePhoto(single)) {
+                // One photo: offer Pug's filters before sending it.
+                filterOriginal = null
+                photoFilters.launch(cx.ring.filters.PugPhotoEditActivity.forUri(requireContext(), single)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                return@registerForActivityResult
+            }
             shareIntentHandler.sendUris(path, uris, attachmentReplyTarget)
         }
+
+    /** The photo taken with the camera while it is in the filters screen. */
+    private var filterOriginal: File? = null
+
+    private val photoFilters =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val original = filterOriginal
+            filterOriginal = null
+            val path = ConversationPath.fromBundle(arguments)
+            val out = result.data?.getStringExtra(cx.ring.filters.PugPhotoEditActivity.EXTRA_FILE)?.let { File(it) }
+            if (result.resultCode != Activity.RESULT_OK || out == null || path == null) {
+                original?.delete()
+                return@registerForActivityResult
+            }
+            if (original != null && original != out) original.delete()
+            shareIntentHandler.sendTempFile(path, out, attachmentReplyTarget)
+        }
+
+    private fun isFilterablePhoto(uri: android.net.Uri): Boolean {
+        val type = context?.contentResolver?.getType(uri) ?: return false
+        return type.startsWith("image/") && type != "image/gif"
+    }
 
     fun getConversationAvatar(uri: String): AvatarDrawable? = mParticipantAvatars[uri]
 
@@ -1315,7 +1345,11 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             val convPath = ConversationPath.fromBundle(arguments) ?: return
             val currentPhoto = mCurrentPhoto
             mCurrentPhoto = null
-            if (currentPhoto != null && currentPhoto.exists() && currentPhoto.length() > 0L) {
+            if (requestCode == REQUEST_CODE_TAKE_PICTURE && currentPhoto != null && currentPhoto.exists() && currentPhoto.length() > 0L) {
+                // Offer Pug's filters before sending the photo.
+                filterOriginal = currentPhoto
+                photoFilters.launch(cx.ring.filters.PugPhotoEditActivity.forFile(requireContext(), currentPhoto))
+            } else if (currentPhoto != null && currentPhoto.exists() && currentPhoto.length() > 0L) {
                 shareIntentHandler.sendTempFile(convPath, currentPhoto, replyTo)
             } else if (resultData?.data != null) {
                 shareIntentHandler.sendUris(convPath, listOf(resultData.data!!), replyTo)

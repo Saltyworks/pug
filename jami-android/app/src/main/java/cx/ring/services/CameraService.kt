@@ -266,6 +266,8 @@ class CameraService internal constructor(c: Context) {
         var codecStarted: Boolean = false
         var forceKeyFrame: Boolean = false
         var cameraSession: CameraCaptureSession? = null
+        /** Pug's live filters, between the camera and the real outputs. */
+        var filterPipeline: cx.ring.filters.PugFilterPipeline? = null
         var previewSurface: Surface? = null
         var captureSurface: Surface? = null
         val cameraGeneration = AtomicLong()
@@ -369,6 +371,9 @@ class CameraService internal constructor(c: Context) {
     }
 
     private fun releaseCapturePipeline(params: VideoParams) {
+        // Stop drawing into the outputs before they go away.
+        params.filterPipeline?.release()
+        params.filterPipeline = null
         params.mediaCodec?.let { codec ->
             try {
                 if (params.codecStarted)
@@ -932,6 +937,7 @@ class CameraService internal constructor(c: Context) {
                 openCameraOnHandler(
                     videoParams,
                     preparedSurface,
+                    previewSize,
                     listener,
                     hw_accel,
                     resolution,
@@ -955,9 +961,35 @@ class CameraService internal constructor(c: Context) {
         }
     }
 
+    /**
+     * Reads frames for the daemon when the phone's video encoder isn't used.
+     * Pug's filters draw RGBA frames; the camera itself gives YUV.
+     */
+    private fun newFrameReader(videoParams: VideoParams, handler: Handler, filtered: Boolean): ImageReader {
+        val reader = if (filtered && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ImageReader.newInstance(
+                videoParams.size.width, videoParams.size.height, android.graphics.PixelFormat.RGBA_8888, 4,
+                android.hardware.HardwareBuffer.USAGE_GPU_COLOR_OUTPUT or android.hardware.HardwareBuffer.USAGE_CPU_READ_OFTEN
+            )
+        } else if (filtered) {
+            ImageReader.newInstance(videoParams.size.width, videoParams.size.height, android.graphics.PixelFormat.RGBA_8888, 4)
+        } else {
+            ImageReader.newInstance(videoParams.size.width, videoParams.size.height, ImageFormat.YUV_420_888, 8)
+        }
+        reader.setOnImageAvailableListener(OnImageAvailableListener { r: ImageReader ->
+            val image = r.acquireLatestImage()
+            if (image != null) {
+                JamiService.captureVideoFrame(videoParams.inputUri, image, videoParams.rotation)
+                image.close()
+            }
+        }, handler)
+        return reader
+    }
+
     private fun openCameraOnHandler(
         videoParams: VideoParams,
-        previewSurface: Surface,
+        realPreviewSurface: Surface,
+        previewSize: Size,
         listener: CameraListener,
         hw_accel: Boolean,
         resolution: Int,
@@ -972,14 +1004,17 @@ class CameraService internal constructor(c: Context) {
             if (!videoParams.isCapturing ||
                 videoParams.operationGeneration.get() != operationGeneration
             ) {
-                previewSurface.release()
+                realPreviewSurface.release()
                 return
             }
             videoParams.cameraSession?.close()
             videoParams.cameraSession = null
             videoParams.sessionGeneration.incrementAndGet()
             releaseCapturePipeline(videoParams)
+            var previewSurface = realPreviewSurface
             videoParams.previewSurface = previewSurface
+            // Pug's live filters: the camera draws into the filters, which draw into the real outputs.
+            var pipeline = cx.ring.filters.PugFilterPipeline.create()
             var tmpReader: ImageReader? = null
             var codec: Pair<MediaCodec?, Surface?> = Pair(null, null)
             var captureSurface: Surface? = null
@@ -994,27 +1029,29 @@ class CameraService internal constructor(c: Context) {
                     videoParams.imageReader = null
                     videoParams.codecStarted = false
                 } else {
-                    tmpReader = ImageReader.newInstance(
-                        videoParams.size.width,
-                        videoParams.size.height,
-                        ImageFormat.YUV_420_888,
-                        8
-                    )
-                    tmpReader.setOnImageAvailableListener(
-                        OnImageAvailableListener { r: ImageReader ->
-                        val image = r.acquireLatestImage()
-                        if (image != null) {
-                            JamiService.captureVideoFrame(
-                                videoParams.inputUri,
-                                image,
-                                videoParams.rotation
-                            )
-                            image.close()
-                        }
-                    }, handler)
+                    tmpReader = newFrameReader(videoParams, handler, pipeline != null)
                 }
                 captureSurface = codec.second ?: tmpReader?.surface
             }
+            if (pipeline != null) {
+                val attached = pipeline.attach(previewSurface, previewSize, captureSurface, videoParams.size, tmpReader == null)
+                val filterPreview = pipeline.previewInput
+                if (attached && filterPreview != null) {
+                    previewSurface = filterPreview
+                    captureSurface = pipeline.captureInput
+                    videoParams.previewSurface = previewSurface
+                } else {
+                    Log.w(TAG, "Live filters unavailable, using the camera directly")
+                    pipeline.release()
+                    pipeline = null
+                    if (tmpReader != null) {
+                        tmpReader.close()
+                        tmpReader = newFrameReader(videoParams, handler, false)
+                        captureSurface = tmpReader.surface
+                    }
+                }
+            }
+            videoParams.filterPipeline = pipeline
             videoParams.captureSurface = captureSurface
             videoParams.imageReader = tmpReader
             if (!videoParams.isCapturing ||

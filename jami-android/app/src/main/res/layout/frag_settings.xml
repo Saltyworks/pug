@@ -317,6 +317,45 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_video_filters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_large"
+                android:background="?attr/selectableItemBackground"
+                style="@style/CustomRelativeLayout">
+
+                <ImageView
+                    android:id="@+id/settings_video_filters_image"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/pug_filters_24"
+                    app:tint="?attr/colorControlNormal"
+                    android:layout_marginEnd="16dp"/>
+
+                <TextView
+                    android:id="@+id/settings_video_filters_title"
+                    style="@style/ListPrimary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lines="1"
+                    android:text="@string/pug_filters_call_title"
+                    android:layout_toEndOf="@id/settings_video_filters_image" />
+
+                <TextView
+                    android:id="@+id/settings_video_filters_summary"
+                    style="@style/ListSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pug_filter_none"
+                    android:layout_toEndOf="@id/settings_video_filters_image"
+                    android:layout_below="@id/settings_video_filters_title" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_blur_faces"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
