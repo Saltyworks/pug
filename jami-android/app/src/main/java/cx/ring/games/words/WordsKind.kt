@@ -31,7 +31,12 @@ object WordsKind : GameKindWithScreen {
 
     override fun engineFor(setup: GameSetup): TurnEngine? {
         val context = JamiApplication.instance
-        return WordsEngine.create(setup) { language -> context?.let { PugWordsDictionaries.get(it, language) } }
+        // The other player's phone already checked their words. On the main thread (chat cards),
+        // don't wait for the word list: moves replay the same either way.
+        val main = android.os.Looper.myLooper() == android.os.Looper.getMainLooper()
+        return WordsEngine.create(setup) { language ->
+            context?.let { if (main) PugWordsDictionaries.getIfLoaded(it, language) else PugWordsDictionaries.get(it, language) }
+        }
     }
 
     override fun acceptArg(): String = WordsEngine.newSeedHalf()

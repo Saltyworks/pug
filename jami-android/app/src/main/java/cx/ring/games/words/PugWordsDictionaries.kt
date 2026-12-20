@@ -30,6 +30,14 @@ object PugWordsDictionaries {
         }
     }
 
+    /** The word list if it is already read; otherwise starts reading it in the background and returns null. */
+    fun getIfLoaded(context: Context, language: WordLanguage): WordDictionary? {
+        synchronized(loaded) { loaded[language.code]?.let { return it } }
+        val app = context.applicationContext
+        Thread { get(app, language) }.start()
+        return null
+    }
+
     /** The language of the app, if Pug Words has a word list for it, else English. */
     fun defaultLanguage(context: Context): WordLanguage {
         val code = context.resources.configuration.locales[0].language
