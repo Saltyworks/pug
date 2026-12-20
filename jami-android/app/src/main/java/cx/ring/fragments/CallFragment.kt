@@ -1155,15 +1155,16 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
         binding.callCoordinatorOptionContainer.updatePadding(bottom = if (land) 0 else bottomInsets)
         binding.callOptionsBottomSheet.updatePadding(bottom = if (land) (topInsets - (5 * density)).toInt() else bottomInsets)
 
+        // Pug keeps the call buttons in a fixed bar: the whole button grid always shows and can't be dragged.
+        binding.callDrawerHandle.visibility = View.INVISIBLE
         bottomSheetParams?.apply {
             expandedOffset = fullyExpandedOffset
             halfExpandedRatio = if (halfRatio <= 0 || halfRatio >= 1) 0.4f else halfRatio
-            peekHeight = desiredPeekHeight.toInt()
+            peekHeight = ((10f * density) + gridViewHeight + (if (land) 0 else bottomInsets)).toInt()
             saveFlags = BottomSheetBehavior.SAVE_PEEK_HEIGHT
-            if (isTalkBackActive) {
-                isHideable = false
-                state = BottomSheetBehavior.STATE_EXPANDED
-            }
+            isHideable = false
+            isDraggable = false
+            state = BottomSheetBehavior.STATE_COLLAPSED
         }
     }
 
@@ -1182,11 +1183,8 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
     override fun resetBottomSheetState() {
         bottomSheetParams?.let { bs ->
             bs.isHideable = false
-            if (isTalkBackActive) {
-                bs.state = BottomSheetBehavior.STATE_EXPANDED
-            } else {
-                bs.state = BottomSheetBehavior.STATE_COLLAPSED
-            }
+            bs.isDraggable = false
+            bs.state = BottomSheetBehavior.STATE_COLLAPSED
         }
     }
 
@@ -1210,6 +1208,8 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
                 setBottomSheet()
             }
             BottomSheetAnimation.DOWN -> {
+                // The call buttons stay on screen; only picture-in-picture hides them.
+                if (!isInPIP) return
                 if (isTalkBackActive) {
                     bottomSheetParams?.state = BottomSheetBehavior.STATE_EXPANDED
                     return
