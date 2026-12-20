@@ -161,11 +161,19 @@ class PugFilterPipeline private constructor() {
      */
     fun attach(previewTarget: Surface, previewSize: Size, captureTarget: Surface?, captureSize: Size, ownsCapture: Boolean): Boolean =
         runOnGl {
-            previewOut = newOutput(previewTarget, true)
-            preview = newInput(previewSize) { drawPreview() }
-            if (captureTarget != null) {
-                captureOut = newOutput(captureTarget, ownsCapture)
-                capture = newInput(captureSize) { drawCapture() }
+            try {
+                previewOut = newOutput(previewTarget, true)
+                preview = newInput(previewSize) { drawPreview() }
+                if (captureTarget != null) {
+                    captureOut = newOutput(captureTarget, ownsCapture)
+                    capture = newInput(captureSize) { drawCapture() }
+                }
+            } catch (e: Throwable) {
+                // Leave the real outputs to the caller, which uses them directly.
+                for (out in listOfNotNull(previewOut, captureOut)) EGL14.eglDestroySurface(display, out.egl)
+                previewOut = null
+                captureOut = null
+                throw e
             }
         }
 

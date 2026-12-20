@@ -189,6 +189,7 @@ object PugStickers {
     }
 
     private fun moustache(c: Canvas) {
+        c.translate(0f, -8f) // just under the nose
         val m = Path().apply {
             moveTo(0f, 100f)
             cubicTo(20f, 86f, 60f, 88f, 82f, 112f)
