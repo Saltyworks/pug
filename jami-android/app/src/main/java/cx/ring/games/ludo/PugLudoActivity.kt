@@ -199,8 +199,11 @@ class PugLudoActivity : AppCompatActivity() {
             status.text = PugGames.statusText(this, s)
             die.isEnabled = false
             die.setFace(0)
+            // No dice before the game starts.
+            die.isVisible = false
             return
         }
+        die.isVisible = true
         if (busy) return
         val seen = prefs.getInt(ref.toString(), -1)
         when {
@@ -267,6 +270,7 @@ class PugLudoActivity : AppCompatActivity() {
         if (s.status == GameSession.Status.FINISHED || game.finished) {
             die.isEnabled = false
             val winner = s.winnerSeat ?: game.winner
+            if (winner >= 0) die.tint = board.colourInt(game.colourOf(winner))
             status.text = when {
                 winner == s.mySeat -> getString(R.string.pugludo_you_won)
                 winner >= 0 -> getString(R.string.pugludo_they_won, nameOf(s, winner))
