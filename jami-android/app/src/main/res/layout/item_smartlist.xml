@@ -67,6 +67,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:textSize="16sp"
                 tools:text="@tools:sample/full_names" />
 
+            <ImageView
+                android:id="@+id/pinned_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/pug_pinned"
+                android:src="@drawable/baseline_push_pin_16"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
             <cx.ring.views.ContactListsView
                 android:id="@+id/contact_lists"
                 android:layout_width="wrap_content"

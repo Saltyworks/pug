@@ -73,6 +73,8 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
     fun bind(conversationFacade: ConversationFacade, clickListener: SmartListListeners, conversation: Conversation) {
         compositeDisposable.clear()
         if (binding != null) {
+            binding.pinnedIcon.isVisible =
+                cx.ring.utils.PugChatFolders.isPinned(itemView.context, conversation)
             if (conversation.uri != currentUri) {
                 currentUri = conversation.uri
                 binding.convLastItem.text = ""

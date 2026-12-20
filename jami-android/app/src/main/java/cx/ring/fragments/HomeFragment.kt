@@ -36,6 +36,8 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import com.google.android.material.chip.Chip
+import cx.ring.utils.PugChatFolders
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.addTextChangedListener
@@ -473,6 +475,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         // Hide everything unneeded.
         binding.donationCard.donationCard.isVisible = false
         binding.searchBar.isVisible = false
+        binding.folderChipsScroll.isVisible = false
         binding.invitationCard.invitationSummary.isVisible = false
         binding.fragmentContainer.isVisible = false
         binding.newSwarmFab.isVisible = false
@@ -532,6 +535,7 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         // Show everything needed.
         binding.donationCard.donationCard.isVisible = presenter.donationCardIsVisible
         binding.searchBar.isVisible = true
+        binding.folderChipsScroll.isVisible = true
         binding.invitationCard.invitationSummary.isVisible = true
         binding.newSwarmFab.isVisible = true
         binding.bottomNav.isVisible = true
@@ -632,8 +636,43 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
         mDisposable.clear()
     }
 
+    // Redraws the folder chips when folders are added, removed or switched.
+    private val folderPrefsListener =
+        android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> mBinding?.root?.post { refreshFolderChips() } }
+
+    private fun refreshFolderChips() {
+        val binding = mBinding ?: return
+        val context = context ?: return
+        val group = binding.folderChips
+        val current = PugChatFolders.current(context)
+        group.setOnCheckedStateChangeListener(null)
+        group.removeAllViews()
+        for (folder in PugChatFolders.allFolders(context)) {
+            val chip = Chip(context).apply {
+                id = View.generateViewId()
+                text = PugChatFolders.label(context, folder)
+                tag = folder
+                isCheckable = true
+                isCheckedIconVisible = false
+                chipStrokeWidth = 0f
+                chipBackgroundColor = AppCompatResources.getColorStateList(context, R.color.folder_chip_background)
+                setTextColor(AppCompatResources.getColorStateList(context, R.color.folder_chip_text))
+                isChecked = folder == current
+            }
+            group.addView(chip)
+        }
+        group.setOnCheckedStateChangeListener { g, ids ->
+            val folder = ids.firstOrNull()?.let { g.findViewById<Chip>(it)?.tag as? String }
+            if (folder != null && folder != PugChatFolders.current(context))
+                PugChatFolders.setCurrent(context, folder)
+        }
+    }
+
     override fun onStart() {
         super.onStart()
+        refreshFolderChips()
+        requireContext().getSharedPreferences("pug_folders", Context.MODE_PRIVATE)
+            .registerOnSharedPreferenceChangeListener(folderPrefsListener)
         activity?.intent?.let { handleIntent(it) }
 
         // Enable account settings menu option when an account is loaded
@@ -717,6 +756,8 @@ class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
 
     override fun onStop() {
         super.onStop()
+        requireContext().getSharedPreferences("pug_folders", Context.MODE_PRIVATE)
+            .unregisterOnSharedPreferenceChangeListener(folderPrefsListener)
         pendingIntentDisposable?.dispose()
         pendingIntentDisposable = null
         mDisposable.clear()

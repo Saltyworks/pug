@@ -65,6 +65,28 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 app:navigationContentDescription="@string/searchbar_navigation_account"
                 app:navigationIcon="@android:color/transparent" />
 
+            <!-- Folder chips: pick which chats the Messages list shows -->
+            <HorizontalScrollView
+                android:id="@+id/folder_chips_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="4dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/folder_chips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:chipSpacingHorizontal="8dp"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true" />
+
+            </HorizontalScrollView>
+
             <include
                 android:id="@+id/conversation_filter_bar"
                 layout="@layout/view_conversation_filters"
@@ -186,7 +208,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="100dp"
+        android:layout_marginBottom="116dp"
         android:backgroundTint="@color/fab_background_color"
         android:contentDescription="@string/start_conversation"
         app:fabSize="normal"
